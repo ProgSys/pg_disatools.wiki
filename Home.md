@@ -8,6 +8,6 @@ Welcome to the pg_disatools wiki!
  * Sprite sheet pack
  * Textrues (*.TX2)
 * Partially known:
- * IMY file
+ * [IMY file] (IMY)
  * MPP
  * Sprite sheet
