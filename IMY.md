@@ -56,8 +56,8 @@ Note that the data pointer, witch is initialized with `end of header + number of
 
 **Case 2:**
  * The *info byte* just holds the amout of shorts you need to look back to copy the one short:
-   * ![lookback](https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/IMY/IMY-Case2-lookback.jpg) = `lookback = (*info byte*- 16)*2 + 2`
+   * ![lookback](https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/IMY/IMY-Case2-lookback.jpg) = `lookback_bytes = (*info byte*- 16)*2 + 2`
 
 **Case 3:**
  * The *info byte* just holds the amout of shorts you need to copy:
-   * `copy = (*info byte*+1)*2`
+   * `copy_bytes = (*info byte*+1)*2`
