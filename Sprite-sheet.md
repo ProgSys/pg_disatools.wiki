@@ -78,9 +78,9 @@ Each color table has 16 BGRA pixels.
 ### Image data
 Each byte holds two indexes for a colortable = two pixels.
 
-```
+```c++
 const char c = reader.readChar();
-unsigned char index1= c & 0x0F;
+unsigned char index1 = c & 0x0F;
 unsigned char index2 = (c >> 4) & 0x0F;
 ``` 
 
