@@ -17,7 +17,7 @@ A sprite sheet file has 7 parts:
 | **uShort** | 2 byte | Number of colortable sets? |
 | **uShort** | 2 byte | Number of sprite sheets    |
 | **uShort** | 2 byte | Unknown                    |
-| **uShort** | 2 byte | Unknown                    |
+| **uShort** | 2 byte | Number of keyframes        |
 | **uShort** | 2 byte | Unknown                    |
 | **uShort** | 2 byte | Unknown                    |
 
@@ -30,7 +30,7 @@ The four data pointers:
 | **uInt** | 4 byte | Points to the colortables |
 | **uInt** | 4 byte | Points to the image data  |
 
-#Animations + sheet informations
+### Animations + sheet informations
 You can get the beginning and the size from the header.
 
 | Type       | Size   | Description               |
@@ -52,7 +52,36 @@ Then folow informations about the sprite sheets, for each sheet:
 
 ### Keyframes
 
+For each keyframe:
 
+| Type       | Size   | Description                                                              |
+|------------|--------|--------------------------------------------------------------------------|
+| **uShort** | 2 byte |  External sheet ID, if not 0 then the keyframe references a outside file |
+| **uChar**  | 1 byte | Sprite sheet index                                                       |
+| **uChar**  | 1 byte | Colortable index                                                         |
+| **Short**  | 2 byte | Offset X (or center pointX)                                              |
+| **Short**  | 2 byte | Offset Y (or center pointY)                                              |
+| **uShort** | 2 byte | X                                                                        |
+| **uShort** | 2 byte | Y                                                                        |
+| **uShort** | 2 byte | Width                                                                    |
+| **uShort** | 2 byte | Height                                                                   |
+| **Short**  | 2 byte | Scale X (0 - 100)                                                        |
+| **Short**  | 2 byte | Scale Y (0 - 100)                                                        |
+| **Short**  | 2 byte | Rotation X ???                                                           |
+| **Short**  | 2 byte | Rotation Y ???                                                           |
+| **Short**  | 2 byte | Rotation Z ???                                                           |
+| **uShort** | 2 byte | Mirror ???                                                               |
 
+### Colortables
+Each color table has 16 BGRA values.
+
+### Image data
+Each byte holds two indexes for a colortable = two pixels.
+
+```
+const char c = reader.readChar();
+unsigned char index1= c & 0x0F;
+unsigned char index2 = (c >> 4) & 0x0F;
+``` 
 
 
