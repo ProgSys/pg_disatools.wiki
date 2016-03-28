@@ -27,7 +27,7 @@ Curretly only compression type 8 is known.
 To decompress the file you read every *info byte* one by one. Every *info byte* codes a instruction witch needs to be performed on the stored data or the already compressed data. 
 
 ### Cases
-There are in total 3 cases/instruction based on the *info byte*:
+There are in total 3 cases/instruction based on a read *info byte*:
 * if (*info byte* & 0xF0), is it bigger or equal 16
  * if ( (*info byte* & 0x80) && (*info byte* & 0x40) ), is *info byte* - 192 >= 0
      * **Case 1:** copy at least one short from the already uncompressed data by looking back *n* shorts
