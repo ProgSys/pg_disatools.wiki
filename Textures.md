@@ -2,11 +2,11 @@
 
 They come in five types:
 
-1. [DXT1] (https://en.wikipedia.org/wiki/S3_Texture_Compression) - Lossy block compression optimize for the GPU
-2. [DXT5] (https://en.wikipedia.org/wiki/S3_Texture_Compression) - Lossy block compression, with explicit alpha, optimize for the GPU
-3. BGRA - Uncompressed image
-4. Colortable BGRA with max 16 entries - Image has max 16 colors, mostly used for sprites 
-5. Colortable BGRA with max 255 entries - Image has max 255 colors
+1. [DXT1] (https://en.wikipedia.org/wiki/S3_Texture_Compression) (0) - Lossy block compression optimize for the GPU
+2. [DXT5] (https://en.wikipedia.org/wiki/S3_Texture_Compression) (2) - Lossy block compression, with explicit alpha, optimize for the GPU
+3. BGRA (3) - Uncompressed image
+4. Colortable BGRA with max 16 entries (16) - Image has max 16 colors, mostly used for sprites 
+5. Colortable BGRA with max 255 entries (255) - Image has max 255 colors
 
 ## Header
 
@@ -19,10 +19,3 @@ They come in five types:
 | **uShort**  | 2 byte | Color table size |
 | **Unknown** | 2 byte |                  |
 | **uInt**    | 4 byte | is width*height  |
-
-Known image types:
-* 0 = [DXT1] (https://en.wikipedia.org/wiki/S3_Texture_Compression) 
-* 2 = [DXT5] (https://en.wikipedia.org/wiki/S3_Texture_Compression) 
-* 3 = BGRA
-* 16 = Colortable BGRA 16
-* 256 = Colortable BGRA 255
