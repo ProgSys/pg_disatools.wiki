@@ -66,7 +66,8 @@ Note that the data pointer, witch is initialized with `end of header + number of
 
 One possible simple implementation in c++:
 
-'''
+```c++
+
 struct imyHeader{
 	unsigned int magic_number; // 4
 
@@ -161,4 +162,5 @@ bool decompressIMYSimple(PG::STREAM::In* instream, PG::STREAM::InOut* outstream)
 
 	return SUCCESS;
 }
-'''
+
+```
