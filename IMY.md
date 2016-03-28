@@ -1,6 +1,6 @@
 IMY is a lossles compressed file or chunk of a file. Usually entire archives are compressed by splitting it into multiple fixed size IMY files. It is based on [Run-length encoding] (https://en.wikipedia.org/wiki/Run-length_encoding) but it references different parts of the file.
 
-A IMY file has three parts the header, info bytes and the data.
+A IMY file has three parts: the header, info bytes and the data.
 
 ## Header
 
