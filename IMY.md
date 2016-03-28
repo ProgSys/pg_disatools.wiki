@@ -35,5 +35,5 @@ There are in total 3 cases/instruction based on the *info byte*:
 * else
  *  **Case 3:** Copy at least one short from data and move the data pointer the read amount
 
-Note that the data pointer, witch is initialized at the start with `end of header + number of info bytes` is only moved in **case 3**.
+Note that the data pointer, witch is initialized with `end of header + number of info bytes`, is only moved in **case 3**.
 
