@@ -10,4 +10,4 @@ Welcome to the pg_disatools wiki!
 * Partially known:
  * [IMY file] (IMY)
  * MPP
- * Sprite sheet
+ * [Sprite sheet](Sprite sheet) 
