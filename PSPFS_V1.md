@@ -11,6 +11,7 @@ Even though the names of the files are stored, the order of most files is import
 | **Unknown** | 4 byte | always zero, it could be that the 'Number of files' is a long |
 
 * For each file
+
 | Type       | Size    | Description                                             |
 |------------|---------|---------------------------------------------------------|
 | **String** | 40 byte | always upper case, you will need to remove empty spaces |
