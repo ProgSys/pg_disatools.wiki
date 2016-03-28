@@ -73,7 +73,7 @@ For each keyframe:
 | **uShort** | 2 byte | Mirror ???                                                               |
 
 ### Colortables
-Each color table has 16 BGRA values.
+Each color table has 16 BGRA pixels.
 
 ### Image data
 Each byte holds two indexes for a colortable = two pixels.
