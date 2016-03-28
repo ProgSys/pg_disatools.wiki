@@ -1,4 +1,4 @@
-PSPFS_V1 (acronym for 'Playstation Portable File System Version 1'?) is used for the two top level archives 'DATA.DAT' and 'SUBDATA.DAT' and contains a variety of different files, like Textures (.TX2), Sounds (.OGG), Maps (.MPP/.MDP) and other types of archives.
+PSPFS_V1 (acronym for 'Playstation Portable File System Version 1'?) is used for the two top level archives `DATA.DAT` and `SUBDATA.DAT` and contains a variety of different files, like Textures (.TX2), Sounds (.OGG), Maps (.MPP/.MDP) and other types of archives.
 
 Even though the names of the files are stored, the order of most files is imported, as the game doesn't seem to search a file by it's name, but rather by it's position in the archive. Therefor padding is used ('DUMMY.DAT'), so on deletion of a file the file order is not destoyed.
 
