@@ -58,7 +58,7 @@ For each keyframe:
 |------------|--------|--------------------------------------------------------------------------|
 | **uShort** | 2 byte | External sheet ID, if not 0 then the keyframe references a outside file  |
 | **uChar**  | 1 byte | Sprite sheet index                                                       |
-| **uChar**  | 1 byte | Colortable index                                                         |
+| **uChar**  | 1 byte | Color table index                                                        |
 | **Short**  | 2 byte | Offset X (or center pointX)                                              |
 | **Short**  | 2 byte | Offset Y (or center pointY)                                              |
 | **uShort** | 2 byte | X                                                                        |
