@@ -12,7 +12,7 @@ A sprite sheet file has 7 parts:
 
 | Type       | Size   | Description                |
 |------------|--------|----------------------------|
-| **uShort** | 2 byte | Number of unknown 0  ints  |
+| **uShort** | 2 byte | Number of 'unknown0' ints  |
 | **uShort** | 2 byte | Number of animations       |
 | **uShort** | 2 byte | Number of colortable sets? |
 | **uShort** | 2 byte | Number of sprite sheets    |
@@ -26,7 +26,7 @@ The four data pointers:
 | Type     | Size   | Description               |
 |----------|--------|---------------------------|
 | **uInt** | 4 byte | Points to animations      |
-| **uInt** | 4 byte | Points to unknown1        |
+| **uInt** | 4 byte | Points to 'unknown1'      |
 | **uInt** | 4 byte | Points to the colortables |
 | **uInt** | 4 byte | Points to the image data  |
 
