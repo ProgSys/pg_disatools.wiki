@@ -27,7 +27,7 @@ The four data pointers:
 |----------|--------|---------------------------|
 | **uInt** | 4 byte | Points to animations      |
 | **uInt** | 4 byte | Points to 'unknown1'      |
-| **uInt** | 4 byte | Points to the colortables |
+| **uInt** | 4 byte | Points to the color tables|
 | **uInt** | 4 byte | Points to the image data  |
 
 ### Animations + sheet informations
