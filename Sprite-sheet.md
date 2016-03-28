@@ -35,7 +35,7 @@ You can get the beginning and the size from the header. For each animation:
 
 | Type       | Size   | Description               |
 |------------|--------|---------------------------|
-| **uShort** | 2 byte | Start keyframe            |
+| **uShort** | 2 byte | Start keyframe index      |
 | **uShort** | 2 byte | Number of keyframes       |
 
 After this follows one **uInt** (4 byte) with the number of colortables. (there can be multiple sets?)
