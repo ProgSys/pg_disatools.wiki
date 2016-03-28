@@ -37,3 +37,8 @@ There are in total 3 cases/instruction based on the *info byte*:
 
 Note that the data pointer, witch is initialized with `end of header + number of info bytes`, is only moved in **case 3**.
 
+**Case 1:** 
+ * The *info byte* holds two informations:
+  * Amout of shorts to copy
+
+  * The index for the look up table, witch hold the number of shorts you need to look back
