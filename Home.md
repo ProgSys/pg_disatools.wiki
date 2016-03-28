@@ -6,6 +6,7 @@ Welcome to the pg_disatools wiki!
  * Compressed offset list (START.DAT, ANM01.DAT, ...)
  * [Offset list archive] (Offset list archive) (decompressed START.DAT, ANM01.DAT, ...)
  * Sprite sheet pack
+ * Textrues (*.TX2)
 * Partially known:
  * IMY file
  * MPP
