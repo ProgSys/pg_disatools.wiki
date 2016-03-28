@@ -20,10 +20,9 @@ They come in five types:
 | **Unknown** | 2 byte |                  |
 | **uInt**    | 4 byte | is width*height  |
 
-Image type:
-
-1. 0 = [DXT1] (https://en.wikipedia.org/wiki/S3_Texture_Compression) 
-2. 2 = [DXT5] (https://en.wikipedia.org/wiki/S3_Texture_Compression) 
-3. 3 = BGRA
-4. 16 = Colortable BGRA 16
-5. 256 = Colortable BGRA 255
+Known image types:
+* 0 = [DXT1] (https://en.wikipedia.org/wiki/S3_Texture_Compression) 
+* 2 = [DXT5] (https://en.wikipedia.org/wiki/S3_Texture_Compression) 
+* 3 = BGRA
+* 16 = Colortable BGRA 16
+* 256 = Colortable BGRA 255
