@@ -31,7 +31,7 @@ The four data pointers:
 | **uInt** | 4 byte | Points to the image data  |
 
 ### Animations + sheet informations
-You can get the beginning and the size from the header.
+You can get the beginning and the size from the header. For each animation:
 
 | Type       | Size   | Description               |
 |------------|--------|---------------------------|
