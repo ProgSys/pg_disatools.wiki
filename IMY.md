@@ -42,6 +42,6 @@ Note that the data pointer, witch is initialized with `end of header + number of
 **Case 1:** 
  * The *info byte* holds two informations:
   * Amout of shorts to copy
-      * shorts_to_copy = (*info byte* & 0x0F) + 1; ![shortstocopy](https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/IMY/IMY-Case1-shortstocopy.jpg)
+      * ![shortstocopy](https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/IMY/IMY-Case1-shortstocopy.jpg)  = `shorts_to_copy = (*info byte* & 0x0F) + 1;`
   * The index for the look up table, witch hold the number of shorts you need to look back
-      * index = (*info byte* & 0x30) >> 4; ![indexbits](https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/IMY/IMY-Case1-indexbits.jpg)
+      *  ![indexbits](https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/IMY/IMY-Case1-indexbits.jpg) = `index = (*info byte* & 0x30) >> 4;`
