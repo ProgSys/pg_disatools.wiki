@@ -2,6 +2,8 @@ PSPFS_V1 (acronym for 'Playstation Portable File System Version 1'?) is used for
 
 Even though the names of the files are stored, the order of most files is imported, as the game doesn't seem to search a file by it's name, but rather by it's position in the archive. Therefor padding is used ('DUMMY.DAT'), so on deletion of a file the file order is not destoyed.
 
+Most sound files (.OGG) can be moved out the archive and the game will still find them.
+
 ## File structure
 
 | Type        | Size   | Description                                                   |
