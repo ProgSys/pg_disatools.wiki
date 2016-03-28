@@ -56,7 +56,7 @@ For each keyframe:
 
 | Type       | Size   | Description                                                              |
 |------------|--------|--------------------------------------------------------------------------|
-| **uShort** | 2 byte |  External sheet ID, if not 0 then the keyframe references a outside file |
+| **uShort** | 2 byte | External sheet ID, if not 0 then the keyframe references a outside file  |
 | **uChar**  | 1 byte | Sprite sheet index                                                       |
 | **uChar**  | 1 byte | Colortable index                                                         |
 | **Short**  | 2 byte | Offset X (or center pointX)                                              |
@@ -71,6 +71,11 @@ For each keyframe:
 | **Short**  | 2 byte | Rotation Y ???                                                           |
 | **Short**  | 2 byte | Rotation Z ???                                                           |
 | **uShort** | 2 byte | Mirror ???                                                               |
+
+<p align="center">
+  <img src="https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/Sprite%20sheet/keyframe_examples.png"/>
+</p>
+> Left, 'scale X' was set from 100 to 50. Right, 'colortable index' was set from 0 to 1 (this color table is used for the character portrait).
 
 ### Colortables
 Each color table has 16 BGRA pixels.
