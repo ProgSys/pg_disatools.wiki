@@ -45,3 +45,12 @@ Note that the data pointer, witch is initialized with `end of header + number of
       * ![shortstocopy](https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/IMY/IMY-Case1-shortstocopy.jpg)  = `shorts_to_copy = (*info byte* & 0x0F) + 1;`
   * The index for the look up table, witch hold the number of shorts you need to look back
       *  ![indexbits](https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/IMY/IMY-Case1-indexbits.jpg) = `index = (*info byte* & 0x30) >> 4;`
+ * Look up table, has four entries:
+
+| Index | Value                |
+|-------|----------------------|
+| 0     | 2                    |
+| 1     | offset (from header) |
+| 2     | offset + 2           |
+| 3     | offset - 2           |
+
