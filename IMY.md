@@ -38,7 +38,7 @@ There are in total 3 cases/instruction based on the *info byte*:
 
 Note that the data pointer, witch is initialized with `end of header + number of info bytes`, is only moved in **case 3**.
 
-### Information hold in *info byte*:
+### Information hold in *info byte*
 **Case 1:** 
  * The *info byte* holds two informations:
   * Amout of shorts to copy
@@ -54,3 +54,10 @@ Note that the data pointer, witch is initialized with `end of header + number of
 | 2     | offset + 2           |
 | 3     | offset - 2           |
 
+**Case 2:**
+ * The *info byte* just holds the amout of shorts you need to look back to copy it:
+   * ![lookback](https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/IMY/IMY-Case2-lookback.jpg) = `lookback = (*info byte*- 16)*2 + 2`
+
+**Case 3:**
+ * The *info byte* just holds the amout of shorts you need to copy it:
+   * `copy = (*info byte*+1)*2`
