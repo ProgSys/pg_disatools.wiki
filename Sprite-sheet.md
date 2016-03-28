@@ -89,7 +89,7 @@ unsigned char index1 = c & 0x0F;
 unsigned char index2 = (c >> 4) & 0x0F;
 ``` 
 <p align="center">
-  <img src="https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/Sprite%20sheet/laharl_sprite_sheet04.png"/>
+  <img src="https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/Sprite%20sheet/laharl_sprite_sheet04_build.png"/>
 </p>
-> Laharl's fourth sprite sheet out of 8. It is build with two separate color tables, one for the character and one for the portrait.
+> Laharl's fourth sprite sheet out of 8. Left, the image IDs 0-15. Right, color image build with two separate color tables, one for the character and one for the portrait.
 
