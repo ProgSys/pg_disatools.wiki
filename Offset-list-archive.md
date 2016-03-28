@@ -10,7 +10,7 @@ Offset list archives are a result of decompressing a IMY compressed archive, lik
 
 | Type     | Size   | Description                                       |
 |----------|--------|---------------------------------------------------|
-| **uInt** | 4 byte | Pointer to file (File size: nextPointer-currentPointer)|
+| **uInt** | 4 byte | Pointer to file (file size: nextPointer-currentPointer)|
 
 * For each file:
  * Data of each file, no padding in between
