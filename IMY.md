@@ -21,3 +21,19 @@ A IMY file has three parts the header, info bytes and the data.
 | **uShort**  | 2 byte | number of info bytes                 |
 
 Curretly only compression type 8 is known.
+
+## Decompression
+
+To decompress the file you read every *info byte* one by one. Every *info byte* codes a instruction witch needs to be performed on the stored data or the already compressed data. 
+
+There are in total 3 cases/instruction based on the *info byte*:
+* if (*info byte* & 0xF0), is it bigger or equal 16
+ * if ( (*info byte* & 0x80) && (*info byte* & 0x40) ), is *info byte* - 192 >= 0
+     * **Case 1:** copy at least one short from the already uncompressed data by looking back *n* shorts
+ * else
+     * **Case 2:** copy one short from the data by looking back *n* shorts
+* else
+ *  **Case 3:** Copy at least one short from data and move the data pointer the read amount
+
+Note that the data pointer, witch is initialized at the start with `end of header + number of info bytes` is only moved in **case 3**.
+
