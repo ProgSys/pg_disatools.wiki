@@ -13,7 +13,7 @@ The archive is very simmilar build as the normal [offset list archive] (Offset l
 
 | Type     | Size   | Description                                       |
 |----------|--------|---------------------------------------------------|
-| **uInt** | 4 byte | Pointer to file (file size: nextPointer-currentPointer)|
+| **uInt** | 4 byte | Pointer to IMY (size: nextPointer-currentPointer)|
 
 * For each file:
  * Data of each IMY, no padding in between
