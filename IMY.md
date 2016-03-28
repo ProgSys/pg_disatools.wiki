@@ -26,6 +26,7 @@ Curretly only compression type 8 is known.
 
 To decompress the file you read every *info byte* one by one. Every *info byte* codes a instruction witch needs to be performed on the stored data or the already compressed data. 
 
+### Cases
 There are in total 3 cases/instruction based on the *info byte*:
 * if (*info byte* & 0xF0), is it bigger or equal 16
  * if ( (*info byte* & 0x80) && (*info byte* & 0x40) ), is *info byte* - 192 >= 0
@@ -37,8 +38,10 @@ There are in total 3 cases/instruction based on the *info byte*:
 
 Note that the data pointer, witch is initialized with `end of header + number of info bytes`, is only moved in **case 3**.
 
+### Information hold in *info byte*:
 **Case 1:** 
  * The *info byte* holds two informations:
   * Amout of shorts to copy
-
+      * shorts_to_copy = (*info byte* & 0x0F) + 1; ![shortstocopy](https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/IMY/IMY-Case1-shortstocopy.jpg)
   * The index for the look up table, witch hold the number of shorts you need to look back
+      * index = (*info byte* & 0x30) >> 4; ![indexbits](https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/IMY/IMY-Case1-indexbits.jpg)
