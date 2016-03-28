@@ -2,10 +2,10 @@ A sprite sheet file has 7 parts:
 
 1. Header + 4 data pointers
 2. Unknown0
-3. Animations + sheet informations
+3. Animations + sprite sheets informations
 4. Unknown1
 5. Keyframes
-6. Colortables, each with 16 colors
+6. Color tables, each with 16 colors
 7. Sprite sheet images
 
 ### Header 
@@ -77,11 +77,11 @@ For each keyframe:
 </p>
 > Left, 'scale X' was set from 100 to 50. Right, 'colortable index' was set from 0 to 1 (this color table is used for the character portrait).
 
-### Colortables
+### Color tables
 Each color table has 16 BGRA pixels.
 
 ### Image data
-Each byte holds two indexes for a colortable = two pixels.
+Each byte holds two indexes for a color table = two pixels.
 
 ```c++
 const char c = reader.readChar();
