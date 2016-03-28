@@ -25,8 +25,8 @@ The four data pointers:
 
 | Type     | Size   | Description               |
 |----------|--------|---------------------------|
-| **uInt** | 4 byte | Points to animations      |
 | **uInt** | 4 byte | Points to 'unknown1'      |
+| **uInt** | 4 byte | Points to keyframes       |
 | **uInt** | 4 byte | Points to the color tables|
 | **uInt** | 4 byte | Points to the image data  |
 
