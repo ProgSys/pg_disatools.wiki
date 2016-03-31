@@ -10,16 +10,16 @@ A sprite sheet file has 7 parts:
 
 ### Header 
 
-| Type       | Size   | Description                |
-|------------|--------|----------------------------|
-| **uShort** | 2 byte | Number of 'unknown0' ints  |
-| **uShort** | 2 byte | Number of animations       |
-| **uShort** | 2 byte | Number of colortable sets? |
-| **uShort** | 2 byte | Number of sprite sheets    |
-| **uShort** | 2 byte | Unknown                    |
-| **uShort** | 2 byte | Number of keyframes        |
-| **uShort** | 2 byte | Unknown                    |
-| **uShort** | 2 byte | Unknown                    |
+| Type       | Size   | Description                     |
+|------------|--------|---------------------------------|
+| **uShort** | 2 byte | Number of 'unknown0' ints       |
+| **uShort** | 2 byte | Number of animations            |
+| **uShort** | 2 byte | Number of colortable sets?      |
+| **uShort** | 2 byte | Number of sprite sheets         |
+| **uShort** | 2 byte | Number of 'unknown1' each 8 byte|
+| **uShort** | 2 byte | Number of keyframes             |
+| **uShort** | 2 byte | Unknown                         |
+| **uShort** | 2 byte | Unknown                         |
 
 The four data pointers:
 
