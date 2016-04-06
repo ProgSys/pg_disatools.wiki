@@ -41,7 +41,7 @@ A list of all animations:
 ### Bundels  + sheet informations
 You can get the beginning and the size from the header. 
 
-# Bundels
+**Bundels**
 
 A bundel is a set of cutouts form the a sprite sheet.
 _Speculation:_ Maybe there can be a morphing animation between them?
@@ -53,7 +53,7 @@ For each bundel:
 | **uShort** | 2 byte | Start cutout index        |
 | **uShort** | 2 byte | Number of cutout          |
 
-# Sprite sheet informations
+**Sprite sheet informations**
 
 After this follows one **uInt** (4 byte) with the number of colortables. (there can be multiple sets?)
 
