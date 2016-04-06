@@ -84,7 +84,7 @@ If a starting keyframe is not _type_ 1, then the next keyframe will be a "no dat
 <p align="center">
   <img src="https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/Sprite%20sheet/changed_blinking.gif"/>
 </p>
-> Changed blinking keyframes, the delay has been reduced and the end keyframe has been moved forward.
+> Changed blinking keyframes, the delay has been increased and the end keyframe has been moved forward.
 
 ### Cutouts
 
