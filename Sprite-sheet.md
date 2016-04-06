@@ -73,7 +73,7 @@ For each Keyframe:
 
 | Type       | Size   | Description                                                       |
 |------------|--------|-------------------------------------------------------------------|
-| **uShort** | 4 byte | Cutout index                                                      |
+| **uShort** | 4 byte | Bundle index                                                      |
 | **uChar**  | 2 byte | Delay (ns?, s?)                                                   |
 | **uChar**  | 2 byte | Type: 1 - Start, 0 - Continue, 2 - End (End keyframe is not displayed?) |
 | **uShort** | 4 byte | Uknown (mostly 0)                                                 |
