@@ -1,10 +1,10 @@
 A sprite sheet file has 7 parts:
 
 1. Header + 4 data pointers
-2. Unknown0
-3. Animations + sprite sheets informations
-4. Unknown1
-5. Keyframes
+2. Animations 
+3. Bundels + sprite sheets informations
+4. Keyframes
+5. Cutouts
 6. Color tables, each with 16 colors
 7. Sprite sheet images
 
@@ -12,12 +12,12 @@ A sprite sheet file has 7 parts:
 
 | Type       | Size   | Description                     |
 |------------|--------|---------------------------------|
-| **uShort** | 2 byte | Number of 'unknown0' ints       |
 | **uShort** | 2 byte | Number of animations            |
+| **uShort** | 2 byte | Number of bundels               |
 | **uShort** | 2 byte | Number of colortable sets?      |
 | **uShort** | 2 byte | Number of sprite sheets         |
-| **uShort** | 2 byte | Number of 'unknown1' each 8 byte|
 | **uShort** | 2 byte | Number of keyframes             |
+| **uShort** | 2 byte | Number of cutouts               |
 | **uShort** | 2 byte | Unknown                         |
 | **uShort** | 2 byte | Unknown                         |
 
@@ -30,13 +30,30 @@ The four data pointers:
 | **uInt** | 4 byte | Points to the color tables|
 | **uInt** | 4 byte | Points to the image data  |
 
-### Animations + sheet informations
-You can get the beginning and the size from the header. For each animation:
+### Animations 
+A list of all animations:
+
+| Type       | Size   | Description    |
+|------------|--------|----------------|
+| **uShort** | 2 byte | Start keyframe |
+| **uShort** | 2 byte | Unknown        |
+
+### Bundels  + sheet informations
+You can get the beginning and the size from the header. 
+
+# Bundels
+
+A bundel is a set of cutouts form the a sprite sheet.
+_Speculation:_ Maybe there can be a morphing animation between them?
+
+For each bundel:
 
 | Type       | Size   | Description               |
 |------------|--------|---------------------------|
-| **uShort** | 2 byte | Start keyframe index      |
-| **uShort** | 2 byte | Number of keyframes       |
+| **uShort** | 2 byte | Start cutout index        |
+| **uShort** | 2 byte | Number of cutout          |
+
+# Sprite sheet informations
 
 After this follows one **uInt** (4 byte) with the number of colortables. (there can be multiple sets?)
 
@@ -52,7 +69,25 @@ Then folow informations about the sprite sheets, for each sheet:
 
 ### Keyframes
 
-For each keyframe:
+For each Keyframe:
+
+| Type       | Size   | Description                                                       |
+|------------|--------|-------------------------------------------------------------------|
+| **uShort** | 4 byte | Cutout index                                                      |
+| **uChar**  | 2 byte | Delay (ns?, s?)                                                   |
+| **uChar**  | 2 byte | Type: 1 - Start, 0 - Continue, 2 - End (End keyframe is not displayed?) |
+| **uShort** | 4 byte | Uknown (mostly 0)                                                 |
+| **uShort** | 4 byte | Uknown (mostly 0)                                                 |
+
+If a starting keyframe is not _type_ 1, then the next keyframe will be a "no data" keyframe.
+
+<p align="center">
+  <img src="https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/Sprite%20sheet/changed_blinking.gif"/>
+</p>
+> Changed blinking keyframes, the delay has been reduced and the end keyframe has been moved forward.
+
+### Cutouts
+For each cutout:
 
 | Type       | Size   | Description                                                              |
 |------------|--------|--------------------------------------------------------------------------|
