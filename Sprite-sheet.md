@@ -43,7 +43,7 @@ You can get the beginning and the size from the header.
 
 **Bundels**
 
-A bundel is a set of cutouts form the a sprite sheet.
+A bundel is a set of cutouts.
 _Speculation:_ Maybe there can be a morphing animation between them?
 
 For each bundel:
@@ -87,6 +87,9 @@ If a starting keyframe is not _type_ 1, then the next keyframe will be a "no dat
 > Changed blinking keyframes, the delay has been reduced and the end keyframe has been moved forward.
 
 ### Cutouts
+
+A cutout is a part of sprite sheet, witch build with a given color table.
+
 For each cutout:
 
 | Type       | Size   | Description                                                              |
