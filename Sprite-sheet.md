@@ -36,7 +36,7 @@ A list of all animations:
 | Type       | Size   | Description    |
 |------------|--------|----------------|
 | **uShort** | 2 byte | Start keyframe |
-| **uShort** | 2 byte | Unknown        |
+| **uShort** | 2 byte | animation ID?  |
 
 ### Bundels  + sheet informations
 You can get the beginning and the size from the header. 
