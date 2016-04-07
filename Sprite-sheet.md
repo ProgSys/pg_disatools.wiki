@@ -43,7 +43,7 @@ You can get the beginning and the size from the header.
 
 **Bundels**
 
-A bundel is a set of cutouts.
+A bundel is a set of cutouts. They are like different image layers.
 _Speculation:_ Maybe there can be a morphing animation between them?
 
 For each bundel:
