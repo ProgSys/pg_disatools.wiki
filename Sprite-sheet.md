@@ -97,17 +97,17 @@ For each cutout:
 | **uShort** | 2 byte | External sheet ID, if not 0 then the keyframe references a outside file  |
 | **uChar**  | 1 byte | Sprite sheet index                                                       |
 | **uChar**  | 1 byte | Color table index                                                        |
-| **Short**  | 2 byte | Offset X (or center pointX)                                              |
-| **Short**  | 2 byte | Offset Y (or center pointY)                                              |
+| **Short**  | 2 byte | Anchor X, point of rotation and mirror                                   |
+| **Short**  | 2 byte | Anchor Y, point of rotation and mirror                                   |
 | **uShort** | 2 byte | X                                                                        |
 | **uShort** | 2 byte | Y                                                                        |
 | **uShort** | 2 byte | Width                                                                    |
 | **uShort** | 2 byte | Height                                                                   |
 | **Short**  | 2 byte | Scale X (0 - 100)                                                        |
 | **Short**  | 2 byte | Scale Y (0 - 100)                                                        |
-| **Short**  | 2 byte | Rotation X ???                                                           |
-| **Short**  | 2 byte | Rotation Y ???                                                           |
-| **Short**  | 2 byte | Rotation Z ???                                                           |
+| **Short**  | 2 byte | Offset X, from the anchor point                                          |
+| **Short**  | 2 byte | Offset Y, from the anchor point                                          |
+| **Short**  | 2 byte | Rotation                                                                 |
 | **uShort** | 2 byte | Mirror ???                                                               |
 
 <p align="center">
