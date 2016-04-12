@@ -119,7 +119,7 @@ For each cutout:
 Each color table has 16 BGRA pixels.
 
 ### Image data
-The Image data just holds a index/offset to a color table value, but which color table should be used is only defined in the cutouts.
+The Image data just holds a index/offset to a color table value, but which color table should be used for a specific part of a image is only defined in the cutouts.
 
 There are two known fromats: 
 
