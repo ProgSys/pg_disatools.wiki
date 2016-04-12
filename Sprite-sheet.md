@@ -118,10 +118,12 @@ For each cutout:
 ### Color tables
 Each color table has 16 BGRA pixels.
 
-### ID Image data
-There are two known ID image fromats: 16 color and 256 color image.
+### Image data
+The Image data just holds a index/offset to a color table value, but which color table should be used is only defined in the cutouts.
 
-**16 color**
+There are two known fromats: 
+
+**16 color:**
 This is the most common format, in
 which each byte holds two indexes for a color table = two pixels.
 
@@ -135,7 +137,7 @@ unsigned char index2 = (c >> 4) & 0x0F;
 </p>
 > Laharl's fourth sprite sheet out of 8. Left, the image IDs 0-15. Right, color image build with two separate color tables, one for the character and one for the portrait.
 
-**256 color**
+**256 color: **
 Instead of a byte holding two indices, the byte itself is the index. The colortables have still 16 colors, but multiple colortables in a row are used to build the image.
 
 ```c++
