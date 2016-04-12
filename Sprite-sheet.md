@@ -13,7 +13,7 @@ A sprite sheet file has 7 parts:
 | Type       | Size   | Description                     |
 |------------|--------|---------------------------------|
 | **uShort** | 2 byte | Number of animations            |
-| **uShort** | 2 byte | Number of bundels               |
+| **uShort** | 2 byte | Number of bundels (layers)      |
 | **uShort** | 2 byte | Number of colortable sets?      |
 | **uShort** | 2 byte | Number of sprite sheets         |
 | **uShort** | 2 byte | Number of keyframes             |
@@ -64,7 +64,7 @@ Then folow informations about the sprite sheets, for each sheet:
 | **uInt**   | 4 byte | Pointer to the image |
 | **uShort** | 2 byte | Width                |
 | **uShort** | 2 byte | Height               |
-| **uShort** | 2 byte | Unknown              |
+| **uShort** | 2 byte | Type???              |
 | **uShort** | 2 byte | Unknown              |
 
 ### Keyframes
@@ -118,8 +118,12 @@ For each cutout:
 ### Color tables
 Each color table has 16 BGRA pixels.
 
-### Image data
-Each byte holds two indexes for a color table = two pixels.
+### ID Image data
+There are two known ID image fromats: 16 color and 256 color image.
+
+**16 color**
+This is the most common format, in
+which each byte holds two indexes for a color table = two pixels.
 
 ```c++
 const char c = reader.readChar();
@@ -130,4 +134,20 @@ unsigned char index2 = (c >> 4) & 0x0F;
   <img src="https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/Sprite%20sheet/laharl_sprite_sheet04_build.png"/>
 </p>
 > Laharl's fourth sprite sheet out of 8. Left, the image IDs 0-15. Right, color image build with two separate color tables, one for the character and one for the portrait.
+
+**256 color**
+Instead of a byte holding two indices, the byte itself is the index. The colortables have still 16 colors, but multiple colortables in a row are used to build the image.
+
+```c++
+/*
+ * colortabels - every colortable as one long array
+ * cut - the cutout information
+ * cut.colortable - the colortable with cutout uses (start offset)
+ * IDImage - the 16 or 256 ID image (offset)
+ */
+rgbaImage[i] = colortabels[cut.colortable*16 + IDImage[i]];
+``` 
+
+
+
 
