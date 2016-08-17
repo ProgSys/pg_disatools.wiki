@@ -1,4 +1,4 @@
-A sprite sheet file has 7 parts:
+Most sprite sheets are located at 'SUBDATA.DAT/START.DAT/ANM000.DAT' and each sprite sheets is made of 7 parts:
 
 1. Header + 4 data pointers
 2. Animations 
