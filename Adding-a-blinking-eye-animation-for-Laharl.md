@@ -20,3 +20,6 @@ The opened sprite sheet should look something like this:
 <p align="center">
   <img src="https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/Laharl%20blink%20tutorial/controls_overview.png"/>
 </p>
+
+The animation we want to edit is animation Nr.2, if you select it in the dropdown menu you should notice, in the Timeline, that it only has the lenght of one and just one keyframe. 
+To add our blink animation, we need first to export the keyframe image so we can modify the eyes. For this we select the keyframe to read which Sprite (the Sprite ID) it uses. If we know the ID you can find it in the Sprite view dock (if you have the keyframe selected it should also be highlighted blue) and expoprt it as a color image with the right click menu.
