@@ -1,4 +1,3 @@
-# Adding a blinking eye animation for Laharl
 Laharl doesn't have a blink animation when he is looking forward, he has only one when he is looking sideways. In this tutorial we will fix this!
 
 End result:
