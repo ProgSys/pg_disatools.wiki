@@ -1,6 +1,9 @@
 # Adding a blinking eye animation for Laharl
 Laharl doesn't have a blink animation when he is looking forward, he has only one when he is looking sideways. In this tutorial we will fix this!
 
+<p align="center">
+  <img src="https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/Laharl%20blink%20tutorial/extract%20Laharl.png"/>
+</p>
 Don't forget to make a backup of your files if something goes wrong!
 
 ## Extract Laharls sprite sheet
@@ -43,4 +46,19 @@ Now we need to add the crated sprite back in, but all of the sprite sheets are a
 <p align="center">
   <img src="https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/Laharl%20blink%20tutorial/import_sprite.png"/>
 </p>
+
+## Edit the animation
+If not already done select the animation Nr.2 in the drop down list. Currently it is way too short, so with click and drop grab the right edge of the keyframe and expand it to 174 (you can shoose other values if you want).
+Afterwards split the one big keyframe with the right click menu at 162, 164 and 170. You should end up with 4 keyframes. Now you can select them and change the sprite ID to your new added sprites:
+
+<p align="center">
+  <img src="https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/Laharl%20blink%20tutorial/cut_keyframes.png"/>
+</p>
+
+Note: At every frame there must be at least one keyframe defined, so if you want that the export to be successful don't leave any gaps.
+
+You are done! Export the Sprite sheet as a .SH file and insert it back simmilar to the extraction, just backwards. 
+
+Note: You don't need to compress the `START.DAT` back, the game can handle the file being uncompressed.
+
 
