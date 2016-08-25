@@ -34,7 +34,7 @@ NOTE: You can only use the **16 colors** defined in the color table, so you can'
 
 To make the animation smooth I created two new sprites, one where the eyes are half open and one where the they are fully closed:
 <p align="center">
-  <img src="https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/Laharl%20blink%20tutorial/0001_LAHARL_Sprite4_eyshalf.png" width=100 style="image-rendering: pixelated;"/>
-  <img src="https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/Laharl%20blink%20tutorial/0001_LAHARL_Sprite4_eysclosed.png" width=100 style="image-rendering: pixelated;"/>
+  <img src="https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/Laharl%20blink%20tutorial/0001_LAHARL_Sprite4_eyshalf.png" width=100 style="image-rendering: crisp-edges;"/>
+  <img src="https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/Laharl%20blink%20tutorial/0001_LAHARL_Sprite4_eysclosed.png" width=100 style="image-rendering: crisp-edges;"/>
 </p>
 
