@@ -13,4 +13,4 @@ Welcome to the pg_disatools wiki!
  * SH - [Sprite sheet](Sprite sheet) 
 
 # Tutorials
-* [Adding a blinking eye animation for Laharl] (Laharl_blink) 
+* [Adding a blinking eye animation for Laharl] (Adding a blinking eye animation for Laharl) 
