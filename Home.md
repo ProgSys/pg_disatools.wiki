@@ -11,3 +11,6 @@ Welcome to the pg_disatools wiki!
  * IMY - [IMY] (IMY)
  * MPP
  * SH - [Sprite sheet](Sprite sheet) 
+
+# Tutorials
+* [Adding a blinking eye animation for Laharl] (Laharl_blink) 
