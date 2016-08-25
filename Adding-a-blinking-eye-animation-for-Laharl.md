@@ -1,9 +1,11 @@
 # Adding a blinking eye animation for Laharl
 Laharl doesn't have a blink animation when he is looking forward, he has only one when he is looking sideways. In this tutorial we will fix this!
 
+End result:
 <p align="center">
-  <img src="https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/Laharl%20blink%20tutorial/extract%20Laharl.png"/>
+  <img src="https://dl.dropboxusercontent.com/u/33065226/disgaea/laharl_newBlink.gif"/>
 </p>
+
 Don't forget to make a backup of your files if something goes wrong!
 
 ## Extract Laharls sprite sheet
