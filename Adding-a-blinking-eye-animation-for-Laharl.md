@@ -28,3 +28,13 @@ To add our blink animation, we need first to export the keyframe image so we can
   <img src="https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/Laharl%20blink%20tutorial/export_sprite.png"/>
 </p>
 
+The exported image you can modify in your favorite image editing software to create the keyframes.
+
+NOTE: You can only use the **16 colors** defined in the color table, so you can't add new colors. Also if you save a image make sure to save them **uncompressed**, if the colors are any different the sprite will not import back successfully!
+
+To make the animation smooth I created two new sprites, one where the eyes are half open and one where the they are fully closed:
+<p align="center">
+  <img src="https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/Laharl%20blink%20tutorial/0001_LAHARL_Sprite4_eyshalf.png"/>
+  <img src="https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/Laharl%20blink%20tutorial/0001_LAHARL_Sprite4_eysclosed.png"/>
+</p>
+
