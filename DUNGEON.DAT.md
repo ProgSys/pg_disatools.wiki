@@ -3,7 +3,7 @@ Contains the listing of all maps.
 * 4 byte - contains the number of entrys (original: 154)
 * 4 byte - the same number again
  * for every 40 byte long entry:
-    * 34 byte - map name
+    * 34 byte - map name coded in (Shift_JIS)[https://en.wikipedia.org/wiki/Shift_JIS]
     * 2 byte - bonus rank, modifier for the end-of-map bonus
     * 2 byte - map ID, corresponds to the map files `MP{map_ID}.MPP` inside START.DAT
     * 2 byte - script ID, dialog, when does it unlock, background image? ...
