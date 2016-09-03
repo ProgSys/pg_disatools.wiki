@@ -5,4 +5,4 @@
    * 2 byte - bonus rank
    * 2 byte - map ID, corresponds to the map files `MP{map_ID}.MPP` inside START.DAT
    * 2 byte - talk ID, for talk scripts
-* 8 bytes - unknown, only the first two have a value
+* The end is padded with zeros
