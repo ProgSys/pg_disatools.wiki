@@ -8,6 +8,6 @@ Contains the listing of all maps.
     * 2 byte - map ID, corresponds to the map files `MP{map_ID}.MPP` inside START.DAT
     * 2 byte - script ID, dialog, when does it unlock, background image? ...
 * The end is padded with zeros
-File spreadsheet dump:
 
+File spreadsheet dump:
 https://docs.google.com/spreadsheets/d/1QuShaZsuQe1cRybufzAFD97f6xQ0JlLXDIvsynusxZc/edit#gid=1400836382
