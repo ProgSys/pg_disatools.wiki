@@ -1,4 +1,4 @@
-Contains the listing of all maps.
+Contains the listing of all maps, that can appier in the menu of the teleport lady.
 
 * 4 byte - contains the number of entrys (original: 154)
 * 4 byte - the same number again
