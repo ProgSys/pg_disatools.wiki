@@ -1,4 +1,4 @@
-Contains a listing of the rewards you are getting when using the hospital.
+Contains the listing of the conditions you need to achieve to get the rewards from the hospital.
 
 Located at `SUBDATA.DAT > START.DAT`
 
