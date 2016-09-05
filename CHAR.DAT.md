@@ -7,9 +7,9 @@ All strigns are coded in [Shift_JIS](https://en.wikipedia.org/wiki/Shift_JIS).
 * 4 byte - contains the number of entrys (original: 363)
 * 4 byte - the same number again
  * for every 216 byte long entry:
-    * 32 byte - Character name
+    * 32 byte - String, Character name
     * 1 byte - zero
-    * 26 byte - Title
+    * 26 byte - String, Title
     * 2 byte - type (0 = Static? (cutscene/geo), 3 = Usable in-battle, 4 = Prinny, 6 = Prism Red (Doll))
     * 2 byte - unknown01
     * 1 byte - Gender
