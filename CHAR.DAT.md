@@ -10,8 +10,10 @@ All strigns are coded in [Shift_JIS](https://en.wikipedia.org/wiki/Shift_JIS).
     * 32 byte - String, Character name
     * 1 byte - zero
     * 26 byte - String, Title
-    * 2 byte - type (0 = Static? (cutscene/geo), 3 = Usable in-battle, 4 = Prinny, 6 = Prism Red (Doll))
-    * 2 byte - unknown01
+    * 1 byte - zero
+    * 1 byte - type (0 = Static? (cutscene/geo), 3 = Usable in-battle, 4 = Prinny, 6 = Prism Red (Doll))
+    * 1 byte - unknown00
+    * 1 byte - unknown01
     * 1 byte - Gender
     * 1 byte - unknown02
     * 1 byte - Palette index
@@ -35,7 +37,7 @@ All strigns are coded in [Shift_JIS](https://en.wikipedia.org/wiki/Shift_JIS).
     * 1 byte - Hit
     * 1 byte - Res
     * Other values:
-    * 1 byte - Immunity (bitfield)
+    * 2 byte - Immunity (bitfield)
     * 2 byte - ID
     * 2 byte - Seems to correspond to rows in the "create character" screen.  Male/Female are kept separate; all mages are grouped, ditto with skulls.
     * 2 byte - unknown03
