@@ -1,4 +1,4 @@
-Contains the listing of all maps, that can appier in the menu of the teleport lady.
+Contains the listing of all maps, that can appear in the menu of the teleport lady.
 
 Located at `SUBDATA.DAT > START.DAT`
 
