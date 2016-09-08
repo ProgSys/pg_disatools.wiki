@@ -58,8 +58,6 @@ For each layer:
 
 At start there is a **uInt** (4 byte) with the size of the color table. 
 
-| **uInt**   | 4 byte | Size of the color table.     |
-
 This contains the infomations about each sprite sheet.
 The width and height can be any number but the game matches them to the given power (2^x).
 So the sizes should be 16,32,64,128,256,512,1024 so on.
