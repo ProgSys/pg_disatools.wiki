@@ -9,18 +9,18 @@ Most sprite sheets are located at `SUBDATA.DAT/START.DAT/ANM000.DAT` and each sp
 7. Color table
 8. Sprite sheet images
 
-### Header 
+### 1. Header 
 
-| Type       | Size   | Description                     |
-|------------|--------|---------------------------------|
-| **uShort** | 2 byte | Number of animations            |
-| **uShort** | 2 byte | Number of bundels (layers)      |
-| **uShort** | 2 byte | Number of colortable sets?      |
-| **uShort** | 2 byte | Number of sprite sheets         |
-| **uShort** | 2 byte | Number of keyframes             |
-| **uShort** | 2 byte | Number of cutouts               |
-| **uShort** | 2 byte | Unknown                         |
-| **uShort** | 2 byte | Unknown                         |
+| Type       | Size   | Description                         |
+|------------|--------|-------------------------------------|
+| **uShort** | 2 byte | Number of animations                |
+| **uShort** | 2 byte | Number of layers                    |
+| **uShort** | 2 byte | Number of colortable sets?          |
+| **uShort** | 2 byte | Number of sprite sheets             |
+| **uShort** | 2 byte | Number of keyframes                 |
+| **uShort** | 2 byte | Number of cutouts                   |
+| **uShort** | 2 byte | Number of color tabels, is always 1?|
+| **uShort** | 2 byte | Number of sprite sheets?            |
 
 The four data pointers:
 
@@ -31,34 +31,42 @@ The four data pointers:
 | **uInt** | 4 byte | Points to the color tables|
 | **uInt** | 4 byte | Points to the image data  |
 
-### Animations 
-A list of all animations:
+### 2. Animations 
 
-| Type       | Size   | Description    |
-|------------|--------|----------------|
-| **uShort** | 2 byte | Start keyframe |
-| **uShort** | 2 byte | animation ID?  |
+For each animations:
 
-### Bundels  + sheet informations
-You can get the beginning and the size from the header. 
+| Type       | Size   | Description                |
+|------------|--------|----------------------------|
+| **uShort** | 2 byte | Start keyframe index       |
+| **uShort** | 2 byte | Animation ID (like a name) |
 
-**Bundels**
+The end of the animation is the next animation starting keyframe. 
 
-A bundel is a set of cutouts. They are like different image layers.
-_Speculation:_ Maybe there can be a morphing animation between them?
+### 3. Layers
 
-For each bundel:
+A Layer is a set of cutouts, which get rendered in order.
+
+For each layer:
 
 | Type       | Size   | Description               |
 |------------|--------|---------------------------|
 | **uShort** | 2 byte | Start cutout index        |
-| **uShort** | 2 byte | Number of cutout          |
+| **uShort** | 2 byte | Number of cutouts         |
 
-**Sprite sheet informations**
 
-After this follows one **uInt** (4 byte) with the number of colortables. (there can be multiple sets?)
+### 4. Sprite sheet informations
 
-Then folow informations about the sprite sheets, for each sheet:
+At start there is a **uInt** (4 byte) with the size of the color table. 
+| **uInt**   | 4 byte | Size of the color table.     |
+
+This contains the infomations about each sprite sheet.
+The width and height can be any number but the game matches them to the given power (2^x).
+So the sizes should be 16,32,64,128,256,512,1024 so on.
+
+'The power of color table' determine the encoding of the ID sprite sheet.
+If the power is biger then 4 (16 colors) then each ID is saved as a **uChar** 1 byte.
+
+For each sheet:
 
 | Type       | Size   | Description              |
 |------------|--------|--------------------------|
@@ -69,26 +77,26 @@ Then folow informations about the sprite sheets, for each sheet:
 | **uChar**  | 1 byte | The power of height      |
 | **uShort** | 2 byte | The power of color table |
 
-### Keyframes
+### 5. Keyframes
 
 For each Keyframe:
 
 | Type       | Size   | Description                                                       |
 |------------|--------|-------------------------------------------------------------------|
-| **uShort** | 4 byte | Bundle index                                                      |
+| **uShort** | 4 byte | Layer index                                                       |
 | **uChar**  | 2 byte | Delay (ns?, s?)                                                   |
 | **uChar**  | 2 byte | Type: 1 - Start, 0 - Continue, 2 - End (End keyframe is not displayed?), 3 - effect marker? |
 | **uShort** | 4 byte | ingame x offset? (mostly 0)                                                 |
 | **uShort** | 4 byte | ingame y offset? (mostly 0)                                                 |
 
-If a starting keyframe is not _type_ 1, then the next keyframe will be a "no data" keyframe.
+
 
 <p align="center">
   <img src="https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/Sprite%20sheet/changed_blinking.gif"/>
 </p>
 > Changed blinking keyframes, the delay has been increased and the end keyframe has been moved forward.
 
-### Cutouts
+### 6. Cutouts
 
 A cutout is a part of sprite sheet, which is build with a given color table.
 
@@ -98,7 +106,7 @@ For each cutout:
 |------------|--------|--------------------------------------------------------------------------|
 | **uShort** | 2 byte | External sheet ID, if not 0 then the keyframe references a outside file  |
 | **uChar**  | 1 byte | Sprite sheet index                                                       |
-| **uChar**  | 1 byte | Color table index                                                        |
+| **uChar**  | 1 byte | Color table offset                                                       |
 | **Short**  | 2 byte | Anchor X, point of rotation and mirror                                   |
 | **Short**  | 2 byte | Anchor Y, point of rotation and mirror                                   |
 | **uShort** | 2 byte | X                                                                        |
@@ -117,17 +125,18 @@ For each cutout:
 </p>
 > Left, 'scale X' was set from 100 to 50. Right, 'colortable index' was set from 0 to 1 (this color table is used for the character portrait).
 
-### Color tables
-Each color table has 16 BGRA pixels.
+### 7. Color table
+The color table is build out if sets of 16 BGRA pixels.
+The size is 'size'*16*4
 
-### Image data
-The Image data just holds a index/offset to a color table value, but which color table should be used for a specific part of a image is only defined in the cutouts.
+### 8. Sprite sheet images
+The Image data just holds a index/offset to a color table value, but which color table should be used for a specific part of a image is defined in the cutouts.
 
 There are two known fromats: 
 
-**16 color:**
+**16 or less colors:**
 This is the most common format, in
-which each byte holds two indexes for a color table = two pixels.
+which each byte holds two indexes for a color table => two pixels.
 
 ```c++
 const char c = reader.readChar();
@@ -139,8 +148,8 @@ unsigned char index2 = (c >> 4) & 0x0F;
 </p>
 > Laharl's fourth sprite sheet out of 8. Left, the image IDs 0-15. Right, color image build with two separate color tables, one for the character and one for the portrait.
 
-**256 color: **
-Instead of a byte holding two indices, the byte itself is the index. The colortables have still 16 colors, but multiple colortables in a row are used to build the image.
+**up to 256 colors: **
+Each byte is one offset. This is used if colortable has more then 16 colors.
 
 ```c++
 /*
@@ -150,7 +159,7 @@ Instead of a byte holding two indices, the byte itself is the index. The colorta
  * IDImage - the 16 or 256 ID image (offset)
  */
 rgbaImage[i] = colortabels[cut.colortable*16 + IDImage[i]];
-``` 
+```
 
 
 
