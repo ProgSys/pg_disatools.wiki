@@ -1,12 +1,13 @@
-Most sprite sheets are located at 'SUBDATA.DAT/START.DAT/ANM000.DAT' and each sprite sheets is made of 7 parts:
+Most sprite sheets are located at `SUBDATA.DAT/START.DAT/ANM000.DAT` and each sprite sheets is made of 7 parts:
 
 1. Header + 4 data pointers
 2. Animations 
-3. Bundels + sprite sheets informations
-4. Keyframes
-5. Cutouts
-6. Color tables, each with 16 colors
-7. Sprite sheet images
+3. Layers 
+4. Sprite sheets informations
+5. Keyframes
+6. Cutouts
+7. Color table
+8. Sprite sheet images
 
 ### Header 
 
