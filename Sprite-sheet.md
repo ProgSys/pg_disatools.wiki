@@ -40,7 +40,7 @@ For each animations:
 | **uShort** | 2 byte | Start keyframe index       |
 | **uShort** | 2 byte | Animation ID (like a name) |
 
-The end of the animation is the next animation starting keyframe. 
+The end keyframe of an animation is the next animation starting keyframe. 
 
 ### 3. Layers
 
