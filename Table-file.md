@@ -1,7 +1,7 @@
 There are many different .DAT files, but table .DAT files, surprise, contain a table with various informations, like a exel table. This can be stats and attributes of characters and skills or even menu items, like the teleport destinations of the portal lady.
 
 Many of these files you can open via the [Data Editor](https://github.com/ProgSys/pg_disatools).
-The Data Editor used a simple scripting language to define these files, so you can easly edit them or add support for new table files.
+The Data Editor uses a simple scripting language to define these files, so you can easly edit them or add support for new table files.
 
 Many of these files has been dumped into google docs tables for easy viewing:
 
