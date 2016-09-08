@@ -7,7 +7,7 @@ Welcome to the pg_disatools wiki!
  * COLA - [Compressed Offset List Archive] (Compressed offset list archive) (START.DAT, ANM01.DAT, ...)
  * SOLA - [Sprite Offset List Archive] (Sprite offset list archive)
  * TX2 - [Textures] (Textures) (*.TX2)
- * TABLEDAT - [Table file] (Table file)
+ * TABLEDAT - [Table file] (Table file) (*.DAT)
 * Partially known:
  * IMY - [IMY] (IMY)
  * MPP
