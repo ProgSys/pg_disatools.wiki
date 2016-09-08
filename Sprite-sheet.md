@@ -59,13 +59,14 @@ After this follows one **uInt** (4 byte) with the number of colortables. (there 
 
 Then folow informations about the sprite sheets, for each sheet:
 
-| Type       | Size   | Description          |
-|------------|--------|----------------------|
-| **uInt**   | 4 byte | Pointer to the image |
-| **uShort** | 2 byte | Width                |
-| **uShort** | 2 byte | Height               |
-| **uShort** | 2 byte | Type???              |
-| **uShort** | 2 byte | Unknown              |
+| Type       | Size   | Description              |
+|------------|--------|--------------------------|
+| **uInt**   | 4 byte | Pointer to the image     |
+| **uShort** | 2 byte | Width                    |
+| **uShort** | 2 byte | Height                   |
+| **uChar**  | 1 byte | The power of width       |
+| **uChar**  | 1 byte | The power of height      |
+| **uShort** | 2 byte | The power of color table |
 
 ### Keyframes
 
@@ -75,9 +76,9 @@ For each Keyframe:
 |------------|--------|-------------------------------------------------------------------|
 | **uShort** | 4 byte | Bundle index                                                      |
 | **uChar**  | 2 byte | Delay (ns?, s?)                                                   |
-| **uChar**  | 2 byte | Type: 1 - Start, 0 - Continue, 2 - End (End keyframe is not displayed?), 3 - Loop marker? |
-| **uShort** | 4 byte | Uknown (mostly 0)                                                 |
-| **uShort** | 4 byte | Uknown (mostly 0)                                                 |
+| **uChar**  | 2 byte | Type: 1 - Start, 0 - Continue, 2 - End (End keyframe is not displayed?), 3 - effect marker? |
+| **uShort** | 4 byte | ingame x offset? (mostly 0)                                                 |
+| **uShort** | 4 byte | ingame y offset? (mostly 0)                                                 |
 
 If a starting keyframe is not _type_ 1, then the next keyframe will be a "no data" keyframe.
 
@@ -88,7 +89,7 @@ If a starting keyframe is not _type_ 1, then the next keyframe will be a "no dat
 
 ### Cutouts
 
-A cutout is a part of sprite sheet, witch build with a given color table.
+A cutout is a part of sprite sheet, which is build with a given color table.
 
 For each cutout:
 
