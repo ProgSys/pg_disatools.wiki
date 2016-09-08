@@ -14,3 +14,7 @@ Welcome to the pg_disatools wiki!
 
 # Tutorials
 * [Adding a blinking eye animation for Laharl] (Adding a blinking eye animation for Laharl) 
+
+# Other Wiki
+
+https://disgaea.rustedlogic.net/Main_Page
