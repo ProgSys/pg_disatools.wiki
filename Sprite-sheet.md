@@ -150,11 +150,11 @@ unsigned char index2 = (c >> 4) & 0x0F;
 
 **up to 256 colors:**
 
-Each byte is one offset. This is used if colortable has more then 16 colors.
+Each byte is one offset. This is used if used color table has more then 16 colors.
 
 ```c++
 /*
- * colortabels - every colortable as one long array
+ * colortabels - every color table as one long array
  * cut - the cutout information
  * cut.colortable - the colortable with cutout uses (start offset)
  * IDImage - the 16 or 256 ID image (offset)
