@@ -7,7 +7,7 @@ Many of these files has been dumped into google docs tables for easy viewing:
 
 https://docs.google.com/spreadsheets/d/1QuShaZsuQe1cRybufzAFD97f6xQ0JlLXDIvsynusxZc/edit#gid=1583258536 
 
-###Formats 
+###Format
 
 Here is a write up of the formats of same of the table files. For the other files you can just read the definition files of the [Data Editor](https://github.com/ProgSys/pg_disatools) lacated at `resources/dataFiles`.
 
