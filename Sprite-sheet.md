@@ -134,6 +134,7 @@ The image data holds a offset to a color table value, to this is also added a st
 There are two known fromats: 
 
 **16 or less colors:**
+
 This is the most common format, in
 which each byte holds two indexes for a color table => two pixels.
 
