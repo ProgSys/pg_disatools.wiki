@@ -57,6 +57,7 @@ For each layer:
 ### 4. Sprite sheet informations
 
 At start there is a **uInt** (4 byte) with the size of the color table. 
+
 | **uInt**   | 4 byte | Size of the color table.     |
 
 This contains the infomations about each sprite sheet.
