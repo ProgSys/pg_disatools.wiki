@@ -147,7 +147,8 @@ unsigned char index2 = (c >> 4) & 0x0F;
 </p>
 > Laharl's fourth sprite sheet out of 8. Left, the image IDs 0-15. Right, color image build with two separate color tables, one for the character and one for the portrait.
 
-**up to 256 colors: **
+**up to 256 colors:**
+
 Each byte is one offset. This is used if colortable has more then 16 colors.
 
 ```c++
