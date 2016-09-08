@@ -8,10 +8,12 @@ Welcome to the pg_disatools wiki!
  * SOLA - [Sprite Offset List Archive] (Sprite offset list archive)
  * TX2 - [Textures] (Textures) (*.TX2)
  * TABLEDAT - [Table file] (Table file) (*.DAT)
+ * SH - [Sprite sheet](Sprite sheet) 
 * Partially known:
  * IMY - [IMY] (IMY)
- * MPP
- * SH - [Sprite sheet](Sprite sheet) 
+ * MPD - [Map file](https://disgaea.rustedlogic.net/MPD_format)
+ * MPP - Map file textures and models
+
 
 # Tutorials
 * [Adding a blinking eye animation for Laharl] (Adding a blinking eye animation for Laharl) 
