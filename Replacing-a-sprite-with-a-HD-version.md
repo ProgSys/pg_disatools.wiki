@@ -27,7 +27,7 @@ Set the sprite ID (![icon](https://dl.dropboxusercontent.com/u/33065226/disgaea/
 
 <p align="center">
   <img src="https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/HD%20sprite%20tutorial/insert%20keyframe.png"/>
-
+</p>
 Now you are done! Before exporting the .SH file you can hide the old layer by clicking the eye icon (![icon](https://dl.dropboxusercontent.com/u/33065226/disgaea/Disgaea%20Tools%20v0.6.1%20alpha/resources/materials/icons/openeye.png)), hidden layers will not be exported. Also don't forget to save.
 
 Use the File Manager to import your new .SH back to enjoy your work ingame.
