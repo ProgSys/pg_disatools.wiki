@@ -12,7 +12,7 @@ Now we will need to set the color table offset ![img](https://dl.dropboxusercont
 
 <p align="center">
   <img src="https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/HD%20sprite%20tutorial/import%20HD%20sprite.png"/>
-NOTE: Your sprite will need to have less or equal then 32 colors.
 </p>
+>NOTE: Your sprite will need to have less or equal then 32 colors.
 
 #Insert it into the animation
