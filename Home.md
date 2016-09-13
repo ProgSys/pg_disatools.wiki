@@ -16,7 +16,9 @@ Welcome to the pg_disatools wiki!
 
 
 # Tutorials
-* [Adding a blinking eye animation for Laharl] (Adding a blinking eye animation for Laharl) 
+* Sprite sheet editor:
+ * [Adding a blinking eye animation for Laharl] (Adding a blinking eye animation for Laharl) 
+ * [Replacing a sprite with a HD version] (Replacing a sprite with a HD version) 
 
 # Other Wiki
 
