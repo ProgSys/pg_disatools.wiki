@@ -59,6 +59,9 @@ Afterwards split the one big keyframe with the right click menu at 162, 164 and 
 Note: At every frame there must be at least one keyframe defined, so if you want the export to be successful don't leave any gaps.
 
 You are done! Export the Sprite sheet as a .SH file and insert it back simmilar to the extraction, just backwards. 
+<p align="center">
+  <img src="https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/HD%20sprite%20tutorial/replace_old.png"/>
+</p>
 
 Note: You don't need to compress the `START.DAT` back, the game can handle the file being uncompressed.
 
