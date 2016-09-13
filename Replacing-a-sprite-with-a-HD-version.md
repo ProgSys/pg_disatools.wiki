@@ -20,7 +20,7 @@ Now we will need to set the color table offset (![img](https://dl.dropboxusercon
 >NOTE: Your sprite will need to have less or equal then 32 colors.
 
 #Insert the sprite into an  animation
-You can change any animation you want, but in this case we will changed the combat idle animation Nr. 38.
+You can change any animation you want, but in this case we will changed the combat idle animation Nr. 16/38.
 
 At first create a new layer above or below the old sprite and add a new keyframe into it. Make it start at 0 and end it, where the animation ends. You can do it via click & drop or just set it below.
 Set the sprite ID (![icon](https://dl.dropboxusercontent.com/u/33065226/disgaea/Disgaea%20Tools%20v0.6.1%20alpha/resources/materials/icons/spriteid.png)) to the ID of the sprite that we insert in the last step and the color table offset (![icon](https://dl.dropboxusercontent.com/u/33065226/disgaea/Disgaea%20Tools%20v0.6.1%20alpha/resources/materials/icons/colortable.png)) to 2. You will most likely need to reduce the scale (![icon](https://dl.dropboxusercontent.com/u/33065226/disgaea/Disgaea%20Tools%20v0.6.1%20alpha/resources/materials/icons/scale.png)) and adjust the other values. Try to overlap it with the old sprite as best as possible. 
