@@ -1,5 +1,9 @@
 In this tutorial we will replace the default combat sprite of Pleinair with a HD version.
 
+<p align="center">
+  <img src="https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/HD%20sprite%20tutorial/result.png"/>
+</p>
+
 Use the [`File Manager`] (https://github.com/ProgSys/pg_disatools) to extract the *.SH file you want to edit. The main *.SH files are located at `SUBDATA.DAT\START.DAT\ANM.DAT`. 
 
 NOTE: `START.DAT` is compressed you can uncompress it using the right click drop down menu. You don't need to compress it back the game can handle the file being uncompressed.
