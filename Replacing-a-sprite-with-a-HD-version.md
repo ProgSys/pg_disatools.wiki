@@ -1,4 +1,4 @@
-In this tutorial we will replace the default combat sprite of Pleinair with a HD version which I drew.
+In this tutorial we will replace the default combat sprite of Pleinair with a HD version.
 
 #Importing HD sprite
 There is no space in the existing sheets and also we want to use more colors, so at first we create a new sprite sheet with the size 512x512 and 32 colors:
@@ -15,4 +15,15 @@ Now we will need to set the color table offset (![img](https://dl.dropboxusercon
 </p>
 >NOTE: Your sprite will need to have less or equal then 32 colors.
 
-#Insert it into the animation
+#Insert the sprite into an  animation
+You can change any animation you want, but in this case we will changed the combat idle animation Nr. 38.
+
+At first create a new layer above or below the old sprite and add a new keyframe into it. Make it start at 0 and end there the animation end. You can do it via click & drop or just set it below.
+Set the sprite ID (![icon](https://dl.dropboxusercontent.com/u/33065226/disgaea/Disgaea%20Tools%20v0.6.1%20alpha/resources/materials/icons/spriteid.png)) to the ID of the sprite that we insert in the last step and the color table offset (![icon](https://dl.dropboxusercontent.com/u/33065226/disgaea/Disgaea%20Tools%20v0.6.1%20alpha/resources/materials/icons/colortable.png)) to 2. You will most likely need to reduce the scale (![icon](https://dl.dropboxusercontent.com/u/33065226/disgaea/Disgaea%20Tools%20v0.6.1%20alpha/resources/materials/icons/scale.png)) and adjust the other values. Try to overlap it with the old sprite as best as possible. 
+
+<p align="center">
+  <img src="https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/HD%20sprite%20tutorial/insert%20keyframe.png"/>
+
+New you are done! Before exporting the .SH file you can hide the old layer by clicking the eye icon (![icon](https://dl.dropboxusercontent.com/u/33065226/disgaea/Disgaea%20Tools%20v0.6.1%20alpha/resources/materials/icons/openeye.png)), hidden layers will not be exported. Also don't forget to save.
+
+Now you can import your new .SH back with the File Manager and enjoy your work ingame.
