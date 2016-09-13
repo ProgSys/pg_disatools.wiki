@@ -1,5 +1,9 @@
 In this tutorial we will replace the default combat sprite of Pleinair with a HD version.
 
+Use the [`File Manager`] (https://github.com/ProgSys/pg_disatools) to extract the *.SH file you want to edit. The main *.SH files are located at `SUBDATA.DAT\START.DAT\ANM.DAT`. 
+
+NOTE: `START.DAT` is compressed you can uncompress it using the right click drop down menu. You don't need to compress it back the game can handle the file being uncompressed.
+
 #Importing HD sprite
 There is no space in the existing sheets and also we want to use more colors, so at first we create a new sprite sheet with the size 512x512 and 32 colors:
 
@@ -27,3 +31,6 @@ Set the sprite ID (![icon](https://dl.dropboxusercontent.com/u/33065226/disgaea/
 Now you are done! Before exporting the .SH file you can hide the old layer by clicking the eye icon (![icon](https://dl.dropboxusercontent.com/u/33065226/disgaea/Disgaea%20Tools%20v0.6.1%20alpha/resources/materials/icons/openeye.png)), hidden layers will not be exported. Also don't forget to save.
 
 Use the File Manager to import your new .SH back to enjoy your work ingame.
+<p align="center">
+  <img src="https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/HD%20sprite%20tutorial/replace_old.png"/>
+</p>
