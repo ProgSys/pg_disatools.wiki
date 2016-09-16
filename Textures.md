@@ -15,7 +15,8 @@ They come in five types:
 | **uShort**  | 2 byte | image width      |
 | **uShort**  | 2 byte | image height     |
 | **uShort**  | 2 byte | Image type       |
-| **Unknown** | 2 byte |                  |
+| **uChar**   | 1 byte | Power of width   |
+| **uChar**   | 1 byte | Power of height  |
 | **uShort**  | 2 byte | Color table size |
 | **Unknown** | 2 byte |                  |
 | **uInt**    | 4 byte | is width*height  |
