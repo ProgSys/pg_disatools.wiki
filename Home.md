@@ -11,7 +11,7 @@ Welcome to the pg_disatools wiki!
  * SH - [Sprite sheet](Sprite sheet) 
 * Partially known:
  * IMY - [IMY] (IMY)
- * MPD - [Map file](https://disgaea.rustedlogic.net/MPD_format)
+ * MPD - [Map file](Map file)
  * MPP - Map file textures and models
 
 
