@@ -9,7 +9,8 @@ struct texdata textures[12];
 ``` 
 
 There are two texture layers and one shadow map(?) layer.
-[N, W, S, E, Top], [N, W, S, E, Top], [shadow mapA?, shadow mapB?]
+
+`[N, W, S, E, Top], [N, W, S, E, Top], [shadow mapA?, shadow mapB?]`
 
 ```c++
 typedef struct  { //8 bytes total
