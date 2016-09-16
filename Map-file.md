@@ -12,6 +12,8 @@ There are two texture layers and one shadow map(?) layer.
 
 `[N, W, S, E, Top], [N, W, S, E, Top], [shadow mapA?, shadow mapB?]`
 
+
+Each tex cord:
 ```c++
 typedef struct  { //8 bytes total
   unsigned char u, 
