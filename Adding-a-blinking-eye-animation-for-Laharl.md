@@ -10,7 +10,7 @@ Don't forget to make a backup of your files if something goes wrong!
 ## Extract Laharls sprite sheet
 
 You can use the [`File Manager`] (https://github.com/ProgSys/pg_disatools) to extract Laharl sprite sheet. 
-It is located inside `SUBDATA.DAT\START.DAT\ANM.DAT`. 
+It is located inside `SUBDATA.DAT\START.DAT\ANM00.DAT`. 
 
 <p align="center">
   <img src="https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/Laharl%20blink%20tutorial/extract%20Laharl.png"/>
