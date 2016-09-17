@@ -14,4 +14,4 @@ Names for randomizer coded in Shift-Jis.
 For each word for each table there is a offset saved as **uShort**(2 byte).
 
 ##Names
-Between the first offset and the next, is a name coded in Shift-Jis.
+Between the first offset and the next is a name coded in Shift-Jis.
