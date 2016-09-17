@@ -9,6 +9,7 @@ Welcome to the pg_disatools wiki!
  * TX2 - [Textures] (Textures) (*.TX2)
  * TABLEDAT - [Table file] (Table file) (*.DAT)
  * SH - [Sprite sheet](Sprite sheet) 
+ * NAME.DAT - [NAME.DAT](NAME.DAT) 
 * Partially known:
  * IMY - [IMY] (IMY)
  * MPD - [Map file](Map file)
