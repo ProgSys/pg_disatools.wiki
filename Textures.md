@@ -18,7 +18,7 @@ They come in five types:
 | **uChar**   | 1 byte | Power of width   |
 | **uChar**   | 1 byte | Power of height  |
 | **uShort**  | 2 byte | Color table size |
-| **Unknown** | 2 byte |                  |
+| **uShort**  | 2 byte | Number of color tabels                 |
 | **uInt**    | 4 byte | is width*height  |
 
 If color table size is bigger zero, then BGRA colors follow the header. Note, even if color table 16/255 is used there can be less or even more colors be stored.
