@@ -126,7 +126,7 @@ For each cutout:
 
 ### 7. Color table
 The color table is build out if sets of 16 BGRA pixels.
-The size is 'size'*16*4
+The size is 'size'\*16\*4
 
 ### 8. Sprite sheet images
 The image data holds a offset to a color table value, to this is also added a starting offset, which is defined in the cutouts. This means to fully reconstruct the colors you also need to use the cutouts.
