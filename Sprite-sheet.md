@@ -72,7 +72,8 @@ For each sheet:
 | **uInt**   | 4 byte | Pointer to the image     |
 | **uShort** | 2 byte | Width                    |
 | **uShort** | 2 byte | Height                   |
-| **uShort** | 2 byte | The power of color table |
+| **uChar**  | 1 byte | image swizzled (not used on PC) |
+| **uChar**  | 1 byte | The power of color table |
 | **uChar**  | 1 byte | The power of width       |
 | **uChar**  | 1 byte | The power of height      |
 
