@@ -2,7 +2,7 @@
 This mod replaces the low res Priere art with a HD version.
 
 *Preview:*
-![preview](http://images.akamai.steamusercontent.com/ugc/251464760140927993/67EA634A961F8392F7401799789D860F04CB6648/)
+![preview](http://images.akamai.steamusercontent.com/ugc/251464760140927993/67EA634A961F8392F7401799789D860F04CB6648/?interpolation=lanczos-none&output-format=jpeg&output-quality=95&fit=inside|1024:577&composite-to%3D%2A%2C%2A%7C1024%3A577&background-color=black)
 
 ###Downlaod
 https://dl.dropboxusercontent.com/u/33065226/disgaea/mods/priere%20image%20HD/priere%20image%20HD.zip
