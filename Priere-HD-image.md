@@ -8,8 +8,7 @@ This mod replaces the low res Priere art with a HD version.
 https://dl.dropboxusercontent.com/u/33065226/disgaea/mods/priere%20image%20HD/priere%20image%20HD.zip
 
 ###Install
-1. Get the 'Unofficial tools for Disgaea PC' and start the File Manager. 
-	(https://github.com/ProgSys/pg_disatools)
+1. [Get the 'Unofficial tools for Disgaea PC' and start the File Manager.](https://github.com/ProgSys/pg_disatools)
 2. Navigate to 'Steam\SteamApps\common\Disgaea PC'.
 3. Make a backup copy of 'SUBDATA.DAT' in case something goes wrong or you want to remove the mod.
 4. Open 'SUBDATA.DAT' and uncompress START.DAT to any target folder.
@@ -22,5 +21,5 @@ If correctly done it should display the HD version ingame.
 
 ###Uninstall
 Version A: Navigate to 'Steam\SteamApps\common\Disgaea PC' and replace 'SUBDATA.DAT' with your backup.
-Version B: In steam 'Verify Integrity of Game Cache' of 'Disgaea PC' to redownload the original files.
-	 (https://support.steampowered.com/kb_article.php?ref=2037-QEUH-3335&l=english)
+Version B: In steam ['Verify Integrity of Game Cache'](https://support.steampowered.com/kb_article.php?ref=2037-QEUH-3335&l=english) of 'Disgaea PC' to redownload the original files.
+	 
