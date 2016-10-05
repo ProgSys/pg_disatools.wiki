@@ -18,7 +18,7 @@ https://dl.dropboxusercontent.com/u/33065226/disgaea/mods/priere%20image%20HD/pr
 6. Open ANM00.DAT, replace '4013_FILE:SH' with the given file and hit save.
 ![img](https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/HD%20sprite%20tutorial/replace_old.png)
 7. Now everything backwards, open 'START.DAT', replace 'ANM00.DAT' with your new version and save. 
-8. At last open 'SUBDATA.DAT', replace 'START.DAT' and save.
+8. At last open 'SUBDATA.DAT', replace 'START.DAT' and save. You **don't** need to compress 'START.DAT' back, the game works fine with decompressed files.
 
 If correctly done it should display the HD version ingame.
 
