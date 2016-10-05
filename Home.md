@@ -21,6 +21,8 @@ Welcome to the pg_disatools wiki!
  * [Adding a blinking eye animation for Laharl] (Adding a blinking eye animation for Laharl) 
  * [Replacing a sprite with a HD version] (Replacing a sprite with a HD version) 
 
+# Mods
+* [Priere HD image] (Priere HD image) 
 # Other Wiki
 
 https://disgaea.rustedlogic.net/Main_Page
