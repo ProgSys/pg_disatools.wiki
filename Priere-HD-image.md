@@ -21,6 +21,6 @@ https://dl.dropboxusercontent.com/u/33065226/disgaea/mods/priere%20image%20HD/pr
 If correctly done it should display the HD version ingame.
 
 ###Uninstall
-Version A: Navigate to 'Steam\SteamApps\common\Disgaea PC' and replace 'SUBDATA.DAT' with your backup.
-Version B: In steam ['Verify Integrity of Game Cache'](https://support.steampowered.com/kb_article.php?ref=2037-QEUH-3335&l=english) of 'Disgaea PC' to redownload the original files.
+* Version A: Navigate to 'Steam\SteamApps\common\Disgaea PC' and replace 'SUBDATA.DAT' with your backup.
+* Version B: In steam ['Verify Integrity of Game Cache'](https://support.steampowered.com/kb_article.php?ref=2037-QEUH-3335&l=english) of 'Disgaea PC' to redownload the original files.
 	 
