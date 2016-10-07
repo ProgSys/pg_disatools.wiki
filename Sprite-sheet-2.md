@@ -1,5 +1,6 @@
 Sprite sheet of Disgaea PC 2.
 
+Hex Workshop struct:
 ```c++
 #include "standard-types.hsl"
 
@@ -152,3 +153,5 @@ struct SH2HFILE
 } sh2file;
 
 ```
+
+After this folows the color table and image data. 
