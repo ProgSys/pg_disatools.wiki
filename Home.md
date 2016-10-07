@@ -3,14 +3,14 @@ Welcome to the pg_disatools wiki!
 # File formats
 * Well known:
  * Disgaea 1:
-   * PSPFS_v1 - [Playstation Portable File System] (PSPFS_v1) (DATA.DAT and SUBDATA.DAT)
-   * OLA - [Offset List Archive] (Offset list archive) (decompressed START.DAT, ANM01.DAT, ...)
-   * COLA - [Compressed Offset List Archive] (Compressed offset list archive) (START.DAT, ANM01.DAT, ...)
-   * SOLA - [Sprite Offset List Archive] (Sprite offset list archive)
-   * TX2 - [Textures] (Textures) (*.TX2)
-   * TABLEDAT - [Table file] (Table file) (*.DAT)
-   * SH - [Sprite sheet](Sprite sheet) 
-   * NAME.DAT - [NAME.DAT](NAME.DAT) 
+    * PSPFS_v1 - [Playstation Portable File System] (PSPFS_v1) (DATA.DAT and SUBDATA.DAT)
+    * OLA - [Offset List Archive] (Offset list archive) (decompressed START.DAT, ANM01.DAT, ...)
+    * COLA - [Compressed Offset List Archive] (Compressed offset list archive) (START.DAT, ANM01.DAT, ...)
+    * SOLA - [Sprite Offset List Archive] (Sprite offset list archive)
+    * TX2 - [Textures] (Textures) (*.TX2)
+    * TABLEDAT - [Table file] (Table file) (*.DAT)
+    * SH - [Sprite sheet](Sprite sheet) 
+    * NAME.DAT - [NAME.DAT](NAME.DAT) 
 * Partially known:
  * Disgaea 1:
    * IMY - [IMY] (IMY)
