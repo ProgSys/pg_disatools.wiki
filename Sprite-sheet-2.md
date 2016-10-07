@@ -1,3 +1,5 @@
+Sprite sheet of Disgaea PC 2.
+
 ```c++
 struct sh2Header{
  uint16 unknown;
