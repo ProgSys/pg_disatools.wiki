@@ -13,11 +13,11 @@ Welcome to the pg_disatools wiki!
     * NAME.DAT - [NAME.DAT](NAME.DAT) 
 * Partially known:
  * Disgaea 1:
-   * IMY - [IMY] (IMY)
-   * MPD - [Map file](Map file)
-   * MPP - Map file textures and models
+    * IMY - [IMY] (IMY)
+    * MPD - [Map file](Map file)
+    * MPP - Map file textures and models
  * Disgaea 2:
-   * SH - [Sprite sheet 2](Sprite sheet 2) 
+    * SH - [Sprite sheet 2](Sprite sheet 2) 
 
 
 # Tutorials
