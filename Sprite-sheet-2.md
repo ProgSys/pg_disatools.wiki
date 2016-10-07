@@ -16,8 +16,14 @@ struct sh2Header{
 ```c++
 struct sh2Address{
  uint32 address01;
- uint32 address01;
- uint32 address01;
- uint32 address01;
+ uint32 address02;
+ uint32 address03;
+ uint32 address04;
+ uint32 address05;
+ uint32 address06;
+ uint32 address07;
+ uint32 address08;
+ uint32 address09;
+ uint32 zero;
 }
 ```
