@@ -5,7 +5,7 @@ struct sh2Header{
  uint16 unknown;
  uint16 number_of_data1; //each 8 byte
  uint16 number_of_data2; //each 12 byte
- uint16 unknown; 
+ uint16 number_of_data3; //each 12 byte
  uint16 unknown; 
  uint16 unknown; 
  uint16 unknown; 
