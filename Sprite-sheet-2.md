@@ -14,7 +14,7 @@ struct sh2Header{
 ```
 
 ```c++
-struct sh2Address{
+struct sh2Addresses{
  uint32 address01;
  uint32 address02;
  uint32 address03;
