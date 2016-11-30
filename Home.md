@@ -33,5 +33,5 @@ Welcome to the pg_disatools wiki!
 
 # Other Wikis
 
-https://disgaea.rustedlogic.net/Main_Page
-https://plus.google.com/+flibitijibibo/posts/crMTL5c4pfb
+* https://disgaea.rustedlogic.net/Main_Page
+* https://plus.google.com/+flibitijibibo/posts/crMTL5c4pfb
