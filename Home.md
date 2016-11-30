@@ -31,6 +31,7 @@ Welcome to the pg_disatools wiki!
 * [Mod Index](http://steamcommunity.com/app/405900/discussions/4/371918937281416805/)
 * [Priere HD image] (Priere HD image) 
 
-# Other Wiki
+# Other Wikis
 
 https://disgaea.rustedlogic.net/Main_Page
+https://plus.google.com/+flibitijibibo/posts/crMTL5c4pfb
