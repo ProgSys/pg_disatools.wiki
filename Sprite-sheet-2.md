@@ -3,7 +3,7 @@ Sprite sheet of Disgaea PC 2.
 Hex Workshop struct:
 ```c++
 #include "standard-types.hsl"
-
+#pragma maxarray(8192); 
 #pragma displayname("Disgaea2SpriteSheetArchive/dat ") ;
 #pragma fileextensions(".dat") ;
 
@@ -54,7 +54,8 @@ struct SH2ADDRESSES
 struct SH2DATA1
 {
 	ui32 id;
-	ui32 offset;
+	ui16 unknown0;
+	ui16 unknown1;
 } sh2fileDATA1;
 
 struct SH2DATA2
