@@ -8,7 +8,7 @@ Use the [`File Manager`] (https://github.com/ProgSys/pg_disatools) to extract th
 
 NOTE: `START.DAT` is compressed you can uncompress it using the right click drop down menu. You don't need to compress it back the game can handle the file being uncompressed.
 
-#Importing HD sprite
+# Importing HD sprite
 There is no space in the existing sheets and also we want to use more colors, so at first we create a new sprite sheet with the size 512x512 and 32 colors:
 
 <p align="center">
@@ -23,7 +23,7 @@ Now we will need to set the color table offset (![img](https://raw.githubusercon
 </p>
 >NOTE: Your sprite will need to have less or equal then 32 colors.
 
-#Insert the sprite into an  animation
+# Insert the sprite into an  animation
 You can change any animation you want, but in this case we will changed the combat idle animation Nr. 16/38.
 
 At first create a new layer above or below the old sprite and add a new keyframe into it. Make it start at 0 and end it, where the animation ends. You can do it via click & drop or just set it below.
@@ -32,7 +32,7 @@ Set the sprite ID (![icon](https://raw.githubusercontent.com/ProgSys/pg_disatool
 <p align="center">
   <img src="https://github.com/ProgSys/pg_disatools/blob/master/images/HD%20sprite%20tutorial/insert%20keyframe.png"/>
 </p>
-Now you are done! Before exporting the .SH file you can hide the old layer by clicking the eye icon (![icon](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/icons/openeye.png)), hidden layers will not be exported. Also don't forget to save.
+Now you are done! Before exporting the .SH file you can hide the old layer by clicking the eye icon (![eyeicon](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/icons/openeye.png)), hidden layers will not be exported. Also don't forget to save.
 
 Use the File Manager to import your new .SH back to enjoy your work ingame.
 <p align="center">
