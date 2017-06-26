@@ -1,5 +1,7 @@
 Welcome to the pg_disatools wiki!
 
+[Test page](Test page)
+
 # File formats
 * Well known:
  * Disgaea 1:
