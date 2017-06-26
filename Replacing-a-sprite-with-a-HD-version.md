@@ -32,7 +32,7 @@ Set the sprite ID (![icon](https://raw.githubusercontent.com/ProgSys/pg_disatool
 <p align="center">
   <img src="https://github.com/ProgSys/pg_disatools/blob/master/images/HD%20sprite%20tutorial/insert%20keyframe.png"/>
 </p>
-Now you are done! Before exporting the .SH file you can hide the old layer by clicking the eye icon (![eyeicon](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/icons/openeye.png)), hidden layers will not be exported. Also don't forget to save.
+Now you are done! Before exporting the .SH file you can hide the old layer by clicking the eye icon (![eyeicon](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/icons/openeye.png)) , hidden layers will not be exported. Also don't forget to save.
 
 Use the File Manager to import your new .SH back to enjoy your work ingame.
 <p align="center">
