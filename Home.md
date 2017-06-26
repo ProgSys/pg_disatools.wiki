@@ -17,7 +17,7 @@ Welcome to the pg_disatools wiki!
     * MPD - [Map file](Map-file)
     * MPP - Map file textures and models
  * Disgaea 2:
-    * SH - [Sprite sheet 2](Sprite sheet 2) 
+    * SH - [Sprite sheet 2](Sprite-sheet-2) 
 
 
 # Tutorials
