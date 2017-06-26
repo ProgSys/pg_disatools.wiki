@@ -9,7 +9,7 @@ Welcome to the pg_disatools wiki!
     * SOLA - [Sprite Offset List Archive](Sprite-offset-list-archive)
     * TX2 - [Textures](Textures) (*.TX2)
     * TABLEDAT - [Table file](Table-file) (*.DAT)
-    * SH - [Sprite sheet](Sprite sheet) 
+    * SH - [Sprite sheet](Sprite-sheet) 
     * NAME.DAT - [NAME.DAT](NAME.DAT) 
 * Partially known:
  * Disgaea 1:
