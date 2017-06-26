@@ -1,6 +1,6 @@
 Welcome to the pg_disatools wiki!
 
-[Testpage](Testpage)
+[Test page](Testpage)
 
 # File formats
 * Well known:
