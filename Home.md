@@ -3,18 +3,18 @@ Welcome to the pg_disatools wiki!
 # File formats
 * Well known:
  * Disgaea 1:
-    * PSPFS_v1 - [Playstation Portable File System] (PSPFS_v1) (DATA.DAT and SUBDATA.DAT)
-    * OLA - [Offset List Archive] (Offset list archive) (decompressed START.DAT, ANM01.DAT, ...)
-    * COLA - [Compressed Offset List Archive] (Compressed offset list archive) (START.DAT, ANM01.DAT, ...)
-    * SOLA - [Sprite Offset List Archive] (Sprite offset list archive)
-    * TX2 - [Textures] (Textures) (*.TX2)
-    * TABLEDAT - [Table file] (Table file) (*.DAT)
+    * PSPFS_v1 - [Playstation Portable File System](PSPFS_v1) (DATA.DAT and SUBDATA.DAT)
+    * OLA - [Offset List Archive](Offset-list-archive) (decompressed START.DAT, ANM01.DAT, ...)
+    * COLA - [Compressed Offset List Archive](Compressed-offset-list-archive) (START.DAT, ANM01.DAT, ...)
+    * SOLA - [Sprite Offset List Archive](Sprite-offset-list-archive)
+    * TX2 - [Textures](Textures) (*.TX2)
+    * TABLEDAT - [Table file](Table-file) (*.DAT)
     * SH - [Sprite sheet](Sprite sheet) 
     * NAME.DAT - [NAME.DAT](NAME.DAT) 
 * Partially known:
  * Disgaea 1:
-    * IMY - [IMY] (IMY)
-    * MPD - [Map file](Map file)
+    * IMY - [IMY](IMY)
+    * MPD - [Map file](Map-file)
     * MPP - Map file textures and models
  * Disgaea 2:
     * SH - [Sprite sheet 2](Sprite sheet 2) 
@@ -22,14 +22,14 @@ Welcome to the pg_disatools wiki!
 
 # Tutorials
 * Sprite sheet editor:
- * [Adding a blinking eye animation for Laharl] (Adding a blinking eye animation for Laharl) 
+ * [Adding a blinking eye animation for Laharl](Adding-a-blinking-eye-animation-for-Laharl) 
  * [Replacing a sprite with a HD version](Replacing-a-sprite-with-a-HD-version) 
 * Some random stuff
  * [Issue about adding a new class](https://github.com/ProgSys/pg_disatools/issues/8)
 
 # Mods
 * [Mod Index](http://steamcommunity.com/app/405900/discussions/4/371918937281416805/)
-* [Priere HD image] (Priere HD image) 
+* [Priere HD image](Priere-HD-image) 
 
 # Other Wikis
 
