@@ -22,10 +22,10 @@ Welcome to the pg_disatools wiki!
 
 # Tutorials
 * Sprite sheet editor:
- * [Adding a blinking eye animation for Laharl](Adding-a-blinking-eye-animation-for-Laharl) 
- * [Replacing a sprite with a HD version](Replacing-a-sprite-with-a-HD-version) 
+   * [Adding a blinking eye animation for Laharl](Adding-a-blinking-eye-animation-for-Laharl) 
+   * [Replacing a sprite with a HD version](Replacing-a-sprite-with-a-HD-version) 
 * Some random stuff
- * [Issue about adding a new class](https://github.com/ProgSys/pg_disatools/issues/8)
+   * [Issue about adding a new class](https://github.com/ProgSys/pg_disatools/issues/8)
 
 # Mods
 * [Mod Index](http://steamcommunity.com/app/405900/discussions/4/371918937281416805/)
