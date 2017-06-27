@@ -15,8 +15,8 @@ There is no space in the existing sheets and also we want to use more colors, so
   <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/HD%20sprite%20tutorial/new%20sprite%20sheet.png"/>
 </p>
 
-Next navigate to the new empty sprite sheet, using the arrows and create a new sprite (![icon](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/icons/newcutout.png)) and select it. 
-Now we will need to set the color table offset (![img](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/icons/colortable.png)), which also defines the starting offset where the 32 colors will be insert, when we import the new sprite. If you open the color table view you will notice that the colors 32+ are empty, so set the color table offset to 2 (2*16 = 32!) and press enter to lock it in. After this right click the sprite and select import as color and select your sprite you want to import. Press 'Yes' in both message boxes and you should see the sprite:
+Next navigate to the new empty sprite sheet, using the arrows and create a new sprite (![icon](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/icons/newcutout.png)) at 0,0 and select it. 
+Now we will need to set the color table offset (![img](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/icons/colortable.png)), which also defines the starting offset where the 32 colors will be insert, when we import the new sprite. If you open the color table view you will notice that the colors 32+ are empty, so set the color table offset to 2 (2*16 = 32!) and press enter to lock it in. If there are not enogh space in the color table, then just set the offset to the last offset. The colors should insert automatically. After this right click the sprite and select 'import as color' and select your sprite you want to import. Press 'Yes' in both message boxes and you should see the sprite:
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/HD%20sprite%20tutorial/import%20HD%20sprite.png"/>
@@ -27,11 +27,13 @@ Now we will need to set the color table offset (![img](https://raw.githubusercon
 You can change any animation you want, but in this case we will changed the combat idle animation Nr. 16/38.
 
 At first create a new layer above or below the old sprite and add a new keyframe into it. Make it start at 0 and end it, where the animation ends. You can do it via click & drop or just set it below.
-Set the sprite ID (![icon](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/icons/spriteid.png)) to the ID of the sprite that we insert in the last step and the color table offset (![icon](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/icons/colortable.png)) to 2. You will most likely need to reduce the scale (![icon](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/icons/scale.png)) and adjust the other values. Try to overlap it with the old sprite as best as possible. 
+Set the sprite ID (![icon](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/icons/spriteid.png)) to the ID of the sprite that we insert in the last step and the color table offset (![icon](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/icons/colortable.png)) to 2. Or you can just select the cutout and press 'Replace' in the keyframe context menu. You will notice that it is too big and will be located at the wrong position. To quickly fix this, select one of the original keyframes and then press 'Copy from selected > Fit to selected' in the context menu of the added keyframe. This will fit the size and position as best as it can to match the selected keyframe settings. This way you have some base settings that you can adjust manually.
 
 <p align="center">
   <img src="https://github.com/ProgSys/pg_disatools/blob/master/images/HD%20sprite%20tutorial/insert%20keyframe.png"/>
 </p>
+
+If you wish to add more frames in between, then just split the keyframe at any location and change the settings.
 
 Now you are done! Before exporting the .SH file you can hide the old layer by clicking the eye icon (![eyeicon](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/icons/openeye.png)) , hidden layers will not be exported. Also don't forget to save.
 
