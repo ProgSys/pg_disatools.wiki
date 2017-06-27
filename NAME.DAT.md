@@ -10,8 +10,8 @@ Names for randomizer coded in Shift-Jis.
 | **uShort** | 2 byte | Number of words, table 3       |
 | **uShort** | 2 byte | Number of words, table 4       |
 
-##Offset list
+## Offset list
 For each word for each table there is a offset saved as **uShort**(2 byte).
 
-##Names
+## Names
 Between the first offset and the next is a name coded in Shift-Jis.
