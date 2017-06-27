@@ -27,12 +27,16 @@ Now we will need to set the color table offset (![img](https://raw.githubusercon
 You can change any animation you want, but in this case we will changed the combat idle animation Nr. 16/38.
 
 At first create a new layer above or below the old sprite and add a new keyframe into it. Make it start at 0 and end it, where the animation ends. You can do it via click & drop or just set it below.
-Set the sprite ID (![icon](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/icons/spriteid.png)) to the ID of the sprite that we insert in the last step and the color table offset (![icon](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/icons/colortable.png)) to 2. Or you can just select the cutout and press 'Replace' in the keyframe context menu. You will notice that it is too big and will be located at the wrong position. To quickly fix this, select one of the original keyframes and then press 'Copy from selected > Fit to selected' in the context menu of the added keyframe. This will fit the size and position as best as it can to match the selected keyframe settings. This way you have some base settings that you can adjust manually.
-
+Set the sprite ID (![icon](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/icons/spriteid.png)) to the ID of the sprite that we insert in the last step and the color table offset (![icon](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/icons/colortable.png)) to 2. Or you can just select the cutout and press 'Replace' in the keyframe context menu. 
 <p align="center">
   <img src="https://github.com/ProgSys/pg_disatools/blob/master/images/HD%20sprite%20tutorial/insert%20keyframe.png"/>
 </p>
 
+You will notice that it is too big and will be located at the wrong position. To quickly fix this, select one of the original keyframes and then press 'Copy from selected > Fit to selected' in the context menu of the added keyframe. This will fit the size and position as best as it can to match the selected keyframe settings. This way you have some base settings that you can adjust manually.
+
+<p align="center">
+  <img src="https://github.com/ProgSys/pg_disatools/blob/master/images/HD%20sprite%20tutorial/set%20settings.png"/>
+</p>
 If you wish to add more frames in between, then just split the keyframe at any location and change the settings.
 
 Now you are done! Before exporting the .SH file you can hide the old layer by clicking the eye icon (![eyeicon](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/icons/openeye.png)) , hidden layers will not be exported. Also don't forget to save.
