@@ -1,7 +1,7 @@
 Names for randomizer coded in Shift-Jis.
 
-#Format
-##Header
+# Format
+## Header
 
 | Type     | Size   | Description               |
 |----------|--------|---------------------------|
