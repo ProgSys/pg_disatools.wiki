@@ -13,7 +13,7 @@ Most sound files (.OGG) can be moved out the archive and the game will still fin
 | **Unknown** | 4 byte | always zero, it could be that the 'Number of files' is a long |
 
 * Next is a mapping table wich contains inforamtion about each file:
- * Size: Number of files * 52 bytes
+      * Size: Number of files * 52 bytes
 
 | Type       | Size    | Description                                             |
 |------------|---------|---------------------------------------------------------|
