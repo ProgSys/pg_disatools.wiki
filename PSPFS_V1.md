@@ -12,7 +12,8 @@ Most sound files (.OGG) can be moved out the archive and the game will still fin
 | **uInt**    | 4 byte | Number of files                                               |
 | **Unknown** | 4 byte | always zero, it could be that the 'Number of files' is a long |
 
-* For each file:
+* Next is a mapping table wich contains inforamtion about each file:
+ * Size: Number of files * 52 bytes
 
 | Type       | Size    | Description                                             |
 |------------|---------|---------------------------------------------------------|
@@ -21,5 +22,4 @@ Most sound files (.OGG) can be moved out the archive and the game will still fin
 | **uInt**   | 4 byte  | File size                                               |
 | **uInt**   | 4 byte  | Pointer to file                                         |
 
-* For each file:
- * Data of each file
+* The remaining data contains the actual files
