@@ -43,7 +43,7 @@ There are two types of script languages used, we will call them TALK and PROGRAM
 * Handles opening hardcoded menus like the area select, shop, assembly, etc
 
 **PROGRAMM** 
-* Will call talk entries for dialog
+* Will call TALK scripts
 
 
 Each command is identified by exacly one byte. Then commands are then followed by x number of arguments. In most cases its just one.
