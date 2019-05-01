@@ -42,7 +42,7 @@ There are two types of script languages used, we will call them TALK and PROGRAM
 * Handles displayed portraits and there position/animation
 * Handles opening hardcoded menus like the area select, shop, assembly, etc
 
-**SCRIPT** 
+**PROGRAMM** 
 * Will call talk entries for dialog
 
 
