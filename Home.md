@@ -16,6 +16,7 @@ Welcome to the pg_disatools wiki!
     * IMY - [IMY](IMY)
     * MPD - [Map file](Map-file)
     * MPP - Map file textures and models
+    * TALK.DAT - [TALK.DAT](TALK.DAT)
  * Disgaea 2:
     * SH - [Sprite sheet 2](Sprite-sheet-2) 
 
