@@ -34,4 +34,4 @@ Welcome to the pg_disatools wiki!
 # Other Wikis
 
 * https://disgaea.rustedlogic.net/Main_Page
-* https://plus.google.com/+flibitijibibo/posts/crMTL5c4pfb
+* https://docs.google.com/spreadsheets/d/1MYNmJSyu4ALg_DKorY1bQ3Lc7FbME6Bl0tXcfHfZi40/edit#gid=0
