@@ -55,16 +55,25 @@ List of shared commands between TALK and PROGRAMM:
 | Call   | 0C        | TALK Id to call, opcode (type of script?) | 2 byte (uShort), 1 byte (Enum) | Runs the TALK script     |
 | Script | 0B        | PROGRAMM Id to call                       | 3 byte (uInt)                  | Runs the PROGRAMM script |
 | Return | FF        | None                                      |                                | End of script            |
+| Set  | 09        |           | 2 byte (uShort) | Sets some value? |
 
 Exculusive commands to PROGRAMM:
 
 | Name | Hex Value | Arguments | Arguments Size  | Description      |
 |------|-----------|-----------|-----------------|------------------|
-| Set  | 09        |           | 2 byte (uShort) | Sets some value? |
 |      |           |           |                 |                  |
 
 Exculusive commands to TALK:
-
-| Name        | Hex Value | Description                                                   |
-|-------------|-----------|---------------------------------------------------------------|
-| Call  | 0C | The script id                                                 |
+| Name           | Hex Value | Arguments                                                                                            | Arguments Size  | Description                                                                                                                                                            |
+|----------------|-----------|------------------------------------------------------------------------------------------------------|-----------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| PopUp          | 07        | Pop up window style                                                                                  | 2 byte (uShort) | The style of pop up window                                                                                                                                             |
+| Portrait       | 05        | Character portrait Id                                                                                | 2 byte (uShort) | Character portrait to display                                                                                                                                          |
+| CharLeft       | 04        |                                                                                                      |                 |                                                                                                                                                                        |
+| CharMid        | 0E        |                                                                                                      |                 |                                                                                                                                                                        |
+| CharRight      | 18        |                                                                                                      |                 |                                                                                                                                                                        |
+| NameLabel      | 08        |                                                                                                      |                 |                                                                                                                                                                        |
+| Dialog         | 01        |                                                                                                      |                 |                                                                                                                                                                        |
+| Confirm [Done] | 03        |                                                                                                      |                 |                                                                                                                                                                        |
+| Confirm        |           |                                                                                                      |                 |                                                                                                                                                                        |
+| Select         | 14        | If it is the first select, then it must follow by a number of menu options, else it has no arguments | 1 byte (UChar)  | Defines a conversation selection entry,  a dialog command must follow directly afterwards. If it the first entry then it also must define the number of total entrys.  |
+| EndSelect      | FD        | None                                                                                                 |                 | Marks the end of conversation selection.                                                                                                                               |
