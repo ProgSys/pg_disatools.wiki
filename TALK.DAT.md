@@ -35,9 +35,36 @@ For each script (32 byte):
 
 Each script byte size can be calculated by subtracting the next start address with the current.
 
-Each command is identified by exacly one byte. Usualy commands are then followed by one argument.
-Here is a list of known commands:
+There are two types of script languages used, we will call them TALK and PROGRAMM. Both have exclusive commands to there system, but there are commands which both share.
+
+**TALK** 
+* Handles all the dialog in the game
+* Handles displayed portraits and there position/animation
+* Handles opening hardcoded menus like the area select, shop, assembly, etc
+
+**SCRIPT** 
+* Will call talk entries for dialog
+
+
+Each command is identified by exacly one byte. Then commands are then followed by x number of arguments. In most cases its just one.
+
+List of shared commands between TALK and PROGRAMM:
+
+| Name   | Hex Value | Arguments                                 | Arguments Size                 | Description              |
+|--------|-----------|-------------------------------------------|--------------------------------|--------------------------|
+| Call   | 0C        | TALK Id to call, opcode (type of script?) | 2 byte (uShort), 1 byte (Enum) | Runs the TALK script     |
+| Script | 0B        | PROGRAMM Id to call                       | 3 byte (uInt)                  | Runs the PROGRAMM script |
+| Return | FF        | None                                      |                                | End of script            |
+
+Exculusive commands to PROGRAMM:
+
+| Name | Hex Value | Arguments | Arguments Size  | Description      |
+|------|-----------|-----------|-----------------|------------------|
+| Set  | 09        |           | 2 byte (uShort) | Sets some value? |
+|      |           |           |                 |                  |
+
+Exculusive commands to TALK:
 
 | Name        | Hex Value | Description                                                   |
 |-------------|-----------|---------------------------------------------------------------|
-| **uShort**  | 2 byte | The script id                                                 |
+| Call  | 0C | The script id                                                 |
