@@ -10,6 +10,7 @@ Conatins scripts, mainly for cutscenes
 | **uInt**    | 4 byte | Number of scripts again                                       |
 
 For each script (32 byte):
+
 | Type        | Size   | Description                                                   |
 |-------------|--------|---------------------------------------------------------------|
 | **uInt**    | 4 byte | Start address (The header size is not counted, therefore is first value is 0) |
@@ -34,6 +35,7 @@ Each script byte size can be calculated by subtracting the next start address wi
 
 Each command is identified by exacly one byte. Usualy commands are then followed by one argument.
 Here is a list of known commands:
+
 | Name        | Hex Value | Description                                                   |
 |-------------|-----------|---------------------------------------------------------------|
 | **uShort**  | 2 byte | The script id                                                 |
