@@ -164,3 +164,5 @@ bool decompressIMYSimple(PG::STREAM::In* instream, PG::STREAM::InOut* outstream)
 }
 
 ```
+
+Note: Another used compression is YKCMP_V1 https://github.com/iltrof/ykcmp
