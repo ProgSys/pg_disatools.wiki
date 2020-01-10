@@ -125,6 +125,7 @@ For each cutout:
 <p align="center">
   <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Sprite%20sheet/keyframe_examples.png"/>
 </p>
+
 > Left, 'scale X' was set from 100 to 50. Right, 'colortable index' was set from 0 to 1 (this color table is used for the character portrait).
 
 ### 7. Color table
@@ -149,6 +150,7 @@ unsigned char index2 = (c >> 4) & 0x0F;
 <p align="center">
   <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Sprite sheet/laharl_sprite_sheet04_build.png"/>
 </p>
+
 > Laharl's fourth sprite sheet out of 8. Left, the image IDs 0-15. Right, color image build with two separate color tables, one for the character and one for the portrait.
 
 **up to 256 colors:**
