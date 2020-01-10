@@ -119,6 +119,7 @@ For each cutout:
 | **Short**  | 2 byte | Scale Y (0 - 100)                                                        |
 | **Short**  | 2 byte | Offset X, from the anchor point                                          |
 | **Short**  | 2 byte | Offset Y, from the anchor point                                          |
+| **Short**  | 2 byte | Rotation is degree                                                       |
 | **uChar**  | 1 byte | Transparency (0-128)                                                     |
 | **uChar**  | 1 byte | 0x10-Mirror horizontally, 0x08-Mirror vertically, 0x04 - Blend mode      |
 
