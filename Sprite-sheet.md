@@ -95,6 +95,7 @@ For each Keyframe:
 <p align="center">
   <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Sprite%20sheet/changed_blinking.gif"/>
 </p>
+
 > Changed blinking keyframes, the delay has been increased and the end keyframe has been moved forward.
 
 ### 6. Cutouts
