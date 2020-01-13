@@ -1,6 +1,8 @@
 # WORK IN PROGRESS
 In this tutorial we will modify a sword sprite and make Laharl dual wield it:
 
+### Image
+
 First using the File Manager extract the file "9203_FILE.SH" from ANM00.DAT (SUBDATA.DAT > START.DAT):
 
 ### Image
