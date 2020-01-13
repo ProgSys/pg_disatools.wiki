@@ -3,7 +3,7 @@ In this tutorial we will modify a sword sprite and make Laharl dual wield it:
 
 First using the File Manager extract the file "9203_FILE.SH" from ANM00.DAT (SUBDATA.DAT > START.DAT):
 
-#Image
+# Image
 
 Next import the file inside the Sprite sheet editor.
 Weapon sprites don't have any animations, they only consist out of a single ID image and colortable. 
@@ -13,7 +13,7 @@ This means if you wish to make HD version of weapons, it would be not enough to 
 
 Nevertheless the leftovers are usefull. The see the entire sprite sheet in color select one of them, by clicking or using the dropdown in the bottom left corner. Next toggle "Isolate selection". 
 
-#Image
+# Image
 
 Now you should see the entiere sprite sheet in color.
 
@@ -21,18 +21,18 @@ If you select the different sprites you will see one of the tricks the artists u
 
 With one of the sprites selected, export the Sprite sheet as a color image using the right click menu. You can use it as a template for your own custom swords.
 
-#Image
+# Image
 
 Now make your edits inside your favorite drawing program. Note you can't have more then 16 colors on default.
 
 Here is my creation:
 
-#Image
+# Image
 
 As you can see I made a second version with some special colors. I will use them to hide parts of the weapon. 
 
 To import the image, open the right click menu, click "Import sheet as color" and select your image. Afterwards two dialogs will pop up, click "Ok" and "Yes" on both. 
 
-#Image
+# Image
 
 To see your import correctly select a sprite which has a color offset of 0 (or just change it to 0).
