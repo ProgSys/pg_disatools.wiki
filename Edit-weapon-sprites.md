@@ -50,7 +50,10 @@ As you can see I made a second version with some special colors. I will use them
 
 To import the image, open the right click menu, click "Import sheet as color" and select your image. Afterwards two dialogs will pop up, click "Ok" and "Yes" on both. 
 
-### Image
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Weapon%20edit%20tutorial/Import_as_color.png"/>
+</p>
+
 
 If your import has strange colors, then make sure you habe a sprite selected with a "Colortable ID" of 0 (or just change it to 0).
 
