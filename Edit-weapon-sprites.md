@@ -32,7 +32,7 @@ If you select the different sprites you will see one of the tricks the artists u
 With one of the sprites selected, export the Sprite sheet as a color image using the right click menu. You can use it as a template for your own custom swords.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Weapon%20edit%20tutorial/Export%20as%20color.png"/>
+  <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Weapon%20edit%20tutorial/Export%20as%20color.png" height=450/>
 </p>
 
 ### 3. Draw your weapon
@@ -42,8 +42,8 @@ Now make your edits inside your favorite drawing program. Note you can't have mo
 Here is my creation:
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Weapon%20edit%20tutorial/razer%20blade.png" width=60/>
-  <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Weapon%20edit%20tutorial/razer%20blade%20marked.png" width=60/>
+  <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Weapon%20edit%20tutorial/razer%20blade.png" height=200/>
+  <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Weapon%20edit%20tutorial/razer%20blade%20marked.png" height=200/>
 </p>
 
 As you can see I made a second version with some special colors. I will use them to hide parts of the weapon. 
@@ -66,7 +66,7 @@ Now you can start editing the colors, for this open the "Colortable view" under 
 Use this tool to adjust the colors as you see fit. In my case for the first and second set I set the marked colors to transparent to make the sword smaller:
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Weapon%20edit%20tutorial/my%20result.png" height=100/>
+  <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Weapon%20edit%20tutorial/my%20result.png" height=200/>
 </p>
 
 
