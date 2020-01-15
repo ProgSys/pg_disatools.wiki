@@ -66,7 +66,7 @@ Now you can start editing the colors, for this open the "Colortable view" under 
 </p>
 
 
-Use this tool to adjust the colors as you see fit. In my case for the first and second set I set the marked colors to transparent to make the sword smaller:
+Use this tool to adjust the colors as you see fit. In my case I changed the marked colors to transparent for the first and second set to make the sword appear smaller:
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Weapon%20edit%20tutorial/my%20result.png" height=200/>
