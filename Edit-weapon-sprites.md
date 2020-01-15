@@ -37,4 +37,14 @@ To import the image, open the right click menu, click "Import sheet as color" an
 
 ### Image
 
-To see your import correctly select a sprite which has a color offset of 0 (or just change it to 0).
+If your import has strange colors, then make sure you habe a sprite selected with a "Colortable ID" of 0 (or just change it to 0).
+Now you can start editing the colors, for this open the "Color table view" under "View" > "Color table view". This view displayed all the colors that can be used by the sprites. The colors are orgenized into sets, each 16 colors in size (a set is highlighted on hover). Each set corresponds to a "Colortable ID", means the first set has a Colortable ID of 0, the second of 1 and so on. To change a color with a colorpicker, you just click on it. You can also copy and paste a set.
+
+### Image
+
+Use this tool to adjust the colors as you see fit. In my case for the first and second set I set the marked colors to transparent to make the sword smaller:
+
+### Image
+
+
+
