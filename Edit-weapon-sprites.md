@@ -22,7 +22,7 @@ This means if you wish to make HD version of weapons, it would be not enough to 
 Nevertheless the leftovers are usefull. The see the entire sprite sheet in color select one of them, by clicking or using the dropdown in the bottom left corner. Next toggle "Isolate selection". 
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Weapon%20edit%20tutorial/Isolate%20selection.png" height=30 />
+  <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Weapon%20edit%20tutorial/Isolate%20selection.png" height=150 />
 </p>
 
 Now you should see the entiere sprite sheet in color.
