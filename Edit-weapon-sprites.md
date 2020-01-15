@@ -3,9 +3,15 @@ In this tutorial we will modify a sword sprite and make Laharl dual wield it:
 
 ### Image
 
+### 1. Export existing weapon
+
 First using the File Manager extract the file "9203_FILE.SH" from ANM00.DAT (SUBDATA.DAT > START.DAT):
 
-### Image
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Weapon%20edit%20tutorial/Extract_9203.png"/>
+</p>
+
+### 2. Open in Sprite sheet editor
 
 Next import the file inside the Sprite sheet editor.
 Weapon sprites don't have any animations, they only consist out of a single ID image and colortable. 
@@ -15,7 +21,9 @@ This means if you wish to make HD version of weapons, it would be not enough to 
 
 Nevertheless the leftovers are usefull. The see the entire sprite sheet in color select one of them, by clicking or using the dropdown in the bottom left corner. Next toggle "Isolate selection". 
 
-### Image
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Weapon%20edit%20tutorial/Isolate%20selection.png"/>
+</p>
 
 Now you should see the entiere sprite sheet in color.
 
@@ -23,13 +31,20 @@ If you select the different sprites you will see one of the tricks the artists u
 
 With one of the sprites selected, export the Sprite sheet as a color image using the right click menu. You can use it as a template for your own custom swords.
 
-### Image
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Weapon%20edit%20tutorial/Export%20as%20color.png"/>
+</p>
+
+### 3. Draw your weapon
 
 Now make your edits inside your favorite drawing program. Note you can't have more then 16 colors on default.
 
 Here is my creation:
 
-### Image
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Weapon%20edit%20tutorial/razer%20blade.png" width=60/>
+  <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Weapon%20edit%20tutorial/razer%20blade%20marked.png" width=60/>
+</p>
 
 As you can see I made a second version with some special colors. I will use them to hide parts of the weapon. 
 
@@ -38,13 +53,21 @@ To import the image, open the right click menu, click "Import sheet as color" an
 ### Image
 
 If your import has strange colors, then make sure you habe a sprite selected with a "Colortable ID" of 0 (or just change it to 0).
-Now you can start editing the colors, for this open the "Color table view" under "View" > "Color table view". This view displayed all the colors that can be used by the sprites. The colors are orgenized into sets, each 16 colors in size (a set is highlighted on hover). Each set corresponds to a "Colortable ID", means the first set has a Colortable ID of 0, the second of 1 and so on. To change a color with a colorpicker, you just click on it. You can also copy and paste a set.
 
-### Image
+### 4. Edit Colortable 
+
+Now you can start editing the colors, for this open the "Colortable view" under "View" > "Colortable view". This view displayed all the colors that can be used by the sprites. The colors are orgenized into sets, each 16 colors in size (a set is highlighted on hover). Each set corresponds to a "Colortable ID", means the first set has a Colortable ID of 0, the second of 1 and so on. To change a color with a colorpicker, you just click on it. You can also copy and paste a set.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Weapon%20edit%20tutorial/Paste%20set.png"/>
+</p>
+
 
 Use this tool to adjust the colors as you see fit. In my case for the first and second set I set the marked colors to transparent to make the sword smaller:
 
-### Image
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Weapon%20edit%20tutorial/my%20result.png" height=100/>
+</p>
 
 
 
