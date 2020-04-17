@@ -29,7 +29,7 @@ typedef struct  { //8 bytes total
 Each tile consists of:
 
 ```c++
-typedef struct  { //8 bytes total
+typedef struct  { 
   mpdfileTexdata textures[12];  // Base color: N, E, S, W, Top; Decal layer: N, E, S, W, Top; Shadowmap; Unknown (is always zero?) 
 	/*
 	*  NW2-----NE3
