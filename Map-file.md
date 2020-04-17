@@ -44,7 +44,7 @@ typedef struct  {
   std::array<char, 2> sideW; //West bottom points, are usualy 0 if side face is hidden
   unsigned char  unk2[4];      // TBD
   unsigned char  unk3;
-  char  x, z;
+  char  x, z; //position of tile
   unsigned char  unk4, unk5, unk6, unk7;
   unsigned char  mobility;     // 0 = Unlimited, 1 = Fly only, 2 = Impassable
   unsigned char  geo_color;
