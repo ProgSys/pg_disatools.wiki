@@ -23,6 +23,6 @@ typedef struct  { //8 bytes total
   unsigned char size_stretch; //?      
   unsigned char height;   
   unsigned char textureIndex; 
-  unsigned char mirror;     
+  unsigned char transform; //rotation(0b11) - mirrorX(0b100) - mirrorZ(0b1000) - decalMode(0b110000)   
 } __attribute__((packed, aligned(1))) mpdfileTexdata;
 ``` 
