@@ -3,11 +3,11 @@ This page is currently just has some unsorted thoughts.
 Original findings:
 https://disgaea.rustedlogic.net/MPD_format
 
-# Tile Texture
+## Texture for each face of tile
 ```c++
-struct texdata textures[12]; 
+struct mpdfileTexdata textures[12]; 
 ``` 
-The faces of a tile can have a up to two sets of UV Maps, one for the _Base color_ and one for a _decal layer_. Usage is indicated if _textureIndex_ is zero or not. The top face of the tile can additionally have a shadow map, which functions the same as a _decal_. (The shadow map seams to be drawn by hand)
+The faces of a tile can have a up to two sets of UV Maps, one for a _Base Color_ and one for a _Decal Layer_. Usage is indicated if _textureIndex_ is zero or not. The top face of the tile can additionally have a shadow map, which functions the same as a _decal_. (The shadow map seams to be drawn by hand)
 
 `Base color:[N, W, S, E, Top], Decal:[N, W, S, E, Top], Shadowmap:[Top], [Unknown (is always zero?) ]`
 
