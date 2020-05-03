@@ -12,7 +12,7 @@ MPP is a file container holding textures (.TX2) and models (.GEO). Each map (.MP
 
 If "has normals" is none zero (true), then each texture has a corresponding normal texture. This means the number of normals is same as number of textures. Only the HD textures have normal maps.
 
-The header is followed by an address list, containing the starting offsets of each file inside.
+The header is followed by an address list, containing the starting offsets of each file.
 Each offset is a **uInt** (4 byte) and the number of offsets can be easily calculated:
 ```
 if(has_normals)
