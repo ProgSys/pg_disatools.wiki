@@ -20,4 +20,5 @@ if(has_normals)
 else
    return number_of_textures + number_of_models
 ```
+The files are packed with no gaps, so to get the file size you need to calculate the difference between the offsets.
 
