@@ -1,7 +1,8 @@
 This page is currently just has some unsorted thoughts.
 
 Original findings:
-https://disgaea.rustedlogic.net/MPD_format
+* https://disgaea.rustedlogic.net/MPD_format
+* https://github.com/xdanieldzd/DisgaeaMap
 
 ## Texture for each face of tile
 ```c++
