@@ -7,7 +7,7 @@ MPP is a file container holding textures (.TX2) and models (.GEO). Each map (.MP
 | **uShort**  | 2 byte | Number of textures                   |
 | **uShort**  | 2 byte | Has normals                          |
 | **uShort**  | 2 byte | Number of models                     |
-| **uShort**  | 2 byte |                                      |
+| **uShort**  | 2 byte | Unknown                              |
 | **uInt**    | 4 byte | Total size                           |
 
 If "has normals" is none zero (true), then each texture has a corresponding normal texture. This means the number of normals is same as number of textures. Only the HD textures have normal maps.
