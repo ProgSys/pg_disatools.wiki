@@ -1,4 +1,4 @@
-MPP is a file container holding textures [.TX2](Textures) and models (.GEO). Each map (.MPD) in Disgaea has two corresponding MPP files, one containing the original assets and one the upgraded HD textures (there filename ends with "NEW").
+MPP is a file container holding textures ([.TX2](Textures)) and models (.GEO). Each map (.MPD) in Disgaea has two corresponding MPP files, one containing the original assets and one the upgraded HD textures (there filename ends with "NEW").
 
 ## File structure
 
