@@ -60,7 +60,7 @@ Now you can start editing the colors, for this open the "Colortable view" under 
   <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Weapon%20edit%20tutorial/Paste%20set.png"/>
 </p>
 
-Use this tool to adjust the colors as you see fit. In my case, in the first colortable I made the marked the colors transparent to make the sword appear smaller. In the others I just recolored it:
+Use this tool to adjust the colors as you see fit. In my case, I made in the first colortable the marked colors transparent to make the sword appear smaller. The others I just recolored:
 <p align="center">
   <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Weapon%20edit%20tutorial/my%20result.png" height=200/>
 </p>
