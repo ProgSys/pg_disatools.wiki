@@ -67,6 +67,6 @@ Use this tool to adjust the colors as you see fit. In my case, in the first colo
 
 ### 5. Export
 
-Now just export it as .SH an replace the file using the File Manager
+Now just export it as .SH an replace the file using the File Manager.
 
 
