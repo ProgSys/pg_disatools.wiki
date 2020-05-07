@@ -1,4 +1,4 @@
-### 1. Export existing weapon
+### 1. Extract existing weapon
 
 First using the File Manager extract the file "9203_FILE.SH" from ANM00.DAT (SUBDATA.DAT > START.DAT):
 
@@ -8,13 +8,13 @@ First using the File Manager extract the file "9203_FILE.SH" from ANM00.DAT (SUB
 
 ### 2. Open in Sprite sheet editor
 
-Next import the file inside the Sprite sheet editor.
+Next import the file into the Sprite Sheet Wditor.
 Weapon sprites don't have any animations, they only consist out of a single ID image and colortable. 
 Also you may notice the sprites (cutouts) are small and bunch up togeher in the topleft corner. 
 These are leftovers, they seem to be completely ignored by the game. The reason is that the actual sprite position and sizes are not defined inside the file, but in each character for every weapons category.
 This means if you wish to make HD version of weapons, it would be not enough to just upscale the ID image, but you will also need to change the sprite position and scale inside each character for that weapon category.
 
-Nevertheless the leftovers are usefull. The see the entire sprite sheet in color select one of them, by clicking or using the dropdown in the bottom left corner. Next toggle "Isolate selection". 
+Nevertheless the leftovers are usefull. To see the entire sprite sheet in color, select one of them, by clicking or using the dropdown in the bottom left corner. Next toggle "Isolate selection". 
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Weapon%20edit%20tutorial/Isolate%20selection.png" height=450 />
@@ -22,9 +22,9 @@ Nevertheless the leftovers are usefull. The see the entire sprite sheet in color
 
 Now you should see the entiere sprite sheet in color.
 
-If you select the different sprites you will see one of the tricks the artists used to create different weapon shapes. The shapes are not different images, but just a different colortable. By setting some colors to transparent in the colortable, you can hide parts of the weapon.
+If you select the different sprites you will see one of the tricks the artists used to create different weapon shapes. The shapes are not different images, but just a different colortable. By setting some colors in the colortable to transparent , you can hide parts of the weapon.
 
-With one of the sprites selected, export the Sprite sheet as a color image using the right click menu. You can use it as a template for your own custom swords.
+With one of the sprites selected, export the Sprite sheet as a color image using the right click menu. You can use it as a template for your own custom sword.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Weapon%20edit%20tutorial/Export%20as%20color.png" height=450/>
@@ -60,12 +60,13 @@ Now you can start editing the colors, for this open the "Colortable view" under 
   <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Weapon%20edit%20tutorial/Paste%20set.png"/>
 </p>
 
-
-Use this tool to adjust the colors as you see fit. In my case I changed the marked colors to transparent for the first and second set to make the sword appear smaller:
-
+Use this tool to adjust the colors as you see fit. In my case, in the first colortable I made the marked the colors transparent to make the sword appear smaller. In the others I just recolored it:
 <p align="center">
   <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Weapon%20edit%20tutorial/my%20result.png" height=200/>
 </p>
 
+### 5. Export
+
+Now just export it as .SH an replace the file using the File Manager
 
 
