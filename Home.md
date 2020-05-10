@@ -31,7 +31,6 @@ Welcome to the pg_disatools wiki!
 
 # Mods
 * [Mod Index](http://steamcommunity.com/app/405900/discussions/4/371918937281416805/)
-* [Priere HD image](Priere-HD-image) 
 
 # Other Wikis
 
