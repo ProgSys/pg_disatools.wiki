@@ -1,4 +1,4 @@
-The GEO file contains geometry and animations organized as a scene graph. Similar to a [GLTF](https://www.khronos.org/gltf/) file format.
+The GEO file contains geometry and animations organized as a [scene graph](https://www.cs.princeton.edu/courses/archive/spr11/cos426/notes/cos426_s11_lecture10_transform.pdf). Similar to the [GLTF](https://www.khronos.org/gltf/) file format.
 
 # File structure
 
@@ -21,13 +21,13 @@ struct geofileHeader
 ## Scene graph
 
 ### Transformations
-The header is followed by a list of transformations (total number is in header):
+The header is followed by a list of transformations (geofileHeader.number_of_transformations):
 ```c++
 struct geofileTransformation
 {
     glm::vec3 position; // (xyz-float) All values are multiplied by 10.
     float unk7;
-    glm::vec3 rotation;  // (xyz-float) Euler angles YXZ. All values are multiplied by 10.
+    glm::vec3 rotation;  // (xyz-float) Euler angles YXZ in degree. All values are multiplied by 10.
     float unk8;
     glm::vec3 scale;  // (xyz-float) All values are multiplied by 100.
     float unk9;
@@ -36,7 +36,7 @@ struct geofileTransformation
 ```
 I use OpenGl so my axes are different, here are my conversion functions:
 ```c++
-glm::vec3 fromDisaPosition(const glm::vec3& postion) { return glm::vec3(-postion.x, -postion.y, postion.z) / 10.0f; }
+glm::vec3 fromDisaPosition(const glm::vec3& position) { return glm::vec3(-position.x, -position.y, position.z) / 10.0f; }
 glm::quat fromDisaRotation(const glm::vec3& rotation){
 	const glm::vec3 eulerRotation = glm::radians(glm::vec3(
 		-rotation.z / 10.0f,
@@ -51,7 +51,7 @@ glm::vec3 fromDisaScale(const glm::vec3& scale) { return scale / 100.0f; }
 
 ```
 ### Keyframes
-Next are the keyframes (total number is in header):
+Next are the keyframes (geofileHeader.number_of_keyframes):
 ```c++
 struct geofileKeyframe{
     unsigned short value;
@@ -62,7 +62,7 @@ struct geofileKeyframe{
 What exactly they do must be discovered.
 
 ### Nodes
-Next are the nodes of the scene tree (total number is in header):
+Next are the nodes of the scene tree (geofileHeader.number_of_nodes):
 ```c++
 struct geofileTreeNode
 {
@@ -98,12 +98,38 @@ struct geofileModelHeader
 ```
 
 ### Model surface
-The model header is followed by a surface list (total number is in model header):
+The model header is followed by a surface list (geofileModelHeader.number_of_surfaces):
 ```c++
-struct geofileModelHeader {
+struct geofileSurface{
     unsigned char unk1a, unk1b, unk1c, unk1d; //somekind of blend mode or alpha values?
     unsigned short texture_index; // Can be 0, then this surface has no texture. (Default texture is Black?)
     unsigned short lenght; // Number of vertices inside surface (start is the sum of previous lenghts)
     int unk4, unk5; //somekind of texture effects?
 }
 ```
+
+### Geometry buffer (vertices and UV)
+First are the vertices. There total size is `model.header.number_of_triangles * 3 * sizeof(glm::vec3)`.
+
+Second are the UV values. They are a bit strange as they are only present for _used_ vertices, so there total size is _not_ as you would expect: `model.header.number_of_triangles * 2 * sizeof(glm::vec2)` but rather the sum of surface lengths: `sumLength * 2 * sizeof(glm::vec2)`.
+
+### Textures
+The texures start at the given offset inside model header.
+
+Each texture begins with a header:
+```c++
+struct geofileTextureHeader{
+    unsigned int total_size; // the total byte size of the texture
+    unsigned short width, height, colortable_quantity;
+    unsigned char powerWidth, powerHeight; // The power of 
+    unsigned int unk4;
+}
+```
+Next follows the colortable filled with ARGB(8888). Afterwards, the indeces to the colortable. 
+
+If colortable is smaller 16 then each index has 4 bits else 8 bit:
+```c++
+int pixelDataSize = texture.header.width * texture.header.height; // base size
+if (texture.header.colortableSize <= 16) pixelDataSize /= 2.0; // with 16 colors you only need 4 bit (half byte)
+```
+
