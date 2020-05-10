@@ -66,7 +66,7 @@ Next are the nodes of the scene tree (geofileHeader.number_of_nodes):
 ```c++
 struct geofileTreeNode
 {
-    short parent_index; // The index of the parent node. 0 is root so 1 is first entry
+    short parent_index; // The index of the parent node. 0 is root, so 1 is first entry
     short transformations_start_index;
     short number_of_transformations; // Must be at least 1. 
     short model_index; // If -1, then node is a pure transformation node.
@@ -75,6 +75,11 @@ struct geofileTreeNode
     short number_of_keyframes; // Is 0, if node is not animated
 }
 ```
+The nodes are connected in a parent-child hierarchy. 
+
+`transformation_mode` must be more researched, but if it is 2 or 3 then node seams to be a billboard (always faces the camera).
+
+How the animation system fully works is not complitly discovered. But it looks like it interpolates the transformations, from 0 to max keyframe time. The keyframe `value` parameters seams to be used as an alpha value.
 
 ## Models
 
@@ -109,9 +114,9 @@ struct geofileSurface{
 ```
 
 ### Geometry buffer (vertices and UV)
-First are the vertices. There total size is `model.header.number_of_triangles * 3 * sizeof(glm::vec3)`.
+First are the vertices. Whose total size is `model.header.number_of_triangles * 3 * sizeof(glm::vec3)`.
 
-Second are the UV values. They are a bit strange as they are only present for _used_ vertices, so there total size is _not_ as you would expect: `model.header.number_of_triangles * 2 * sizeof(glm::vec2)` but rather the sum of surface lengths: `sumLength * 2 * sizeof(glm::vec2)`.
+Second are the UV values. They are a bit strange as they are only present for _used_ vertices, so their total size is _not_ as you would expect: `model.header.number_of_triangles * 2 * sizeof(glm::vec2)` but rather the sum of surface lengths: `sumLength * 2 * sizeof(glm::vec2)`. (Must be checked)
 
 ### Textures
 The texures start at the given offset inside model header.
