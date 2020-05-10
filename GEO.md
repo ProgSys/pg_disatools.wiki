@@ -67,11 +67,11 @@ Next are the nodes of the scene tree (geofileHeader.number_of_nodes):
 struct geofileTreeNode
 {
     short parent_index; // The index of the parent node. 0 is root so 1 is first entry
-    short transformation_index;
+    short transformations_start_index;
     short number_of_transformations; // Must be at least 1. 
     short model_index; // If -1, then node is a pure transformation node.
     short transformation_mode; // 2 or 3 is a Billboard, rest ist normal?
-    short keyframe_index; // Is 0, if node is not animated
+    short keyframe_start_index; // Is 0, if node is not animated
     short number_of_keyframes; // Is 0, if node is not animated
 }
 ```
