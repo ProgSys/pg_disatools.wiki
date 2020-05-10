@@ -78,7 +78,7 @@ struct geofileTreeNode
 
 ## Models
 
-Buffer (geometry and texure) data starts at the given offset inside the header.
+Buffer data (geometry and texture) starts at the given offset inside the header.
 
 Each Model consists out of a header, surface data, triangle data, uv data and textures.
 
