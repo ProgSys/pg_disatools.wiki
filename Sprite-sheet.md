@@ -93,7 +93,7 @@ For each Keyframe:
 
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Sprite%20sheet/changed_blinking.gif"/>
+  <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Sprite%20sheet/blink_animation_preview.gif"/>
 </p>
 
 > Changed blinking keyframes, the delay has been increased and the end keyframe has been moved forward.
@@ -127,7 +127,7 @@ For each cutout:
   <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Sprite%20sheet/keyframe_examples.png"/>
 </p>
 
-> Left, 'scale X' was set from 100 to 50. Right, 'colortable index' was set from 0 to 1 (this color table is used for the character portrait).
+> Left, 'scale X' was set from 100 to 50. Right, 'colortable index' was set from 0 to 2 (this color table is used for the character portrait).
 
 ### 7. Color table
 The color table is build out if sets of 16 BGRA pixels.
@@ -149,10 +149,10 @@ unsigned char index1 = c & 0x0F;
 unsigned char index2 = (c >> 4) & 0x0F;
 ``` 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Sprite sheet/laharl_sprite_sheet04_build.png"/>
+  <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Sprite%20sheet/XKeeper_sprite_sheet_color.png"/>
 </p>
 
-> Laharl's fourth sprite sheet out of 8. Left, the image IDs 0-15. Right, color image build with two separate color tables, one for the character and one for the portrait.
+> XKeeper custom sprite sheet. Left, the image IDs 0-32. Right, color image build with two separate color tables, one for the character and one for the portrait.
 
 **up to 256 colors:**
 
