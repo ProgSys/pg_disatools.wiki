@@ -1,4 +1,6 @@
 Conatins scripts, mainly for cutscenes.
+Is located at SUBDATA.DAT->START.DAT , START.DAT needs to be [decompressed first](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Laharl%20blink%20tutorial/extract%20Laharl.png).
+
 
 Original work has been done by **Krisan Thyme** by his [Toolpack](https://steamcommunity.com/app/405900/discussions/4/371918937281416805/).
 
