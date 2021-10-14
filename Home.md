@@ -29,7 +29,7 @@ Welcome to the pg_disatools wiki!
    * [Edit weapon sprites](Edit-weapon-sprites) 
 * Some random stuff
    * [Issue about adding a new class](https://github.com/ProgSys/pg_disatools/issues/8)
-   * [Out of memory game crash](Out-of-memory-game-crash) 
+   * [Out of memory game crash](Change-the-amount-of-memory-the-game-should-allocate-when-loading-game-data) 
 
 # Mods
 * [Mod Index](http://steamcommunity.com/app/405900/discussions/4/371918937281416805/)
