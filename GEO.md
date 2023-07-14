@@ -91,7 +91,8 @@ Each Model consists out of a header, surface data, triangle data, uv data and te
 ```c++
 struct geofileModelHeader 
 {
-    int number_of_triangles; // Each trianlge has 3 vertices
+    unsigned short number_of_triangles; // Each trianlge has 3 vertices
+    unsigned short isNew; // is a model that is used in new maps with high res textures. 
     int unk9;
     int number_of_surfaces;
     int number_of_textures;
@@ -101,6 +102,7 @@ struct geofileModelHeader
     int unk12; 
 }
 ```
+If isNew bigger 0 then model also has tangets and bitangets for normal mapping. They are added after the UV maps and there size is the same as number_of_triangles.  
 
 ### Model surface
 The model header is followed by a surface list (geofileModelHeader.number_of_surfaces):
