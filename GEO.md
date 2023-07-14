@@ -93,13 +93,13 @@ struct geofileModelHeader
 {
     unsigned short number_of_triangles; // Each trianlge has 3 vertices
     unsigned short isNew; // is a model that is used in new maps with high res textures. 
-    int unk9;
+    int unk9; //no idea what this is, the number seams to be kinda randome
     int number_of_surfaces;
     int number_of_textures;
     int start_offset_texture; // Offset starts from the model header location
     int end_offset_model; // Offset starts from the model header location
     int size_of_triangles; 
-    int unk12; 
+    int unk12; //Probably spacer to header is 32 byte big
 }
 ```
 If isNew bigger 0 then model also has tangets and bitangets for normal mapping. They are added after the UV maps and there size is the same as number_of_triangles.  
