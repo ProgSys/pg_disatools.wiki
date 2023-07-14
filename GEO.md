@@ -126,7 +126,8 @@ The texures start at the given offset inside model header.
 Each texture begins with a header:
 ```c++
 struct geofileTextureHeader{
-    unsigned int total_size; // the total byte size of the texture
+    unsigned short total_size; // the total byte size of the texture
+    unsigned short unk0;
     unsigned short width, height, colortable_quantity;
     unsigned char powerWidth, powerHeight; // The power of 
     unsigned int unk4;
