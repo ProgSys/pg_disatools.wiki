@@ -99,7 +99,7 @@ struct geofileModelHeader
     int start_offset_texture; // Offset starts from the model header location
     int end_offset_model; // Offset starts from the model header location
     int size_of_triangles; 
-    int unk12; //Probably spacer to header is 32 byte big
+    int unk12; //Probably spacer so header is 32 byte big
 }
 ```
 If isNew bigger 0 then model also has tangets and bitangets for normal mapping. They are added after the UV maps and there size is the same as number_of_triangles.  
