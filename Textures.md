@@ -1,12 +1,12 @@
 *.TX2 is the format in which almost all Disgaea textures are stored.
 
-They come in five types:
+They come in six types:
 1. [**DXT1**](https://en.wikipedia.org/wiki/S3_Texture_Compression) (0) - Lossy block compression optimize for the GPU
-1. [**DXT4**](https://en.wikipedia.org/wiki/S3_Texture_Compression) (1) - Lossy block compression optimize for the GPU, with not pre-multiplied alpha
-2. [**DXT5**](https://en.wikipedia.org/wiki/S3_Texture_Compression) (2) - Lossy block compression, with explicit alpha, optimize for the GPU
-3. **BGRA** (3) - Uncompressed image
-4. **Color table BGRA with max 16 entries** (16) - Max 16 colors, mostly used for sprites 
-5. **Color table BGRA with max 255 entries** (256) - Max 255 colors
+2. [**DXT4**](https://en.wikipedia.org/wiki/S3_Texture_Compression) (1) - Lossy block compression optimize for the GPU, with not pre-multiplied alpha
+3. [**DXT5**](https://en.wikipedia.org/wiki/S3_Texture_Compression) (2) - Lossy block compression, with explicit alpha, optimize for the GPU
+4. **BGRA** (3) - Uncompressed image
+5. **Color table BGRA with max 16 entries** (16) - Max 16 colors, mostly used for sprites 
+6. **Color table BGRA with max 255 entries** (256) - Max 255 colors
 
 ## Header
 
