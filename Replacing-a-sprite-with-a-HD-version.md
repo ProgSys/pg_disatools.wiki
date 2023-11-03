@@ -26,6 +26,17 @@ Now we will need to set the color table offset (![img](https://raw.githubusercon
 </p>
 >NOTE: Your sprite will need to have less or equal then 32 colors.
 
+
+# A More Efficient Approach 
+
+If you found the previous method a bit cumbersome, here's an alternative approach that should be way faster:
+
+1. Start by resizing all the existing sprite sheets you intend to modify using the gear icon. Higher resolution and more colors.
+2. Export the entire sheets as images and then edit them using your preferred image editor. Ensure that you position your HD character approximately in the same locations as the original sprites.
+3. Maintain consistency in your color choices and avoid exceeding the sheet's color capacity!
+4. If your new image incorporates more colors than the old one, you'll need to adjust the color table to accommodate the additional colors. For example, if the old sheet supported 16 colors, but you now require 32, you can easily expand the color table by right-clicking a color set and selecting "Add set" The other colors should be shifted to the right, and all sprites will have their "color table ID" automatically incremented as needed.
+5. Once your color table is correctly set up, you can import your modified image overriding the colors. Preserving the old sprite layout and thus also the animations. 
+
 # Insert the sprite into an animation
 You can change any animation you want, but in this case we will changed the combat idle animation Nr. 16/38.
 
