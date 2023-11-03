@@ -9,7 +9,7 @@ Use the [`File Manager`](https://github.com/ProgSys/pg_disatools) to extract the
 NOTE: `START.DAT` is compressed you can uncompress it using the right click drop down menu. You don't need to compress it back the game can handle the file being uncompressed.
 
 # How colors work
-To better understand the following steps, here is a short explanation on how colors work in the game. Instead of every pixel being an RGBA value, they are instead simple ID's, a index number with max size the sprite sheet can support. Which references a color inside a big color table. Thus for one pixel to find its true color, first the "color table Id" (offset) of the sprite is taken multiplied by 16, plus the ID of the pixel.
+To better understand the following steps, here is a short explanation on how colors work in the game. Instead of every pixel being an RGBA value, they are instead simple ID's, a index number with maximum being the sheet's color capacity. This index together with the "color table Id" references a color inside a big color table. Thus for one pixel to find its true color, first the "color table Id" (offset) of the sprite is taken multiplied by the size of the set (16), plus the index of the pixel.
 
 # Importing HD sprite
 Usually all of the existing sheets have either no space left or have a wrong color format for our HD sprite. While there are other ways you could approach this problem, the easiest is to just **create a new sheet** with a size of 512x512 and using 32 or more colors:
