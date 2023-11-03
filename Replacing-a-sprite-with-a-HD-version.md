@@ -8,22 +8,25 @@ Use the [`File Manager`](https://github.com/ProgSys/pg_disatools) to extract the
 
 NOTE: `START.DAT` is compressed you can uncompress it using the right click drop down menu. You don't need to compress it back the game can handle the file being uncompressed.
 
+# How colors work
+To better understand the following steps, here is a short explanation on how colors work in the game. Instead of every pixel being an RGBA value, they are instead simple ID's, a index number with max size the sprite sheet can support. Which references a color inside a big color table. Thus for one pixel to find its true color, first the "color table Id" (offset) of the sprite is taken multiplied by 16, plus the ID of the pixel.
+
 # Importing HD sprite
-There is no space in the existing sheets and also we want to use more colors, so at first we create a new sprite sheet with the size 512x512 and 32 colors:
+Usually all of the existing sheets have either no space left or have a wrong color format for our HD sprite. While there are other ways you could approach this problem, the easiest is to just **create a new sheet** with a size of 512x512 and using 32 or more colors:
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/HD%20sprite%20tutorial/new%20sprite%20sheet.png"/>
 </p>
 
 Next navigate to the new empty sprite sheet, using the arrows and create a new sprite (![icon](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/icons/newcutout.png)) at 0,0 and select it. 
-Now we will need to set the color table offset (![img](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/icons/colortable.png)), which also defines the starting offset where the 32 colors will be insert, when we import the new sprite. If you open the color table view you will notice that the colors 32+ are empty, so set the color table offset to 2 (2*16 = 32!) and press enter to lock it in. If there are not enogh space in the color table, then just set the offset to the last offset. The colors should insert automatically. After this right click the sprite and select 'import as color' and select your sprite you want to import. Press 'Yes' in both message boxes and you should see the sprite:
+Now we will need to set the color table offset (![img](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/icons/colortable.png)), which also defines the starting offset where the 32 colors will be inserted, when we import the new sprite image. If you open the color table view you will notice that the colors 32+ are empty, so set the color table offset to 2 (2*16 = 32!) and press enter to lock it in. If there are not enough space in the color table, then just set the offset to the last offset. The colors should insert automatically. After this right click the sprite and select 'import as color' and select your sprite you want to import. Press 'Yes' in both message boxes and you should see the sprite:
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/HD%20sprite%20tutorial/import%20HD%20sprite.png"/>
 </p>
 >NOTE: Your sprite will need to have less or equal then 32 colors.
 
-# Insert the sprite into an  animation
+# Insert the sprite into an animation
 You can change any animation you want, but in this case we will changed the combat idle animation Nr. 16/38.
 
 At first create a new layer above or below the old sprite and add a new keyframe into it. Make it start at 0 and end it, where the animation ends. You can do it via click & drop or just set it below.
