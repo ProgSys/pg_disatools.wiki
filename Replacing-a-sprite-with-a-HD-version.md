@@ -38,9 +38,9 @@ If you found the previous method a bit cumbersome, here's an alternative approac
 5. Once your color table is correctly set up, you can import your modified image overriding the colors. Preserving the old sprite layout and thus also the animations. 
 
 # Insert the sprite into an animation
-You can change any animation you want, but in this case we will changed the combat idle animation Nr. 16/38.
+In this example we will modify the combat idle animation Nr. 16/38.
 
-At first create a new layer above or below the old sprite and add a new keyframe into it. Make it start at 0 and end it, where the animation ends. You can do it via click & drop or just set it below.
+At first create a new layer above or below the old layer and add a new keyframe. Make it start at 0 and end it, where the old layer ends. You can do it via drag&drop or just set it in the toolbar.
 Set the sprite ID (![icon](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/icons/spriteid.png)) to the ID of the sprite that we insert in the last step and the color table offset (![icon](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/icons/colortable.png)) to 2. Or you can just select the cutout and press 'Replace' in the keyframe context menu. 
 <p align="center">
   <img src="https://github.com/ProgSys/pg_disatools/blob/master/images/HD%20sprite%20tutorial/insert%20keyframe.png"/>
