@@ -16,3 +16,6 @@ Compressed archives can be replaced with decompressed versions (in [PSPFS_V1](PS
 
 * For each file:
  * Data of each file, no padding in between
+
+## Exceptions
+Of course, how could it be any other way, the pointers to the scripts in `SCRIPT.DAT` don't include the header size.
