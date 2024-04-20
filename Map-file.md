@@ -2,7 +2,8 @@ Based on these Original findings:
 * https://disgaea.rustedlogic.net/MPD_format
 * https://github.com/xdanieldzd/DisgaeaMap
 
-#MPD
+# MPD
+
 Disa maps are usually straightforward, except when they are not. The MPD format acts as a container for all the map's information, such as where tiles and enemies are placed. Textures and models are stored in separate MPP files, with one containing the original SD textures and another prefixed with "NEW_" for the fancy HD textures. 
 
 Improve this text so its easier to understand:
@@ -46,7 +47,7 @@ struct mpdfileChunkHeader { // 64 bytes
 
 	unsigned char unknown_data2[14];
 
-} 
+};
 
 struct mpdfileChunkDef{
 	mpdfileChunkHeader header;
