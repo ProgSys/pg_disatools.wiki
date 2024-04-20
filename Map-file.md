@@ -86,7 +86,7 @@ struct mpdfileChunkObject //36 bytes
 
 ### Transformation
 
-How the transformation is applied is very wired. All the values are not applied to object node in the scene graph, but rather only the translation plus a fixed scale, while rotation and scale is applied to each root node of the object itself.
+How the transformation is applied is very weird. Instead of applying the values directly to a single node in the scene graph, the translation plus a fixed scale is applied to the object node, while rotation and scale are applied to each root node of the object itself.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/MPD/ObjectSceneGraph.png"/>
