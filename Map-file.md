@@ -24,7 +24,7 @@ struct mpdfileHeader// 16 bytes
 }
 ```
 
-# Chunks and Tiles
+## Chunks
 
 A chunk holds up to 32 objects (models), 16 even tiles and infinite amount of tiles. Why the chunks are needed in the first place, don’t ask me. As basically all maps only use one. But you can rotate and transform a chunk and all of its content inside freely, which never was used in game and creates stage results, but its fun regardless. 
 
