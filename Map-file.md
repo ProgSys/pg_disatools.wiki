@@ -1,8 +1,68 @@
-This page is currently just has some unsorted thoughts.
-
-Original findings:
+Based on these Original findings:
 * https://disgaea.rustedlogic.net/MPD_format
 * https://github.com/xdanieldzd/DisgaeaMap
+
+#MPD
+Disa maps are usually straightforward, except when they are not. The MPD format acts as a container for all the map's information, such as where tiles and enemies are placed. Textures and models are stored in separate MPP files, with one containing the original SD textures and another prefixed with "NEW_" for the fancy HD textures. 
+
+Improve this text so its easier to understand:
+
+## The file header
+```c++
+struct mpdfileHeader// 16 bytes
+{
+	unsigned short number_of_chunks; //number of chunks in map
+	unsigned short number_of_actors; //number of actors (enemies) in map
+	unsigned short unknown1; 
+	unsigned short unknown2; //the rest is kinda 0
+
+	unsigned short unknown3;
+	unsigned short unknown4;
+	unsigned short unknown5;
+	unsigned short unknown6;
+}
+```
+
+# Chunks and Tiles
+
+A chunk holds up to 32 objects (models), 16 even tiles and infinite amount of tiles. Why the chunks are needed in the first place, don’t ask me. As basically all maps only use one. But you can rotate and transform a chunk and all of its content inside freely, which never was used in game and creates stage results, but its fun regardless. 
+
+Additionally, there's a base tile that duplicates all the data from the tile where the player spawns. Why they choose to copy everything instead of simply saving the coordinates (x,z) of its location on the map, I have no clue, but I suppose it gets the job done. And yes, if there are multiple chunks, only the first one is utilized; the others appear to be dead data. 
+
+```c++
+struct mpdfileChunkHeader { // 64 bytes
+	float map_offset_x;
+	float map_offset_y; 
+	float map_offset_z; 
+
+	float unknown1; //?
+
+	float xRot, yRot, zRot; //works but totaly broken ingame
+	float unknown_data[4];
+
+	unsigned short number_of_tiles; //number of tiles inside chunk
+	unsigned short unknown2;
+	unsigned short index;
+
+	unsigned char unknown_data2[14];
+
+} 
+
+struct mpdfileChunkDef{
+	mpdfileChunkHeader header;
+	std::array<mpdfileChunkObject, 32> objects; //80 - (80 + 1152 bytes)
+	std::array<mpdfileChunkEventTile, 16> eventTiles; // 1232 - (1232+ 64)
+	mpdfileTile baseTile; // Player span location
+
+};
+
+struct mpdfileChunk{
+	mpdfileChunkDef info;
+	std::vector<mpdfileTile> tiles;
+};
+```
+
+So first come the chunks that are fixed size, the tiles are stored separately **after** the chunks in a big list. The amount of them for each chunk you can find in it's header.
 
 ## Texture for each face of tile
 ```c++
