@@ -65,6 +65,35 @@ struct mpdfileChunk{
 
 So first come the chunks that are fixed size, the tiles are stored separately **after** the chunks in a big list. The amount of them for each chunk you can find in it's header.
 
+## Objects
+
+Objects refer to models, and each chunk can hold a maximum of 32 of them. If an object is not used, it's set to be invisible. The MPD file doesn't actually contain any geometry; instead, it's stored inside the MPP file.
+
+In addition to transformations, the texture scroll speed for certain textures, like water, is also stored. Transformation may seem straightforward at first, but for some reason, it's overly complicated and over-engineered.
+
+```c++
+struct mpdfileChunkObject //36 bytes
+{
+    short x, y, z; // y is negative for some reason?
+    short xRot, yRot, zRot; // in degree
+    short xScale, yScale, zScale; // 0-100
+    short unk10;
+    unsigned char  unk11, model_id, visible, unk12;
+    char textureScrollX, textureScrollY; //this defines the speed and direction of texture scroll for flaged textures
+    unsigned char  pad[10];
+};
+``` 
+
+### Transformation
+
+How the transformation is applied is very wired. All the values are not applied to object node in the scene graph, but rather only the translation plus a fixed scale, while rotation and scale is applied to each root node of the object itself.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/MPD/ObjectSceneGraph.png"/>
+</p>
+
+I use OpenGl, so my up axis is Y.
+
 ## Texture for each face of tile
 ```c++
 struct mpdfileTexdata textures[12]; 
