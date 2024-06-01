@@ -2,6 +2,25 @@ The GEO file contains geometry and animations organized as a [scene graph](https
 
 # File structure
 
+## Overview
+
+|  Header               |  geofileHeader | 
+|  Transformations      |  vector<geofileTransformation> | 
+|  Scene Nodes          |  vector<geofileTreeNode> | 
+|  Empty Space          |  Fill to next 16 bytes | 
+|  Meshes               |   vector<geofileMesh> | 
+|  * Mesh header        |   geofileMeshHeader | 
+|  * Surfaces           |   vector<geofileSurface> | 
+|  * Vertices           |   vector<vec3> | 
+|  * Tangent (if new)   |   vector<vec3> (Used for normal mapping)| 
+|  * Bitangent (if new) |   vector<vec3> (Used for normal mapping)| 
+|  * UV                 |   vector<vec2> (Texture coordinates)| 
+|  * Empty Space        |  Fill to next 16 bytes | 
+|  * Textures           |  vector<geofileTexture>  | 
+|  ** Texture header    |  vector<geofileTextureHeader>  |
+|  ** Colortable        |  vector<rgba>  (Used deepening on texture format)|
+|  ** Data              |  vector<char>  (Texture binary data)|
+
 ### Header
 The file starts with a header:
 
