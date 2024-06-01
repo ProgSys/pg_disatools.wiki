@@ -3,25 +3,25 @@ The GEO file contains geometry and animations organized as a [scene graph](https
 # File structure
 
 ## Overview
-<pre>
-<a href="#Header">Header</a> \t\t|  geofileHeader 
-Transformations \t\t|  vector\<geofileTransformation\> 
-Keyframes                |  vector\<geofileKeyframe\> - Animations
-Scene Nodes              |  vector\<geofileTreeNode\> 
-Empty Space              |  Fill to next 16 bytes 
-Meshes                   |  vector\<geofileMesh\>  
-├── Mesh header          |  geofileMeshHeader 
-├── Surfaces             |  vector\<geofileSurface\> - Maps Triangles to textures
-├── Vertices             |  vector\<vec3\> - Triangles, size must be divisible by 3
-├── Tangent              |  vector\<vec3\> - Optional: If new is set, used for normal mapping| 
-├── Bitangent            |  vector\<vec3\> - Optional: If new is set, used for normal mapping| 
-├── UV                   |  vector\<vec2\> - Texture coordinates
-├── Empty Space          |  Fill to next 16 bytes 
-└── Textures             |  vector\<geofileTexture\>  
-    ├── Texture header   |  vector\<geofileTextureHeader\>  
-    ├── Colortable       |  vector\<rgba\>  - Used deepening on texture format
-    └── Data             |  vector\<char\>  - Texture binary data
-</pre>
+| Name                         | Description                   |
+|-------------------------------|-------------------------------|
+| [Header](#Header) |  geofileHeader 
+| Transformations \t\t|  vector\<geofileTransformation\> 
+| Keyframes                |  vector\<geofileKeyframe\> - Animations
+| Scene Nodes              |  vector\<geofileTreeNode\> 
+| Empty Space              |  Fill to next 16 bytes 
+| Meshes                   |  vector\<geofileMesh\>  
+| ├── Mesh header          |  geofileMeshHeader 
+| ├── Surfaces             |  vector\<geofileSurface\> - Maps Triangles to textures
+| ├── Vertices             |  vector\<vec3\> - Triangles, size must be divisible by 3
+| ├── Tangent              |  vector\<vec3\> - Optional: If new is set, used for normal mapping| 
+| ├── Bitangent            |  vector\<vec3\> - Optional: If new is set, used for normal mapping| 
+| ├── UV                   |  vector\<vec2\> - Texture coordinates
+| ├── Empty Space          |  Fill to next 16 bytes 
+| └── Textures             |  vector\<geofileTexture\>  
+| &nbsp;&nbsp;&nbsp;├── Texture header   |  vector\<geofileTextureHeader\>  
+| &nbsp;&nbsp;&nbsp;├── Colortable       |  vector\<rgba\>  - Used deepening on texture format
+| &nbsp;&nbsp;&nbsp;└── Data             |  vector\<char\>  - Texture binary data
 
 ### Header
 The file starts with a header:
