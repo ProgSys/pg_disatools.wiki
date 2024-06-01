@@ -3,7 +3,7 @@ The GEO file contains geometry and animations organized as a [scene graph](https
 # File structure
 
 ## Overview
-<pre>
+```
 Header                   |  geofileHeader 
 Transformations          |  vector<geofileTransformation> 
 Scene Nodes              |  vector<geofileTreeNode> 
@@ -20,7 +20,7 @@ Meshes                   |  vector<geofileMesh>
     ├── Texture header   |  vector<geofileTextureHeader>  
     ├── Colortable       |  vector<rgba>  - Used deepening on texture format
     └── Data             |  vector<char>  - Texture binary data
-</pre>
+```
 
 ### Header
 The file starts with a header:
