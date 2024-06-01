@@ -145,8 +145,8 @@ struct geofileSurface{
 ``` c++
 struct geofileTexture{
     geofileTextureHeader header;
-    std::vector<rgba> colortable;
-    std::vector<char> data;
+    std::vector<rgba> colortable; //is filled depending on texture format
+    std::vector<char> data; //binary texture data
 }
 ```
 
@@ -159,7 +159,7 @@ struct geofileTextureHeader {
     unsigned short totalSize;
     unsigned char unk0;
     unsigned char type : 7;
-    bool unkFlag : 1;
+    bool unkFlag : 1; //maybe if texture has normal map?!
     unsigned short width, height;
     unsigned short infoField; //usage depends on the type. Can be colortable size or additional type.
     unsigned char powerWidth, powerHeight;
@@ -167,6 +167,25 @@ struct geofileTextureHeader {
 }
 ```
 
-Right now its not 100% clear how it works, but here what I know. The `type` can either be 0, for all old textures or 16 for the known tx2 texture format.
+Right now its not 100% clear how it works, but here what I know. The `type` can be either 0, for old textures, or 16, for a variation of the tx2 texture format. Based on the values, the types can be determined as follows:
+
+```c++
+if(type == 0){
+ // infoField is used as color table size
+ return infoField <= 16? TX2::COLORTABLE_BGRA16: TX2::COLORTABLE_BGRA256;
+}else if(type == 16){
+ // infoField corresponds to a subset of TX2 types
+ switch(infoField){
+   case 0: return TX2::DXT1;
+   case 1: return TX2::DXT4;
+   case 2: return TX2::DXT5;
+   case 3: return TX2::BGRA;
+   case 4: return TX2::FONT;
+   // Other types are likely not supported
+}
+throw "No idea what it is!?";
+}
+```
+Note that `totalSize` is an unsigned short, which is used to jump to the next texture ion list. This limits the size of any texture to 65,535 bytes, except for the last texture, which can be of any size :p
 
 
