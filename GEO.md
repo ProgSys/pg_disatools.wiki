@@ -14,7 +14,7 @@ Meshes                   |  vector<geofileMesh>
 ├── Vertices             |  vector<vec3> 
 ├── Tangent              |  vector<vec3> - Optional: If new is set, used for normal mapping| 
 ├── Bitangent            |  vector<vec3> - Optional: If new is set, used for normal mapping| 
-├──UV                    |  vector<vec2> (Texture coordinates)
+├── UV                   |  vector<vec2> (Texture coordinates)
 ├── Empty Space          |  Fill to next 16 bytes 
 └── Textures             |  vector<geofileTexture>  
     ├── Texture header   |  vector<geofileTextureHeader>  
