@@ -7,7 +7,7 @@ The GEO file contains geometry and animations organized as a [scene graph](https
 |-------------------------------|-------------------------------|
 | [Header](#Header) |  geofileHeader 
 | [Transformations](#Transformations) |  vector\<geofileTransformation\> 
-| [Alpha Keyframes](#Alpha-Keyframes)            vector\<geofileAlphaKeyframe\> - Animations
+| [Alpha Keyframes](#Alpha-Keyframes)   |         vector\<geofileAlphaKeyframe\> - Animations
 | [Scene Nodes](#Scene-Nodes)              |  vector\<geofileTreeNode\> 
 | Empty Space              |  Fill to next 16 bytes 
 | [Meshes](#Meshes)                   |  vector\<geofileMesh\>  
