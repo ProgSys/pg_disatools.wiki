@@ -24,6 +24,7 @@ The GEO file contains geometry and animations organized as a [scene graph](https
 | $~~~~~~~~$└── Data             |  vector\<char\>  - Texture binary data
 
 ### Header
+
 The geo file starts with a header:
 
 ```c++
@@ -39,6 +40,7 @@ struct geofileHeader
     int unk6; 
 }
 ```
+
 ### Transformations
 
 A list of transformations, used for both the initial scene node transformation and keyframes.
@@ -70,9 +72,9 @@ glm::quat fromDisaRotation(const glm::vec3& rotation){
 	));
 }
 glm::vec3 fromDisaScale(const glm::vec3& scale) { return scale / 100.0f; }
-
 ```
-## Alpha Keyframes
+
+### Alpha Keyframes
 
 Used for "sudo" particle systems to control the alpha values of each particle (node).
 ```c++
@@ -81,7 +83,7 @@ struct geofileAlphaKeyframe{
     unsigned short time;
 };
 
-## Scene Nodes 
+### Scene Nodes 
 
 A Scene Tree is a hierarchical structure to organize scene meshes. Each node can have multiple child nodes, enabling transformations and animations between each other. So if you rotate the parent all children will be rotated too. (same with alpha)
 
@@ -97,7 +99,7 @@ struct geofileTreeNode
     short alpha_number_of_keyframes; // Is 0, if node then not alpha animated
 }
 ```
-## Meshes
+### Meshes
 
 The actual geometry data that can be attached to a scene node. The very first mesh starts at address 'offset_to_first_mesh'.
 Inside the mesh all addresses are relative to the origin address of mesh.
@@ -115,7 +117,7 @@ struct geofileMesh {
     std::vector<geofileTexture> textures;
 };
 ```
-## Mesh header
+### Mesh header
 
 ``` c++
 struct geofileMeshHeader {
@@ -126,7 +128,7 @@ struct geofileMeshHeader {
 ```
 `isNew` marks if the mesh has tangent and bitangent. Usually this also means that there normal textures as well. This is only used for the HD mode.
 
-## Surfaces
+### Surfaces
 
 Defines what texture to apply to the triangles. Plus some effects.
 
@@ -138,7 +140,7 @@ struct geofileSurface{
     unsigned char additive, animated, unk5, unk6; //texture effects, for particles or lava scroll
 }
 ```
-## Textures
+### Textures
 
 ``` c++
 struct geofileTexture{
@@ -148,7 +150,7 @@ struct geofileTexture{
 }
 ```
 
-## Texture header
+### Texture header
 
 They already have a fine texture format, but no, they decided to invent a new one. However the tx2 format also creeps into it.
 
