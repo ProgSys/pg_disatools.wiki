@@ -3,7 +3,8 @@ The GEO file contains geometry and animations organized as a [scene graph](https
 # File structure
 
 ## Overview
-
+|  Name  | Description  |   
+|---|---|
 |  Header               |  geofileHeader | 
 |  Transformations      |  vector<geofileTransformation> | 
 |  Scene Nodes          |  vector<geofileTreeNode> | 
