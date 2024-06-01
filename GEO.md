@@ -186,6 +186,6 @@ if(type == 0){
 throw "No idea what it is!?";
 }
 ```
-Note that `totalSize` is an unsigned short, which is used to jump to the next texture inside the list. This limits the size of any texture to 65,535 bytes, except for the last texture, which can be of any size :p
+Note that `totalSize` is an unsigned short, which is used to jump to the next texture inside the list. This limits the size of any texture to 65,535 bytes, except for the last texture, which can be of any size :P
 
 
