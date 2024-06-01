@@ -19,7 +19,7 @@ The GEO file contains geometry and animations organized as a [scene graph](https
 | ├── UV                   |  vector\<vec2\> - Texture coordinates
 | ├── Empty Space          |  Fill to next 16 bytes 
 | └── Textures             |  vector\<geofileTexture\>  
-| $~~~~~~~~~$├── Texture header   |  vector\<geofileTextureHeader\>  
+| $~~~~~~~~$├── Texture header   |  vector\<geofileTextureHeader\>  
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── Colortable       |  vector\<rgba\>  - Used deepening on texture format
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── Data             |  vector\<char\>  - Texture binary data
 
