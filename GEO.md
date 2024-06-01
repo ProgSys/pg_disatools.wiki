@@ -3,25 +3,25 @@ The GEO file contains geometry and animations organized as a [scene graph](https
 # File structure
 
 ## Overview
-```
-Header                   |  geofileHeader 
-Transformations          |  vector<geofileTransformation> 
-Keyframes                |  vector<geofileKeyframe> - Animations
-Scene Nodes              |  vector<geofileTreeNode> 
+<pre>
+[Header](#Header)        |  geofileHeader 
+Transformations          |  vector\<geofileTransformation\> 
+Keyframes                |  vector\<geofileKeyframe\> - Animations
+Scene Nodes              |  vector\<geofileTreeNode\> 
 Empty Space              |  Fill to next 16 bytes 
-Meshes                   |  vector<geofileMesh>  
+Meshes                   |  vector\<geofileMesh\>  
 ├── Mesh header          |  geofileMeshHeader 
-├── Surfaces             |  vector<geofileSurface> - Maps Triangles to textures
-├── Vertices             |  vector<vec3> - Triangles, size must be divisible by 3
-├── Tangent              |  vector<vec3> - Optional: If new is set, used for normal mapping| 
-├── Bitangent            |  vector<vec3> - Optional: If new is set, used for normal mapping| 
-├── UV                   |  vector<vec2> - Texture coordinates
+├── Surfaces             |  vector\<geofileSurface\> - Maps Triangles to textures
+├── Vertices             |  vector\<vec3\> - Triangles, size must be divisible by 3
+├── Tangent              |  vector\<vec3\> - Optional: If new is set, used for normal mapping| 
+├── Bitangent            |  vector\<vec3\> - Optional: If new is set, used for normal mapping| 
+├── UV                   |  vector\<vec2\> - Texture coordinates
 ├── Empty Space          |  Fill to next 16 bytes 
-└── Textures             |  vector<geofileTexture>  
-    ├── Texture header   |  vector<geofileTextureHeader>  
-    ├── Colortable       |  vector<rgba>  - Used deepening on texture format
-    └── Data             |  vector<char>  - Texture binary data
-```
+└── Textures             |  vector\<geofileTexture\>  
+    ├── Texture header   |  vector\<geofileTextureHeader\>  
+    ├── Colortable       |  vector\<rgba\>  - Used deepening on texture format
+    └── Data             |  vector\<char\>  - Texture binary data
+</pre>
 
 ### Header
 The file starts with a header:
