@@ -6,7 +6,7 @@ The GEO file contains geometry and animations organized as a [scene graph](https
 | Name                         | Description                   |
 |-------------------------------|-------------------------------|
 | [Header](#Header) |  geofileHeader 
-| [Transformations](#Transformations ) |  vector\<geofileTransformation\> 
+| [Transformations](#Transformations) |  vector\<geofileTransformation\> 
 | [Alpha Keyframes](#Alpha Keyframes)            vector\<geofileAlphaKeyframe\> - Animations
 | [Scene Nodes](#Scene Nodes)              |  vector\<geofileTreeNode\> 
 | Empty Space              |  Fill to next 16 bytes 
@@ -18,7 +18,7 @@ The GEO file contains geometry and animations organized as a [scene graph](https
 | ├── Bitangent            |  vector\<vec3\> - Optional: If new is set, used for normal mapping| 
 | ├── UV                   |  vector\<vec2\> - Texture coordinates
 | ├── Empty Space          |  Fill to next 16 bytes 
-| └── [Surfaces](#Textures)             |  vector\<geofileTexture\>  
+| └── [Textures](#Textures)             |  vector\<geofileTexture\>  
 | $~~~~~~~~$├── [Texture header](#Texture header)   |  vector\<geofileTextureHeader\>  
 | $~~~~~~~~$├── Colortable       |  vector\<rgba\>  - Used deepening on texture format
 | $~~~~~~~~$└── Data             |  vector\<char\>  - Texture binary data
@@ -39,7 +39,8 @@ struct geofileHeader
     int unk6; 
 }
 ```
-### Transformations 
+### Transformations
+
 A list of transformations, used for both the initial scene node transformation and keyframes.
 ```c++
 struct geofileTransformation
@@ -71,7 +72,7 @@ glm::quat fromDisaRotation(const glm::vec3& rotation){
 glm::vec3 fromDisaScale(const glm::vec3& scale) { return scale / 100.0f; }
 
 ```
-## Alpha Keyframes 
+## Alpha Keyframes
 Used for "sudo" particle systems to control the alpha values of each particle (node).
 ```c++
 struct geofileAlphaKeyframe{
