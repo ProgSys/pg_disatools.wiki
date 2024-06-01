@@ -6,15 +6,16 @@ The GEO file contains geometry and animations organized as a [scene graph](https
 ```
 Header                   |  geofileHeader 
 Transformations          |  vector<geofileTransformation> 
+Keyframes                |  vector<geofileKeyframe> - Animations
 Scene Nodes              |  vector<geofileTreeNode> 
 Empty Space              |  Fill to next 16 bytes 
 Meshes                   |  vector<geofileMesh>  
 ├── Mesh header          |  geofileMeshHeader 
-├── Surfaces             |  vector<geofileSurface> 
-├── Vertices             |  vector<vec3> 
+├── Surfaces             |  vector<geofileSurface> - Maps Triangles to textures
+├── Vertices             |  vector<vec3> - Triangles, size must be divisible by 3
 ├── Tangent              |  vector<vec3> - Optional: If new is set, used for normal mapping| 
 ├── Bitangent            |  vector<vec3> - Optional: If new is set, used for normal mapping| 
-├── UV                   |  vector<vec2> (Texture coordinates)
+├── UV                   |  vector<vec2> - Texture coordinates
 ├── Empty Space          |  Fill to next 16 bytes 
 └── Textures             |  vector<geofileTexture>  
     ├── Texture header   |  vector<geofileTextureHeader>  
