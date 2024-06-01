@@ -157,7 +157,7 @@ They already have a fine texture format, but no, they decided to invent a new on
 
 ``` c++
 struct geofileTextureHeader {
-    unsigned short totalSize;
+    unsigned short totalSize; //total size if the texture, including the header and everything else
     unsigned char unk0;
     unsigned char type : 7;
     bool unkFlag : 1; //maybe if texture has normal map?!
