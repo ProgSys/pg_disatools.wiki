@@ -4,7 +4,7 @@ The GEO file contains geometry and animations organized as a [scene graph](https
 
 ## Overview
 <pre>
-[Header](#Header)        |  geofileHeader 
+<a href="#Header">Header</a>        |  geofileHeader 
 Transformations          |  vector\<geofileTransformation\> 
 Keyframes                |  vector\<geofileKeyframe\> - Animations
 Scene Nodes              |  vector\<geofileTreeNode\> 
