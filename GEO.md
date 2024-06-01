@@ -6,25 +6,25 @@ The GEO file contains geometry and animations organized as a [scene graph](https
 | Name                         | Description                   |
 |-------------------------------|-------------------------------|
 | [Header](#Header) |  geofileHeader 
-| Transformations \t\t|  vector\<geofileTransformation\> 
-| Keyframes                |  vector\<geofileKeyframe\> - Animations
-| Scene Nodes              |  vector\<geofileTreeNode\> 
+| [Transformations](#Transformations ) |  vector\<geofileTransformation\> 
+| [Alpha Keyframes](#Alpha Keyframes)            vector\<geofileAlphaKeyframe\> - Animations
+| [Scene Nodes](#Scene Nodes)              |  vector\<geofileTreeNode\> 
 | Empty Space              |  Fill to next 16 bytes 
-| Meshes                   |  vector\<geofileMesh\>  
-| ├── Mesh header          |  geofileMeshHeader 
-| ├── Surfaces             |  vector\<geofileSurface\> - Maps Triangles to textures
+| [Meshes](#Meshes)                   |  vector\<geofileMesh\>  
+| ├── [Mesh header](#Mesh header)          |  geofileMeshHeader 
+| ├── [Surfaces](#Surfaces)             |  vector\<geofileSurface\> - Maps Triangles to textures
 | ├── Vertices             |  vector\<vec3\> - Triangles, size must be divisible by 3
 | ├── Tangent              |  vector\<vec3\> - Optional: If new is set, used for normal mapping| 
 | ├── Bitangent            |  vector\<vec3\> - Optional: If new is set, used for normal mapping| 
 | ├── UV                   |  vector\<vec2\> - Texture coordinates
 | ├── Empty Space          |  Fill to next 16 bytes 
-| └── Textures             |  vector\<geofileTexture\>  
-| $~~~~~~~~$├── Texture header   |  vector\<geofileTextureHeader\>  
+| └── [Surfaces](#Textures)             |  vector\<geofileTexture\>  
+| $~~~~~~~~$├── [Texture header](#Texture header)   |  vector\<geofileTextureHeader\>  
 | $~~~~~~~~$├── Colortable       |  vector\<rgba\>  - Used deepening on texture format
 | $~~~~~~~~$└── Data             |  vector\<char\>  - Texture binary data
 
 ### Header
-The file starts with a header:
+The geo file starts with a header:
 
 ```c++
 struct geofileHeader
@@ -33,16 +33,14 @@ struct geofileHeader
     int number_of_nodes; // Total number of scene nodes
     int unk3;
     int number_of_transformations; // Total number of transformations
-    int number_of_keyframes; // Total number of keframes
-    int offset_to_first_model; // Offset to first model (geometry) data
-    int number_of_models; // Total number of models (geometry)
+    int number_of_keyframes; // Total number of keyframes
+    int offset_to_first_mesh; // Offset to the very first mesh (geometry)
+    int number_of_meshes; // Total number of meshes (geometry)
     int unk6; 
 }
 ```
-## Scene graph
-
-### Transformations
-The header is followed by a list of transformations (geofileHeader.number_of_transformations):
+### Transformations 
+A list of transformations, used for both the initial scene node transformation and keyframes.
 ```c++
 struct geofileTransformation
 {
@@ -52,10 +50,12 @@ struct geofileTransformation
     float unk8;
     glm::vec3 scale;  // (xyz-float) All values are multiplied by 100.
     float unk9;
-    float unk10, unk11, unk12, unk13;
+    float time; // When Transformation used as a keyframe then this declares its length 
+    float unk11, unk12, unk13;
 }
 ```
-I use OpenGl so my axes are different, here are my conversion functions:
+I use Open GL, to convert the values to the correct space I use the following functions:
+
 ```c++
 glm::vec3 fromDisaPosition(const glm::vec3& position) { return glm::vec3(-position.x, -position.y, position.z) / 10.0f; }
 glm::quat fromDisaRotation(const glm::vec3& rotation){
@@ -71,94 +71,96 @@ glm::quat fromDisaRotation(const glm::vec3& rotation){
 glm::vec3 fromDisaScale(const glm::vec3& scale) { return scale / 100.0f; }
 
 ```
-### Keyframes
-Next are the keyframes (geofileHeader.number_of_keyframes):
+## Alpha Keyframes 
+Used for "sudo" particle systems to control the alpha values of each particle (node).
 ```c++
-struct geofileKeyframe{
+struct geofileAlphaKeyframe{
     unsigned short value;
     unsigned short time;
 };
 
-```
-What exactly they do must be discovered.
+## Scene Nodes 
+A Scene Tree is a hierarchical structure to organize scene meshes. Each node can have multiple child nodes, enabling transformations and animations between each other. So if you rotate the parent all children will be rotated too. (same with alpha)
 
-### Nodes
-Next are the nodes of the scene tree (geofileHeader.number_of_nodes):
 ```c++
 struct geofileTreeNode
 {
     short parent_index; // The index of the parent node. 0 is root, so 1 is first entry
     short transformations_start_index;
-    short number_of_transformations; // Must be at least 1. 
-    short model_index; // If -1, then node is a pure transformation node.
-    short transformation_mode; // 2 or 3 is a Billboard, rest ist normal?
-    short keyframe_start_index; // Is 0, if node is not animated
-    short number_of_keyframes; // Is 0, if node is not animated
+    short number_of_transformations; // Must be at least 1. If more then animated (position, rotation, scale)
+    short mesh_index; // If -1, then node is a pure transformation node.
+    short transformation_mode; // 2 or 3 is a Billboard
+    short alpha_keyframe_start_index; // Is 0, if node then not alpha animated
+    short alpha_number_of_keyframes; // Is 0, if node then not alpha animated
 }
 ```
-The nodes are connected in a parent-child hierarchy. 
+## Meshes
 
-`transformation_mode` must be more researched, but if it is 2 or 3 then node seams to be a billboard (always faces the camera).
+The actual geometry data that can be attached to a scene node. The very first mesh starts at address 'offset_to_first_mesh'.
+Inside the mesh all addresses are relative to the origin address of mesh.
 
-How the animation system fully works is not complitly discovered. But it looks like it interpolates the transformations, from 0 to max keyframe time. The keyframe `value` parameters seams to be used as an alpha value.
-
-## Models
-
-Buffer data (geometry and texture) starts at the given offset inside the header.
-
-Each Model consists out of a header, surface data, triangle data, uv data and textures:
-
-### Model header
 ```c++
-struct geofileModelHeader 
-{
-    unsigned short number_of_triangles; // Each trianlge has 3 vertices
-    unsigned short isNew; // is a model that is used in new maps with high res textures. 
-    int unk9; //no idea what this is, the number seams to be kinda randome
-    int number_of_surfaces;
-    int number_of_textures;
-    int start_offset_texture; // Offset starts from the model header location
-    int end_offset_model; // Offset starts from the model header location
-    int size_of_triangles; 
-    int unk12; //Probably spacer so header is 32 byte big
+struct geofileMesh {
+    geofileMeshHeader header;
+
+    std::vector<geofileSurface> surfaces;
+    //buffers
+    std::vector<glm::vec3> vertices;
+    std::vector<glm::vec3> tangent; //optinal, if new is set, used for normal mapping 
+    std::vector<glm::vec3> bitangent; //optinal, if new is set, used for normal mapping 
+    std::vector<glm::vec2> uv;
+    std::vector<geofileTexture> textures;
+};
+```
+## Mesh header
+``` c++
+struct geofileMeshHeader {
+    unsigned short number_of_triangles, isNew;
+    int unk9, number_of_surfaces, number_of_textures;
+    int start_offset_texture, end_offset_mesh, size_of_triangles, unk12; //addresses are relative to the origin address of mesh
 }
 ```
-If isNew bigger 0 then model also has tangets and bitangets for normal mapping. They are added after the UV maps and there size is the same as number_of_triangles.  
+`isNew` marks if the mesh has tangent and bitangent. Usually this also means that there normal textures as well. This is only used for the HD mode.
 
-### Model surface
-The model header is followed by a surface list (geofileModelHeader.number_of_surfaces):
+## Surfaces
+
+Defines what texture to apply to the triangles. Plus some effects.
+
 ```c++
 struct geofileSurface{
-    unsigned char unk1a, unk1b, unk1c, unk1d; //somekind of blend mode or alpha values?
-    unsigned short texture_index; // Can be 0, then this surface has no texture. (Default texture is Black?)
-    unsigned short lenght; // Number of vertices inside surface (start is the sum of previous lenghts)
-    int unk4, unk5; //somekind of texture effects?
+    unsigned char rMult, gMult, bMult, aMult; //RGBA color texture multiplication
+    unsigned short index; // Index to texture starting from 1. Can be be 0, then this surface has no texture. (Default texture is Black?)
+    unsigned short length; // Number of vertices inside surface (start is the sum of previous lenghts)
+    unsigned char additive, animated, unk5, unk6; //texture effects, for particles or lava scroll
+}
+```
+## Textures
+
+``` c++
+struct geofileTexture{
+    geofileTextureHeader header;
+    std::vector<rgba> colortable;
+    std::vector<char> data;
 }
 ```
 
-### Geometry buffer (vertices and UV)
-First are the vertices. Whose total size is `model.header.number_of_triangles * 3 * sizeof(glm::vec3)`.
+## Texture header
 
-Second are the UV values. They are a bit strange as they are only present for _used_ vertices, so their total size is _not_ as you would expect: `model.header.number_of_triangles * 2 * sizeof(glm::vec2)` but rather the sum of surface lengths: `sumLength * 2 * sizeof(glm::vec2)`. (Must be checked)
+They already have a fine texture format, but no, they decided to invent a new one. However the tx2 format also creeps into it.
 
-### Textures
-The texures start at the given offset inside model header.
-
-Each texture begins with a header:
-```c++
-struct geofileTextureHeader{
-    unsigned short total_size; // the total byte size of the texture
-    unsigned short unk0;
-    unsigned short width, height, colortable_quantity;
-    unsigned char powerWidth, powerHeight; // The power of 
+``` c++
+struct geofileTextureHeader {
+    unsigned short totalSize;
+    unsigned char unk0;
+    unsigned char type : 7;
+    bool unkFlag : 1;
+    unsigned short width, height;
+    unsigned short infoField; //usage depends on the type. Can be colortable size or additional type.
+    unsigned char powerWidth, powerHeight;
     unsigned int unk4;
 }
 ```
-Next follows the colortable filled with ARGB(8888). Afterwards, the indeces to the colortable. 
 
-If colortable is smaller 16 then each index has 4 bits else 8 bit:
-```c++
-int pixelDataSize = texture.header.width * texture.header.height; // base size
-if (texture.header.colortableSize <= 16) pixelDataSize /= 2.0; // with 16 colors you only need 4 bit (half byte)
-```
+Right now its not 100% clear how it works, but here what I know. The `type` can either be 0, for all old textures or 16 for the known tx2 texture format.
+
 
