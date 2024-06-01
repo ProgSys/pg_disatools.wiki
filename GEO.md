@@ -73,6 +73,7 @@ glm::vec3 fromDisaScale(const glm::vec3& scale) { return scale / 100.0f; }
 
 ```
 ## Alpha Keyframes
+
 Used for "sudo" particle systems to control the alpha values of each particle (node).
 ```c++
 struct geofileAlphaKeyframe{
@@ -81,6 +82,7 @@ struct geofileAlphaKeyframe{
 };
 
 ## Scene Nodes 
+
 A Scene Tree is a hierarchical structure to organize scene meshes. Each node can have multiple child nodes, enabling transformations and animations between each other. So if you rotate the parent all children will be rotated too. (same with alpha)
 
 ```c++
@@ -114,6 +116,7 @@ struct geofileMesh {
 };
 ```
 ## Mesh header
+
 ``` c++
 struct geofileMeshHeader {
     unsigned short number_of_triangles, isNew;
