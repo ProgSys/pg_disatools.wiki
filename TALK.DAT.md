@@ -35,7 +35,7 @@ For each script (32 byte):
 # How a script is chosen by the game
 
 The game chooses a script based on a combination of ID, Dungeon ID, and some Unknown Flag (maybe a SkipCutceneFlag?).
-Afterwards the game checks the current state of the game (probably from the save file). If these checks pass, then the script is chosen.
+Afterwards the game checks the current state of the game (probably from the save file), but only if any are given, i.e the size is bigger 0. If these checks pass, then the script is chosen. Otherwise it searches until it finds one.
 
 The first 3 bits of "game state filter value" are used to create a bit mask for checking against a global game state, determined by the rest of the bits:
 ```
