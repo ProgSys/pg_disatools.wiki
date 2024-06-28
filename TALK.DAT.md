@@ -41,7 +41,7 @@ The first 3 bits of "game state filter value" are used to create a bit mask for 
 ```
 const byte mask = 1 << ((byte)gameStateFilter & 7); // Create a bit mask (0-7)
 const byte state = (globalStateStartPtr)[gameStateFilter >> 3]; // Get the state to check
-return (state & mask) != 0; // When true then scrip is valid
+return (state & mask) != 0; // When true then script is valid
 ```
 
 # Scripts
