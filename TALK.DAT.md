@@ -1,4 +1,4 @@
-Conatins scripts, mainly for cutscenes.
+Contains scripts, mainly for cut scenes.
 Is located at SUBDATA.DAT->START.DAT , START.DAT needs to be [decompressed first](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Laharl%20blink%20tutorial/extract%20Laharl.png).
 
 
@@ -18,20 +18,31 @@ For each script (32 byte):
 | Type        | Size   | Description                                                   |
 |-------------|--------|---------------------------------------------------------------|
 | **uInt**    | 4 byte | Start address (The header size is not counted, therefore is first value is 0) |
-| **uShort**  | 2 byte | The script id                                                 |
-| **uShort**  | 2 byte | Unknown Flag 2                                               |
-| **uShort**  | 2 byte | Unknown Flag 3                                               |
-| **uShort**  | 2 byte | Unknown Flag 4                                               |
-| **uShort**  | 2 byte | Unknown Flag 5                                               |
-| **uShort**  | 2 byte | Unknown Flag 6                                               |
-| **uShort**  | 2 byte | Unknown Flag 7                                               |
-| **uShort**  | 2 byte | Unknown Flag 8                                               |
-| **uShort**  | 2 byte | Unknown Flag 9                                               |
-| **uShort**  | 2 byte | Unknown Flag 10                                              |
-| **uShort**  | 2 byte | Unknown Flag 11                                              |
-| **uShort**  | 2 byte | Unknown Flag 12                                              |
-| **uShort**  | 2 byte | Unknown Flag 13                                              |
-| **uShort**  | 2 byte | Unknown Flag 14                                              |
+| **uInt**    | 4 byte | The script id                                                 |
+| **uShort**  | 2 byte | DungeonId                                                     |
+| **uShort**  | 2 byte | Unknown Search Flag                                                   |
+| **uShort**  | 2 byte | Game state filter set 0 size (from 0-4)                                              |
+| **uShort**  | 2 byte | Game state filter set 1 size (from 0-4)                                              |
+| **uShort**  | 2 byte | Game state filter set 0-0                                              |
+| **uShort**  | 2 byte | Game state filter set 0-1                                               |
+| **uShort**  | 2 byte | Game state filter set 0-2                                                |
+| **uShort**  | 2 byte | Game state filter set 0-3                                               |
+| **uShort**  | 2 byte | Game state filter set 1-0                                              |
+| **uShort**  | 2 byte | Game state filter set 1-1                                              |
+| **uShort**  | 2 byte | Game state filter set 1-2                                               |
+| **uShort**  | 2 byte | Game state filter set 1-3                                               |
+
+# How a script is chosen by the game
+
+The game chooses a script based on a combination of ID, Dungeon ID, and some Unknown Flag (maybe a SkipCutceneFlag?).
+Afterwards the game checks the current state of the game (probably from the save file). If these checks pass, then the script is chosen.
+
+The first 3 bits of "game state filter value" are used to create a bit mask for checking against a global game state, determined by the rest of the bits:
+```
+const byte mask = 1 << ((byte)gameStateFilter & 7); // Create a bit mask (0-7)
+const byte state = (globalStateStartPtr)[gameStateFilter >> 3]; // Get the state to check
+return (state & mask) != 0; // When true then scrip is valid
+```
 
 # Scripts
 
