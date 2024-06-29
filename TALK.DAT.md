@@ -40,8 +40,15 @@ Afterwards the game checks the current state of the game (probably from the save
 The positive filter tests if a bit **is** set, while the negative tests if a bit is **not** set.
 The first 3 bits of "game state filter" are used to create a bit mask for checking against a global game state, determined by the rest of the bits:
 ```
-const byte mask = 1 << ((byte)gameStateFilter & 7); // Create a bit mask (0-7)
-const byte state = (globalStateStartPtr)[gameStateFilter >> 3]; // Get the state to check
+struct DisaGameStateFilter {
+    unsigned short bitIndex: 3; //the bit that should be tested (same as x & 7)
+    unsigned short index: 13; //the index of a gamestate (same as  x >> 3)
+    inline unsigned short getIndex() const noexcept { return index; } 
+    inline byte getMask() const noexcept { return 1 << bitIndex; }
+};
+
+const byte mask = gameStateFilter.getMask(); // Create a bit mask (0-7)
+const byte state = (globalStateStartPtr)[gameStateFilter.getIndex()]; // Get the state to check
 return (state & mask) != 0; // Positive: When true then script is valid
 return (state & mask) == 0; // Negative: When true then script is valid
 ```
