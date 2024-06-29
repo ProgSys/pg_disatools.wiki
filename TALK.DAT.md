@@ -77,13 +77,14 @@ Each command is identified by exacly one byte. Then commands are then followed b
 
 List of shared commands between TALK and PROGRAMM:
 
-| Name   | Hex Value | Arguments                                 | Arguments Size                 | Description              |
+| Name   | Op Code   | Arguments                                 | Arguments Size                 | Description              |
 |--------|-----------|-------------------------------------------|--------------------------------|--------------------------|
-| Call   | 0C        | TALK Id to call, opcode (type of script?) | 2 byte (uShort), 1 byte (Enum) | Runs the TALK script     |
+| Set    | 09        | Game state filter                         | 2 byte (uShort)                | Set a bit in game state flags |
+| Clear  | 0A        | Game state filter                         | 2 byte (uShort)                | Clears a bit in game state flags |
 | Script | 0B        | PROGRAMM Id to call                       | 3 byte (uInt)                  | Runs the PROGRAMM script |
-| Return | FF        | None                                      |                                | End of script. Must follow by a script call to Id 0.           |
-| Set  | 09        |           | 2 byte (uShort) | Sets some value? |
-| Clear | 0A        |           | 2 byte (uShort) | Clears a set value? |
+| Call   | 0C        | TALK Id to call, opcode (type of script?) | 2 byte (uShort), 1 byte (Enum) | Runs a TALK script     |
+| Return | FF        | None                                      |                                | End of script. Must follow by a script call to Id 0?           |
+
 
 Exculusive commands to PROGRAMM:
 
@@ -103,7 +104,6 @@ Exculusive commands to TALK:
 | CharRight | 18        |                                                                                                      |                 |                                                                                                                                                                        |
 | NameLabel | 08        |                                                                                                      |                 |                                                                                                                                                                        |
 | Voice     | 06        | Id of a sound clip                                                                                   | 2 byte (uShort) | Will play a sound clip, usually character dialog                                                                                                                       |
-|           |           |                                                                                                      |                 |                                                                                                                                                                        |
 | Dialog    | 01        |                                                                                                      |                 |                                                                                                                                                                        |
 | Confirm   | 02        |                                                                                                      |                 |                                                                                                                                                                        |
 | EndPopUp  | 03        |                                                                                                      |                 | Defines the end of the Pop Up dialog                                                                                                                                   |
