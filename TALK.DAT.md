@@ -49,7 +49,7 @@ return (state & mask) == 0; // Negative: When true then script is valid
 
 | Name | Index | Bit |  Description                                                   |
 |------|-------|-----|----------------------------------------------------------------|
-| Skip cutscene  | 275 | 0 | When set then cutscene should be skipped |
+| Skip Story | 275 | 0 | When set then the story at the beginning of a stage should be skipped |
 
 # Scripts
 
