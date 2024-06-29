@@ -39,7 +39,7 @@ Afterwards the game checks the current state of the game (probably from the save
 
 The positive filter tests if a bit **is** set, while the negative tests if a bit is **not** set.
 The first 3 bits of "game state filter" are used to create a bit mask for checking against a global game state, determined by the rest of the bits:
-```
+```c++
 struct DisaGameStateFilter {
     unsigned short bitIndex: 3; //the bit that should be tested (same as x & 7)
     unsigned short index: 13; //the index of a gamestate (same as  x >> 3)
