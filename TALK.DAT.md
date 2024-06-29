@@ -21,23 +21,24 @@ For each script (32 byte):
 | **uInt**    | 4 byte | The script id                                                 |
 | **uShort**  | 2 byte | DungeonId                                                     |
 | **uShort**  | 2 byte | Unknown Search Flag  (0-2)                                               |
-| **uShort**  | 2 byte | Game state filter set 0 size (from 0-4)                                              |
-| **uShort**  | 2 byte | Game state filter set 1 size (from 0-4)                                              |
-| **uShort**  | 2 byte | Game state filter set 0-0                                              |
-| **uShort**  | 2 byte | Game state filter set 0-1                                               |
-| **uShort**  | 2 byte | Game state filter set 0-2                                                |
-| **uShort**  | 2 byte | Game state filter set 0-3                                               |
-| **uShort**  | 2 byte | Game state filter set 1-0                                              |
-| **uShort**  | 2 byte | Game state filter set 1-1                                              |
-| **uShort**  | 2 byte | Game state filter set 1-2                                               |
-| **uShort**  | 2 byte | Game state filter set 1-3                                               |
+| **uShort**  | 2 byte | Game state filter positive size (from 0-4)                                              |
+| **uShort**  | 2 byte | Game state filter negative size (from 0-4)                                              |
+| **uShort**  | 2 byte | Game state filter positive 0                                              |
+| **uShort**  | 2 byte | Game state filter positive 1                                               |
+| **uShort**  | 2 byte | Game state filter positive 2                                                |
+| **uShort**  | 2 byte | Game state filter positive 3                                               |
+| **uShort**  | 2 byte | Game state filter negative 0                                              |
+| **uShort**  | 2 byte | Game state filter negative 1                                              |
+| **uShort**  | 2 byte | Game state filter negative 2                                               |
+| **uShort**  | 2 byte | Game state filter negative 3                                               |
 
 # How a script is chosen by the game
 
-The game chooses a script based on a combination of ID, Dungeon ID, and some Unknown Flag (maybe a SkipCutceneFlag?).
+The game chooses a script based on a combination of **ID**, **Dungeon ID**, and some **Unknown Flag** (maybe a SkipCutceneFlag?).
 Afterwards the game checks the current state of the game (probably from the save file), but only if any are given, i.e the size is bigger 0. If these checks pass, then the script is chosen. Otherwise it searches until it finds one.
 
-The first 3 bits of "game state filter value" are used to create a bit mask for checking against a global game state, determined by the rest of the bits:
+The positive filter tests if the bit **is* set, while the negative tests of its **not** set.
+The first 3 bits of "game state filter" are used to create a bit mask for checking against a global game state, determined by the rest of the bits:
 ```
 const byte mask = 1 << ((byte)gameStateFilter & 7); // Create a bit mask (0-7)
 const byte state = (globalStateStartPtr)[gameStateFilter >> 3]; // Get the state to check
