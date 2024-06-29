@@ -37,7 +37,7 @@ For each script (32 byte):
 The game chooses a script based on a combination of **ID**, **Dungeon ID**, and some **Unknown Flag** (maybe a SkipCutceneFlag?).
 Afterwards the game checks the current state of the game (probably from the save file), but only if any are given, i.e the size is bigger 0. If these checks pass, then the script is chosen. Otherwise it searches until it finds one.
 
-The positive filter tests if the bit **is* set, while the negative tests of its **not** set.
+The positive filter tests if the bit **is** set, while the negative tests of its **not** set.
 The first 3 bits of "game state filter" are used to create a bit mask for checking against a global game state, determined by the rest of the bits:
 ```
 const byte mask = 1 << ((byte)gameStateFilter & 7); // Create a bit mask (0-7)
