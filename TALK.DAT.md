@@ -34,7 +34,7 @@ For each script (32 byte):
 
 # How a script is chosen by the game
 
-The game chooses a script based on a combination of **ID**, **Dungeon ID**, and some **Unknown Flag** (maybe a SkipCutceneFlag?).
+The game chooses a script based on a combination of **ID**, **Dungeon ID**, and some **Unknown Flag**.
 Afterwards the game checks the current state of the game (probably from the save file), but only if any are given, i.e the size is bigger 0. If these checks pass, then the script is chosen. Otherwise it searches until it finds one.
 
 The positive filter tests if a bit **is** set, while the negative tests if a bit is **not** set.
@@ -45,6 +45,11 @@ const byte state = (globalStateStartPtr)[gameStateFilter >> 3]; // Get the state
 return (state & mask) != 0; // Positive: When true then script is valid
 return (state & mask) == 0; // Negative: When true then script is valid
 ```
+## Known Flags
+
+| Name | Index | Bit |  Description                                                   |
+|------|-------|-----|----------------------------------------------------------------|
+| Skip cutscene  | 275 | 0 | When set then cutscene should be skipped |
 
 # Scripts
 
