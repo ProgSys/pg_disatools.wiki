@@ -20,7 +20,7 @@ For each script (32 byte):
 | **uInt**    | 4 byte | Start address (The header size is not counted, therefore is first value is 0) |
 | **uInt**    | 4 byte | The script id                                                 |
 | **uShort**  | 2 byte | DungeonId                                                     |
-| **uShort**  | 2 byte | Unknown Search Flag  (0-2)                                               |
+| **uShort**  | 2 byte | Unknown Search Flag  (mostly 0-2, 102-111)                                               |
 | **uShort**  | 2 byte | Game state filter positive size (from 0-4)                                              |
 | **uShort**  | 2 byte | Game state filter negative size (from 0-4)                                              |
 | **uShort**  | 2 byte | Game state filter positive 0                                              |
