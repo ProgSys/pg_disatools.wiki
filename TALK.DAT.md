@@ -88,13 +88,15 @@ List of shared commands between TALK and PROGRAMM:
 
 Exculusive commands to PROGRAMM:
 
-| Name | Hex Value | Arguments | Arguments Size  | Description      |
-|------|-----------|-----------|-----------------|------------------|
-|      |           |           |                 |                  |
+Generall construction: Op Code, Size of Body, Arguments
+
+| Name         | Op Code   | Size of Body   | Arguments                  | Arguments Size  | Description      |
+|--------------|-----------|----------------|----------------------------|-----------------|------------------|
+| Play BGM     | 91        | 2              | BGM Index, Volume(0-128)   | 1 byte, 1 byte  | Will start playing background music (BGM). Index is equivalent to the file name, for instance "BGM003" is the castle theme.                 |
 
 Exculusive commands to TALK:
 
-| Name      | Hex Value | Arguments                                                                                            | Arguments Size  | Description                                                                                                                                                            |
+| Name      | Op Code   | Arguments                                                                                            | Arguments Size  | Description                                                                                                                                                            |
 |-----------|-----------|------------------------------------------------------------------------------------------------------|-----------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | PopUp     | 07        | Pop up window style                                                                                  | 2 byte (uShort) |  The style of pop up window.  Must be closed by 'EndPopUp'.                                                                                                            |
 | ShowBox   | C9        | Type?                                                                                                | 1 byte          | Will open a box?                                                                                                                                                       |
