@@ -92,7 +92,7 @@ Generall construction: Op Code, Size of Body, Arguments
 
 | Name         | Op Code   | Size of Body   | Arguments                  | Arguments Size  | Description      |
 |--------------|-----------|----------------|----------------------------|-----------------|------------------|
-| Play BGM     | 91        | 2              | BGM Index, Volume(0-128)   | 1 byte, 1 byte  | Will start playing background music (BGM). Index is equivalent to the file name, for instance "BGM003" is the castle theme.                 |
+| Play BGM     | 91        | 2              | BGM Index, Volume(0-128)   | 1 byte, 1 byte  | Will start playing background music (BGM). Index is equivalent to the file name in DATA.DAT, for instance "BGM003" is the castle theme.                 |
 
 Exculusive commands to TALK:
 
