@@ -32,6 +32,8 @@ For each script (32 byte):
 | **uShort**  | 2 byte | Game state filter negative 2                                               |
 | **uShort**  | 2 byte | Game state filter negative 3                                               |
 
+To find the size of each talk script, subtract the start address of the next script from the start address of the current script.
+
 # How a script is chosen by the game
 
 The game chooses a script based on a combination of **ID**, **Dungeon ID**, and some **Unknown Flag**.
@@ -60,18 +62,68 @@ return (state & mask) == 0; // Negative: When true then script is valid
 
 # Scripts
 
-Each script byte size can be calculated by subtracting the next start address with the current.
+Two script languages are used: TALK and SCRIPT. Each has its own unique commands, though some commands are shared between them. They serve different purposes in the game:
 
-There are two types of script languages used, we will call them TALK and PROGRAMM. Both have exclusive commands to there system, but there are commands which both share.
+* **TALK:** Manages dialogue and serves as an entry point to game levels.
+* **SCRIPT:** Handles a broader range of in-game functions and effects.
+	
+**What TALK can do**
+* Play dialog in the game
+* Show character images and animations
+* Opening menus like the area select, shop, assembly, etc
+* Execute scripts from SCRIPT.DAT
 
-**TALK** 
-* Handles all the dialog in the game
-* Handles displayed portraits and there position/animation
-* Handles opening hardcoded menus like the area select, shop, assembly, etc
+**What TALK can not do**
+* Controll the camera
+* Spawn units on map and play there animations (for cutscenes)
+* Control sounds and background musik 
 
-**PROGRAMM** 
-* Will call TALK scripts
+All other effects are achived with the scripts within SCRIPT.DAT.
 
+# Commands overview
+
+Each command consists of a op code (byte) and a body with arguments.
+
+| Name      | Op Code   | Arguments                                                                                            | Arguments Size               | Description                                                                                                                                                                |
+|-----------|-----------|------------------------------------------------------------------------------------------------------|------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| PopUp     | 07        | Pop up window style                                                                                  | 2 byte                       |  The style of pop up window.  Must be closed by 'EndPopUp'.                                                                                                                |
+| ShowBox   | C9        | Type?                                                                                                | 1 byte                       | Will open a box?                                                                                                                                                           |
+| Portrait  | 05        | Character portrait Id                                                                                | 2 byte                       | Character portrait to display                                                                                                                                              |
+| LoadImg   | 64        | slot * 10000 + BUImageId                                                                             | 3 byte                       | [Load a BU** Image into a slot.](#LoadImg)
+| CharLeft  | 04        | Char slot, uShort image effects                                                                      | 2 + 3 byte                   | [Display image in slot at left.](#CharLeft/CharMid/CharRight)                                                                                                                                           |
+| CharMid   | 0E        | Char slot, uShort image effects                                                                      | 2 + 3 byte                   | [Display image in slot at center.](#CharLeft/CharMid/CharRight)                                                                                                                                          |
+| CharRight | 18        | Char slot, uShort image effects                                                                      | 2 + 3 byte                   | [Display image in slot at right.](#CharLeft/CharMid/CharRight)                                                                                                                                        |
+| NameLabel | 08        |                                                                                                      |                              |                                                                                                                                                                            |
+| Voice     | 06        | Id of dialog                                                                                        | 2 byte                        | Play character dialog                                                                                                                           |
+| Dialog    | 01        |                                                                                                      |                              |                                                                                                                                                                            |
+| Confirm   | 02        |                                                                                                      |                              |                                                                                                                                                                            |
+| EndPopUp  | 03        |                                                                                                      |                              | Defines the end of the Pop Up dialog                                                                                                                                       |
+| Select    | 14        | If it is the first select, then it must follow by a number of menu options, else it has no arguments | 1 byte                | Defines a conversation selection entry,  a dialog command must follow directly afterwards. If it the first entry then it also must define the number of total entrys.      |
+| EndSelect | FD        | None                                                                                                 |                 | Marks the end of conversation selection.                                                                                                                                   |
+ 
+
+# Commands detailed overview
+
+## LoadImg
+
+* *Op Code:* 64
+* *Construction:* 64 00 00 00
+* *Argument:* slot * 10000 + BUImageId (3 byte)
+
+Before an character image can be used it must be loaded into a slot so it can be refereced later. LoadImg takes one argument that is the BU** image id + the slot times 10000 `(slot * 10000 + BUImageId)`.
+For example, 50103, will load BU0103.TX2 (angry Laharl) from DATA.DAT into slot 5. The image is loaded asynchronous. If you attempt to use an image from a slot that has not been properly loaded, the game will crash!
+Thus call `script(0);` to force the to wait for the image to be loaded.
+
+## CharLeft/CharMid/CharRight
+
+* *Op Code:* 04/0E/18
+* *Construction:* 04/0E/18 00 11 11
+* *Arguments:* Slot Id (2 byte), Image effects (3 byte)
+
+Display image in slot at position defined by op code. Image must have been loaded with  [LoadImg](#LoadImg).
+
+
+# OLD TEXT
 
 Each command is identified by exacly one byte. Then commands are then followed by x number of arguments. In most cases its just one.
 
