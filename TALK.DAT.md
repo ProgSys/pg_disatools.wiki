@@ -148,6 +148,7 @@ Display a name tag at given position. The position is defined from left to right
 * **Arguments:** Script Id (3 byte)
 
 Execute a script from SCRIPT.DAT. The script will run asynchronous. To wait for the script to finish call `script` with id 0: `script(0);`.
+A script from SCRIPT.DAT is used to control the camera, spawn cutscene characters, play sound effects and more.
 
 ## Call
 
