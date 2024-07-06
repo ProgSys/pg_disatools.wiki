@@ -95,6 +95,8 @@ Each command consists of a op code (byte) and a body with arguments.
 | NameLabel | 08        | uShort name id, Char label position                                                                  | 2 + 1 byte                   | [Display name lable](#NameLabel)                                                                                                                                                                           |
 | Set       | 09        | Set a game state flag                                                                                | 3 byte                       | [Set a bit in game state](#how-a-script-is-chosen-by-the-game)                                                                                                                                                                           |
 | Clear     | 0A        | Clear a game state flag                                                                              | 3 byte                       | [Clear a bit in game state](#how-a-script-is-chosen-by-the-game)                                                                                                                                                                           |
+| Script    | 0B        | Id of script from SCRIPT.DAT                                                                         | 3 byte                       | [Exectue script form SCRIPT.DAT](#Script)                                                                                                                                                                             |
+| Call      | 0C        | Id of talk script                                                                                    | 3 byte                       | [Exectue another talk script](#Call)                                                                                                                                                                        |
 | ShowBox   | C9        | Type?                                                                                                | 1 byte                       | Will open a box?                                                                                                                                                           |
 | CharRight | 18        | Char slot, uShort image effects                                                                      | 2 + 3 byte                   | [Display image in slot at right.](#CharLeft/CharMid/CharRight)                                                                                                                                        |
 | CharMid   | 0E        | Char slot, uShort image effects                                                                      | 2 + 3 byte                   | [Display image in slot at center.](#CharLeft/CharMid/CharRight)                                                                                                                                          |
@@ -105,33 +107,6 @@ Each command consists of a op code (byte) and a body with arguments.
 
 # Commands detailed overview
 
-## LoadImg
-
-* *Op Code:* 64
-* *Construction:* 64 00 00 00
-* *Argument:* slot * 10000 + BUImageId (3 byte)
-
-Before an character image can be used it must be loaded into a slot so it can be refereced later. `LoadImg` takes one argument that is the BU** image id, plus the slot times 10000: `slot * 10000 + BUImageId`.
-For example, 50103, will load BU0103.TX2 (angry Laharl) from DATA.DAT into slot 5. The image is loaded asynchronous. If you attempt to use an image from a slot that has not been properly loaded, the game will crash!
-Thus call `script(0);` to force the game to wait for the image to be loaded.
-
-## CharLeft/CharMid/CharRight
-
-* *Op Code:* 04/0E/18
-* *Construction:* 04/0E/18 00 11 11
-* *Arguments:* Slot Id (2 byte), Image effects (3 byte)
-
-Display image in slot at position defined by op code. Image must have been fully loaded with [LoadImg](#LoadImg) otherwise the game will crash. Image effects seem to do nothing.
-
-
-## NameLabel
-
-* *Op Code:* 08
-* *Construction:* 08 00 00 11
-* *Arguments:* Name Id (2 byte), Label position (1 byte)
-
-Display a name tag at given position. The position is defined from left to right with the corresponding values 1 to 4. If Id is -1 or position is out of bounds then name tag will not be displayed.
-
 ## Dialog
 
 * *Op Code:* 01
@@ -139,6 +114,48 @@ Display a name tag at given position. The position is defined from left to right
 * *Arguments:* Zero terminating string in Shift JIS.
 
 Display the given string inside the text box. The string must be provided in [Shift_JIS](https://en.wikipedia.org/wiki/Shift_JIS) and be terminated by a 0 byte.
+
+## LoadImg
+
+* **Op Code:** 64
+* **Construction:** 64 00 00 00
+* **Argument:** slot * 10000 + BUImageId (3 byte)
+
+Before an character image can be used it must be loaded into a slot so it can be refereced later. `LoadImg` takes one argument that is the BU** image id, plus the slot times 10000: `slot * 10000 + BUImageId`.
+For example, 50103, will load BU0103.TX2 (angry Laharl) from DATA.DAT into slot 5. The image is loaded asynchronous. If you attempt to use an image from a slot that has not been properly loaded, the game will crash!
+Thus call `script(0);` to force the game to wait for the image to be loaded.
+
+## CharLeft/CharMid/CharRight
+
+* **Op Code:** 04/0E/18
+* **Construction:** 04/0E/18 00 11 11
+* **Arguments:** Slot Id (2 byte), Image effects (3 byte)
+
+Display image in slot at position defined by op code. Image must have been fully loaded with [LoadImg](#LoadImg) otherwise the game will crash. Image effects seem to do nothing.
+
+## NameLabel
+
+* **Op Code:** 08
+* **Construction:** 08 00 00 11
+* **Arguments:** Name Id (2 byte), Label position (1 byte)
+
+Display a name tag at given position. The position is defined from left to right with the corresponding values 1 to 4. If Id is -1 or position is out of bounds then name tag will not be displayed.
+
+## Script
+
+* **Op Code:** 0B
+* **Construction:** 0B 00 00 00
+* **Arguments:** Script Id (3 byte)
+
+Execute a script from SCRIPT.DAT. The script will run asynchronous. To wait for the script to finish call `script` with id 0: `script(0);`.
+
+## Call
+
+* **Op Code:** 0C
+* **Construction:** 0C 00 00 00
+* **Arguments:** Talk script Id (3 byte)
+
+Execute a script from TALK.DAT. The script will **not** run asynchronous.
 
 # OLD TEXT
 
