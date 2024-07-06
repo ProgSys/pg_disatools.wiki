@@ -142,9 +142,9 @@ Display image in slot at position defined by op code. Image must have been fully
 Defines the style and position of the arrow of the character that is speeking.
 
 Bubble types:
-	* 1: Normal
-	* 2: Shouting
-	* 3: Inner thoght
+* 1: Normal
+* 2: Shouting
+* 3: Inner thought
 	
 The arrow position is defined from left to right with the corresponding values 1 to 4. Some bubble types don't support arrows.
 
