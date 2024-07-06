@@ -86,18 +86,19 @@ Each command consists of a op code (byte) and a body with arguments.
 
 | Name      | Op Code   | Arguments                                                                                            | Arguments Size               | Description                                                                                                                                                                |
 |-----------|-----------|------------------------------------------------------------------------------------------------------|------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| PopUp     | 07        | Pop up window style                                                                                  | 2 byte                       |  The style of pop up window.  Must be closed by 'EndPopUp'.                                                                                                                |
-| ShowBox   | C9        | Type?                                                                                                | 1 byte                       | Will open a box?                                                                                                                                                           |
-| Portrait  | 05        | Character portrait Id                                                                                | 2 byte                       | Character portrait to display                                                                                                                                              |
-| LoadImg   | 64        | slot * 10000 + BUImageId                                                                             | 3 byte                       | [Load a BU** Image into a slot.](#LoadImg)
+| Dialog    | 01        | Display string in Shift JIS.                                                                         | x + 1 byte                   | [Display dialog](#Dialog)                                                                                                                                                                             |
+| Confirm   | 03        | Wait for user to confirm                                                                             | 0 byte                       |                                                                                                                                                                            |
 | CharLeft  | 04        | Char slot, uShort image effects                                                                      | 2 + 3 byte                   | [Display image in slot at left.](#CharLeft/CharMid/CharRight)                                                                                                                                           |
-| CharMid   | 0E        | Char slot, uShort image effects                                                                      | 2 + 3 byte                   | [Display image in slot at center.](#CharLeft/CharMid/CharRight)                                                                                                                                          |
+| Portrait  | 05        | Character portrait Id                                                                                | 2 byte                       | Character portrait to display                                                                                                                                              |
+| Voice     | 06        | Id of dialog                                                                                         | 2 byte                       | Play character dialog                                                                                                                           |
+| PopUp     | 07        | Pop up window style                                                                                  | 2 byte                       |  The style of pop up window.  Must be closed by 'EndPopUp'.                                                                                                                |
+| NameLabel | 08        | uShort name id, Char label position                                                                  | 2 + 1 byte                   | [Display name lable](#NameLabel)                                                                                                                                                                           |
+| Set       | 09        | Set a game state flag                                                                                | 3 byte                       | [Set a bit in game state](#How a script is chosen by the game)                                                                                                                                                                           |
+| Clear     | 0A        | Clear a game state flag                                                                              | 3 byte                       | [Clear a bit in game state](#How a script is chosen by the game)                                                                                                                                                                           |
+| ShowBox   | C9        | Type?                                                                                                | 1 byte                       | Will open a box?                                                                                                                                                           |
 | CharRight | 18        | Char slot, uShort image effects                                                                      | 2 + 3 byte                   | [Display image in slot at right.](#CharLeft/CharMid/CharRight)                                                                                                                                        |
-| NameLabel | 08        |                                                                                                      |                              |                                                                                                                                                                            |
-| Voice     | 06        | Id of dialog                                                                                        | 2 byte                        | Play character dialog                                                                                                                           |
-| Dialog    | 01        |                                                                                                      |                              |                                                                                                                                                                            |
-| Confirm   | 02        |                                                                                                      |                              |                                                                                                                                                                            |
-| EndPopUp  | 03        |                                                                                                      |                              | Defines the end of the Pop Up dialog                                                                                                                                       |
+| CharMid   | 0E        | Char slot, uShort image effects                                                                      | 2 + 3 byte                   | [Display image in slot at center.](#CharLeft/CharMid/CharRight)                                                                                                                                          |
+| LoadImg   | 64        | slot * 10000 + BUImageId                                                                             | 3 byte                       | [Load a BU** Image into a slot.](#LoadImg)
 | Select    | 14        | If it is the first select, then it must follow by a number of menu options, else it has no arguments | 1 byte                | Defines a conversation selection entry,  a dialog command must follow directly afterwards. If it the first entry then it also must define the number of total entrys.      |
 | EndSelect | FD        | None                                                                                                 |                 | Marks the end of conversation selection.                                                                                                                                   |
  
@@ -110,9 +111,9 @@ Each command consists of a op code (byte) and a body with arguments.
 * *Construction:* 64 00 00 00
 * *Argument:* slot * 10000 + BUImageId (3 byte)
 
-Before an character image can be used it must be loaded into a slot so it can be refereced later. LoadImg takes one argument that is the BU** image id + the slot times 10000 `(slot * 10000 + BUImageId)`.
+Before an character image can be used it must be loaded into a slot so it can be refereced later. `LoadImg` takes one argument that is the BU** image id, plus the slot times 10000: `slot * 10000 + BUImageId`.
 For example, 50103, will load BU0103.TX2 (angry Laharl) from DATA.DAT into slot 5. The image is loaded asynchronous. If you attempt to use an image from a slot that has not been properly loaded, the game will crash!
-Thus call `script(0);` to force the to wait for the image to be loaded.
+Thus call `script(0);` to force the game to wait for the image to be loaded.
 
 ## CharLeft/CharMid/CharRight
 
@@ -120,8 +121,24 @@ Thus call `script(0);` to force the to wait for the image to be loaded.
 * *Construction:* 04/0E/18 00 11 11
 * *Arguments:* Slot Id (2 byte), Image effects (3 byte)
 
-Display image in slot at position defined by op code. Image must have been loaded with  [LoadImg](#LoadImg).
+Display image in slot at position defined by op code. Image must have been fully loaded with [LoadImg](#LoadImg) otherwise the game will crash. Image effects seem to do nothing.
 
+
+## NameLabel
+
+* *Op Code:* 08
+* *Construction:* 08 00 00 11
+* *Arguments:* Name Id (2 byte), Label position (1 byte)
+
+Display a name tag at given position. The position is defined from left to right with the corresponding values 1 to 4. If Id is -1 or position is out of bounds then name tag will not be displayed.
+
+## Dialog
+
+* *Op Code:* 01
+* *Construction:* 01 XX XX 00
+* *Arguments:* Zero terminating string in Shift JIS.
+
+Display the given string inside the text box. The string must be provided in [Shift_JIS](https://en.wikipedia.org/wiki/Shift_JIS) and be terminated by a 0 byte.
 
 # OLD TEXT
 
