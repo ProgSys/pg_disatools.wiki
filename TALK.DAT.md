@@ -91,7 +91,7 @@ Each command consists of a op code (byte) and a body with arguments.
 | CharLeft  | 04        | Char slot, uShort image effects                                                                      | 2 + 3 byte                   | [Display image in slot at left.](#CharLeft/CharMid/CharRight)                                                                                                                                           |
 | Portrait  | 05        | Character portrait Id                                                                                | 2 byte                       | Character portrait to display                                                                                                                                              |
 | Voice     | 06        | Id of dialog                                                                                         | 2 byte                       | Play character dialog                                                                                                                           |
-| PopUp     | 07        | Pop up window style                                                                                  | 2 byte                       |  The style of pop up window.  Must be closed by 'EndPopUp'.                                                                                                                |
+| SpeechBubble | 07     | Bubble type, arrow position                                                                          | 1 + 1 byte                   | The style of pop speech bubble.  .                                                                                                                |
 | NameLabel | 08        | uShort name id, Char label position                                                                  | 2 + 1 byte                   | [Display name lable](#NameLabel)                                                                                                                                                                           |
 | Set       | 09        | Set a game state flag                                                                                | 3 byte                       | [Set a bit in game state](#how-a-script-is-chosen-by-the-game)                                                                                                                                                                           |
 | Clear     | 0A        | Clear a game state flag                                                                              | 3 byte                       | [Clear a bit in game state](#how-a-script-is-chosen-by-the-game)                                                                                                                                                                           |
@@ -132,6 +132,21 @@ Thus call `script(0);` to force the game to wait for the image to be loaded.
 * **Arguments:** Slot Id (2 byte), Image effects (3 byte)
 
 Display image in slot at position defined by op code. Image must have been fully loaded with [LoadImg](#LoadImg) otherwise the game will crash. Image effects seem to do nothing.
+
+## SpeechBubble
+
+* **Op Code:** 07
+* **Construction:** 07 00 11
+* **Arguments:** Bubble type (1 byte), Arrow position (1 byte)
+
+Defines the style and position of the arrow of the character that is speeking.
+
+Bubble types:
+	* 1: Normal
+	* 2: Shouting
+	* 3: Inner thoght
+	
+The arrow position is defined from left to right with the corresponding values 1 to 4. Some bubble types don't support arrows.
 
 ## NameLabel
 
