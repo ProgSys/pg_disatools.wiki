@@ -137,7 +137,7 @@ The way the character image enters the frame is determined by the second argumen
 The type indicates the entry animation, while the speed determines the speed of this animation.
 Lower speed values mean slower animations, with 0 resulting in an instant appearance.
 
-For example, a value of `1002` means the image will slide from the right (4) to it's target position at a slow speed of 10.
+For example, a value of `1002` means the image will slide from the right (2) to it's target position at a slow speed of 10.
 
 *Known animation types:*
 * 0 - INSTANT
