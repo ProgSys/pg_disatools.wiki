@@ -22,7 +22,7 @@ Each command consists of a op code (byte) flowed by char that indicates the size
 | LockUser  | 05        | None                                                                                                 | 0 byte                       | [Takes away control from user.](#LockUser)                                                                                                                                                                           |
 | FadeOut   | 0A        | Unknown, Duration                                                                                    | 1, 2 byte                    | [Fade out screen from black](#FadeOut)   |
 | PlayBGM   | 91        | BGM Index, Volume(0-128)                                                                             | 1, 1 byte                    | [Play background music.](#PlayBGM)   |
-| SetActor  | 6D        | Slot, Sprite ID, Level, Allegiance                                                                   | 1, 2, 2, 1 byte              | [Spawn character.](#PlayBGM)   |
+| SetActor  | 6D        | Slot, Sprite ID, Level, Allegiance                                                                   | 1, 2, 2, 1 byte              | [Spawn character.](#SetActor)   |
 
 # Commands detailed overview
 
@@ -62,7 +62,7 @@ I have no idea what the first argument does. Testing different values doesn't se
 
 Will start playing background music (BGM). Index is equivalent to the file name in DATA.DAT, for instance "BGM*003*" is the castle theme.
 
-## Spawn
+## SetActor
 
 * *Op Code:* 6D
 * *Construction:* 6D 06 00 11 11 22 22 33
