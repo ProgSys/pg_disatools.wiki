@@ -4,9 +4,9 @@ Is located at SUBDATA.DAT->START.DAT , START.DAT needs to be [decompressed first
 
 Original work has been done by **Krisan Thyme** by his [Toolpack](https://steamcommunity.com/app/405900/discussions/4/371918937281416805/).
 
-## File structure
+# File structure
 
-# Header
+## Header
 
 | Type        | Size   | Description                                                   |
 |-------------|--------|---------------------------------------------------------------|
@@ -34,7 +34,7 @@ For each script (32 byte):
 
 To find the size of each talk script, subtract the start address of the next script from the start address of the current script.
 
-# How a script is chosen by the game
+## How a script is chosen by the game
 
 The game chooses a script based on a combination of **ID**, **Dungeon ID**, and some **Unknown Flag**.
 Afterwards the game checks the current state of the game (probably from the save file), but only if any are given, i.e the size is bigger 0. If these checks pass, then the script is chosen. Otherwise it searches until it finds one.
