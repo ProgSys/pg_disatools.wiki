@@ -121,7 +121,7 @@ Display the given string inside the text box. The string must be provided in [Sh
 * **Construction:** 64 00 00 00
 * **Argument:** slot * 10000 + BUImageId (3 byte)
 
-Before an character image can be used it must be loaded into a slot so it can be refereced later. `LoadImg` takes one argument that is the BU** image id, plus the slot times 10000: `slot * 10000 + BUImageId`.
+Before an character image can be used it must be loaded into a slot so it can be refereced later. `LoadImg` takes one argument that is the merger out of two, that would be BU** image id, plus the slot times 10000: `slot * 10000 + BUImageId`.
 For example, 50103, will load BU0103.TX2 (angry Laharl) from DATA.DAT into slot 5. The image is loaded asynchronous. If you attempt to use an image from a slot that has not been properly loaded, the game will crash!
 Thus call `script(0);` to force the game to wait for the image to be loaded.
 
