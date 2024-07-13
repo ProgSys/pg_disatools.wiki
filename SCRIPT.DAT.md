@@ -23,7 +23,7 @@ Each command consists of a op code (byte) flowed by char that indicates the size
 
 # Commands detailed overview
 
-## LockUser
+## Sleep 
 
 * *Op Code:* 01
 * *Construction:* 01 02 00 00
