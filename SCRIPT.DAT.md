@@ -19,8 +19,6 @@ Each command consists of a op code (byte) flowed by char that indicates the size
 |-----------|-----------|------------------------------------------------------------------------------------------------------|------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | LockUser  | 05        | None                                                                                                 | 0 byte                       | Takes away control from user                                                                                                                                                                            |
 
-| LockUser  | 05        | None                                                                                                 | 0 byte                       | Takes away control from user                                                                                                                                                                            |
-
 
 # Commands detailed overview
 
