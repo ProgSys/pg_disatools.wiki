@@ -69,7 +69,7 @@ Will start playing background music (BGM). Index is equivalent to the file name 
 * *Arguments:* Slot, Sprite ID, Level, Allegiance
 
 This command "spawns" a character into the specified slot ID with given level and allegiance. However, the character will not be displayed immediately; it must first be positioned using additional commands that reference the slot ID.
-The `Sprite ID` references the id from `CHAR_E.DAT`, for example 3500 would be Ｐｌｅｉｎａｉｒ. 
+The `Sprite ID` references the id from `CHAR_E.DAT`, for example 3500 would be Pleinair. 
 The last argument, Allegiance, determines the character's behavior:
  * 0: User controlled
  * 1: Enemy
