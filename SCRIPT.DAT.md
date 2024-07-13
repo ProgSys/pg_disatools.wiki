@@ -17,10 +17,20 @@ Each command consists of a op code (byte) flowed by char that indicates the size
 
 | Name      | Op Code   | Arguments                                                                                            | Arguments Size               | Description                                                                                                                                                                |
 |-----------|-----------|------------------------------------------------------------------------------------------------------|------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Sleep     | 01        | Frames to sleep                                                                                      | 2 byte                       | Script sleeps for given amount of frames                                                                                                                                                                           |
 | LockUser  | 05        | None                                                                                                 | 0 byte                       | Takes away control from user                                                                                                                                                                            |
 
 
 # Commands detailed overview
+
+## LockUser
+
+* *Op Code:* 01
+* *Construction:* 01 02 00 00
+* *Arguments:* Frames to sleep
+
+Script sleeps for given amount of frames.
+
 
 ## LockUser
 
@@ -29,3 +39,4 @@ Each command consists of a op code (byte) flowed by char that indicates the size
 * *Arguments:* None
 
 Disables the control of the camera and game interaction. However the user still can progress throw the dialog.
+
