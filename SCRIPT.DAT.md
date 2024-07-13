@@ -20,7 +20,9 @@ Each command consists of a op code (byte) flowed by char that indicates the size
 | Sleep     | 01        | Frames to sleep                                                                                      | 2 byte                       | [Script sleeps for given amount of frames.](#Sleep)                                                                                                                                                                       |
 | Return    | 02        | None                                                                                                 | 0 byte                       | Ends script                                                                                                                                                                           |
 | LockUser  | 05        | None                                                                                                 | 0 byte                       | [Takes away control from user.](#LockUser)                                                                                                                                                                           |
-| PlayBGM   | 91        | BGM Index, Volume(0-128)                                                                             | 1 byte, 1 byte               | [Play background music.](#PlayBGM)   |
+| FadeOut   | 0A        | Unknown, Duration                                                                                    | 1, 2 byte                    | [Fade out screen from black](#FadeOut)   |
+| PlayBGM   | 91        | BGM Index, Volume(0-128)                                                                             | 1, 1 byte                    | [Play background music.](#PlayBGM)   |
+| Spawn     | 6D        | Slot, Sprite ID, Level, Allegiance                                                                   | 1, 2, 2, 1 byte              | [Spawn character.](#PlayBGM)   |
 
 # Commands detailed overview
 
@@ -41,6 +43,17 @@ Script sleeps for given amount of frames.
 
 Disables the control of the camera and game interaction. However the user still can progress throw the dialog.
 
+## FadeOut
+
+* *Op Code:* 0A
+* *Construction:* 0A 03 00 11 11
+* *Arguments:* Unknown, Duration
+
+By default, a level with an assigned script begins with a black background overlay that covers the screen. This command gradually fades out the overlay over a specified duration until it completely disappears. 
+This is usually done after all the necessary cutscene characters have been spawned, so the player dosn't sees them pop in.
+
+I have no idea what the first argument does. Testing different values doesn't seem to produce any noticeable effect.
+
 ## PlayBGM
 
 * *Op Code:* 91
@@ -48,4 +61,20 @@ Disables the control of the camera and game interaction. However the user still 
 * *Arguments:* BGM Index, Volume(0-128) 
 
 Will start playing background music (BGM). Index is equivalent to the file name in DATA.DAT, for instance "BGM*003*" is the castle theme.
+
+## Spawn
+
+* *Op Code:* 6D
+* *Construction:* 6D 06 00 11 11 22 22 33
+* *Arguments:* Slot, Sprite ID, Level, Allegiance
+
+This command "spawns" a character into the specified slot ID with given level and allegiance. However, the character will not be displayed immediately; it must first be positioned using additional commands that reference the slot ID.
+The `Sprite ID` references the id from `CHAR_E.DAT`, for example 3500 would be Ｐｌｅｉｎａｉｒ. 
+The last argument, Allegiance, determines the character's behavior:
+ * 0: User controlled
+ * 1: Enemy
+ * 2: Enemy, third party (will have turn first)
+ * 3: Passive (will do nothing)
+ * 4: Neutral (will do nothing, and not agro enemies)
+
 
