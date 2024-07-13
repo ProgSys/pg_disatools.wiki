@@ -22,7 +22,7 @@ Each command consists of a op code (byte) flowed by char that indicates the size
 | LockUser  | 05        | None                                                                                                 | 0 byte                       | [Takes away control from user.](#LockUser)                                                                                                                                                                           |
 | FadeOut   | 0A        | Unknown, Duration                                                                                    | 1, 2 byte                    | [Fade out screen from black](#FadeOut)   |
 | PlayBGM   | 91        | BGM Index, Volume(0-128)                                                                             | 1, 1 byte                    | [Play background music.](#PlayBGM)   |
-| Spawn     | 6D        | Slot, Sprite ID, Level, Allegiance                                                                   | 1, 2, 2, 1 byte              | [Spawn character.](#PlayBGM)   |
+| SetActor  | 6D        | Slot, Sprite ID, Level, Allegiance                                                                   | 1, 2, 2, 1 byte              | [Spawn character.](#PlayBGM)   |
 
 # Commands detailed overview
 
@@ -68,7 +68,7 @@ Will start playing background music (BGM). Index is equivalent to the file name 
 * *Construction:* 6D 06 00 11 11 22 22 33
 * *Arguments:* Slot, Sprite ID, Level, Allegiance
 
-This command "spawns" a character into the specified slot ID with given level and allegiance. However, the character will not be displayed immediately; it must first be positioned using additional commands that reference the slot ID.
+This command "spawns" or modifies a character into the specified slot ID with given level and allegiance. Note, new characters will not be displayed immediately; they must first be positioned using additional commands that reference the slot ID.
 The `Sprite ID` references the id from `CHAR_E.DAT`, for example 3500 would be Pleinair. 
 The last argument, Allegiance, determines the character's behavior:
  * 0: User controlled
