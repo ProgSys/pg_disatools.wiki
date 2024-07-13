@@ -19,11 +19,12 @@ Each command consists of a op code (byte) flowed by char that indicates the size
 |-----------|-----------|------------------------------------------------------------------------------------------------------|------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Sleep     | 01        | Frames to sleep                                                                                      | 2 byte                       | Script sleeps for given amount of frames                                                                                                                                                                           |
 | LockUser  | 05        | None                                                                                                 | 0 byte                       | Takes away control from user                                                                                                                                                                            |
+| PlayBGM   | 91        | BGM Index, Volume(0-128)                                                                             | 1 byte, 1 byte               | Play background music   |
 
 
 # Commands detailed overview
 
-## Sleep 
+## LockUser
 
 * *Op Code:* 01
 * *Construction:* 01 02 00 00
@@ -39,4 +40,12 @@ Script sleeps for given amount of frames.
 * *Arguments:* None
 
 Disables the control of the camera and game interaction. However the user still can progress throw the dialog.
+
+## PlayBGM
+
+* *Op Code:* 91
+* *Construction:* 91 02 00 11
+* *Arguments:* BGM Index, Volume(0-128) 
+
+Will start playing background music (BGM). Index is equivalent to the file name in DATA.DAT, for instance "BGM*003*" is the castle theme.
 
