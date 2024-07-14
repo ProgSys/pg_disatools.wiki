@@ -26,6 +26,7 @@ Each command consists of a op code (byte) flowed by char that indicates the size
 | SetActorPos       | 65        | Slot, Parent, X, Y, Z, Duration, Unknown                                                             | 2, 2, 2, 2, 2, 2, 1 byte     | [Set/Animate character position.](#SetActorPos)   |
 | RotateActor       | 73        | Slot, Duration, Rotation                                                                             | 1, 2, 2 byte                 | [Rotate character.](#RotateActor)   |
 | SetActorAnimation | 67        | Slot, Animation ID, Facing override                                                                  | 1, 2, 2 byte                 | [Set character animation.](#SetActorAnimation)   |
+| SetMultRGBA       | 7A        | Slot, R, G, B, A, Duration                                                                           | 2, 2, 2, 2, 2, 2 byte        | [Set character color.](#SetMultRGBA)   |
 
 # Commands detailed overview
 
@@ -111,3 +112,14 @@ Sprites will "somewhat" snap to the nearest 90° angle.
 
 Sets the animation of an actor in the specified slot. I am not sure jet how the animation ids are defined, but for example ID 0 is 'idle' while 1 is 'walking'.
 With `Facing override` (0-3) you can specify the exact facing of the animation, if the animation supports that, regardless of the actor rotation.
+
+## SetMultRGBA
+
+* *Op Code:* 7A  
+* *Construction:* 0C 05 00 00 RR RR GG GG BB BB AA AA 44 44
+* *Arguments:* Slot, R, G, B, A, Duration 
+
+Sets sprites color multiplication of actor in the specified slot. Color channel values should be in the range between 0 to 100.
+For Example, if green is set to 0 then the sprite will loose all green color:
+
+![SetMultRGBA_example](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Sprite%20sheet/SetMultRGBA_example.gif)
