@@ -83,10 +83,10 @@ The last argument, Allegiance, determines the character's behavior:
 
 * *Op Code:* 65
 * *Construction:* 65 0D 00 00 11 11 XX XX YY YY ZZ ZZ 55 55 66
-* *Arguments:* Slot, Parent, X, Y (height), Z, Duration, Unknown 
+* *Arguments:* Slot, Parent Slot, X, Y (height), Z, Duration, Unknown 
 
 Modifies the position of an actor in the specified slot. The position is relative to the given parent. If X, Y, and Z are all set to 0, the position will match the parent's position.
-Parent index `0x0000` corresponds to the first character on the map, while `0xCB00` (203) will be the map's teleporter. Unknown indices default the parent to the map's origin.
+Parent Slot index `0x0000` corresponds to the first character on the map, while `0xCB00` (203) will be the map's teleporter. Unknown indices default the parent to the map's origin.
 
 Coordinates are in OpenGL, thus Y defines the height. Every 120 units is equal to one tile. If the height (Y) is set, the character will fall until it hits the ground.
 
