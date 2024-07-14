@@ -83,7 +83,6 @@ The last argument, Allegiance, determines the character's behavior:
 
 * *Op Code:* 65
 * *Construction:* 65 0D 00 00 11 11 XX XX YY YY ZZ ZZ 55 55 66
-Write this better:
 * *Arguments:* Slot, Parent, X, Y (height), Z, Duration, Unknown 
 
 Modifies the position of an actor in the specified slot. The position is relative to the given parent. If X, Y, and Z are all set to 0, the position will match the parent's position.
