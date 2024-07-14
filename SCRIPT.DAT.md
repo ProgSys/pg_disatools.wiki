@@ -86,10 +86,10 @@ The last argument, Allegiance, determines the character's behavior:
 * *Arguments:* Slot, Parent, X, Y (height), Z, Duration, Unknown 
 
 Modifies the position of an actor in the specified slot. The position is relative to the given parent. If X, Y, and Z are all set to 0, the position will match the parent's position.
-Parent index `0x0000` corresponds to the first charecter on the map, while `0xCB00` (203) will be the map's teleporter. Unknown indices default the parent to the map's origin.
+Parent index `0x0000` corresponds to the first character on the map, while `0xCB00` (203) will be the map's teleporter. Unknown indices default the parent to the map's origin.
 
 Coordinates are in OpenGL, thus Y defines the height. Every 120 units is equal to one tile. If the height (Y) is set, the character will fall until it hits the ground.
 
-If a duration is specified, the character will move to the new coordinates over the given time period. However, no animation will be played during this movement. To animate the character (e.g., walking), use the setAnimation command.
+If a duration is specified, the character will move to the new coordinates over the given time period. However, no animation will be played during this movement. To animate the character (e.g., walking), use the `setAnimation` command.
 
  
