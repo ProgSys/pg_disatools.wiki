@@ -15,14 +15,15 @@ Next there is a list of addresses (4 byte) flowered by a equal length list of Id
 
 Each command consists of a op code (byte) flowed by char that indicates the size of the body that contains the arguments.
 
-| Name      | Op Code   | Arguments                                                                                            | Arguments Size               | Description                                                                                                                                                                |
-|-----------|-----------|------------------------------------------------------------------------------------------------------|------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Sleep     | 01        | Frames to sleep                                                                                      | 2 byte                       | [Script sleeps for given amount of frames.](#Sleep)                                                                                                                                                                       |
-| Return    | 02        | None                                                                                                 | 0 byte                       | Ends script                                                                                                                                                                           |
-| LockUser  | 05        | None                                                                                                 | 0 byte                       | [Takes away control from user.](#LockUser)                                                                                                                                                                           |
-| FadeOut   | 0A        | Unknown, Duration                                                                                    | 1, 2 byte                    | [Fade out screen from black](#FadeOut)   |
-| PlayBGM   | 91        | BGM Index, Volume(0-128)                                                                             | 1, 1 byte                    | [Play background music.](#PlayBGM)   |
-| SetActor  | 6D        | Slot, Sprite ID, Level, Allegiance                                                                   | 1, 2, 2, 1 byte              | [Spawn character.](#SetActor)   |
+| Name         | Op Code   | Arguments                                                                                            | Arguments Size               | Description                                                                                                                                                                |
+|--------------|-----------|------------------------------------------------------------------------------------------------------|------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Sleep        | 01        | Frames to sleep                                                                                      | 2 byte                       | [Script sleeps for given amount of frames.](#Sleep)                                                                                                                                                                       |
+| Return       | 02        | None                                                                                                 | 0 byte                       | Ends script                                                                                                                                                                           |
+| LockUser     | 05        | None                                                                                                 | 0 byte                       | [Takes away control from user.](#LockUser)                                                                                                                                                                           |
+| FadeOut      | 0A        | Unknown, Duration                                                                                    | 1, 2 byte                    | [Fade out screen from black](#FadeOut)   |
+| PlayBGM      | 91        | BGM Index, Volume(0-128)                                                                             | 1, 1 byte                    | [Play background music.](#PlayBGM)   |
+| SetActor     | 6D        | Slot, Sprite ID, Level, Allegiance                                                                   | 1, 2, 2, 1 byte              | [Spawn character.](#SetActor)   |
+| SetActorPos  | 65        | Slot, Parent, X, Y, Z, Duration, Unknown                                                             | 2, 2, 2, 2, 2, 2, 1 byte     | [Set/Animate character position.](#SetActorPos)   |
 
 # Commands detailed overview
 
@@ -77,5 +78,19 @@ The last argument, Allegiance, determines the character's behavior:
  * 2: Enemy, third party (will have turn first)
  * 3: Passive (will do nothing)
  * 4: Neutral (will do nothing, and not agro enemies)
+ 
+## SetActorPos
 
+* *Op Code:* 65
+* *Construction:* 65 0D 00 00 11 11 XX XX YY YY ZZ ZZ 55 55 66
+Write this better:
+* *Arguments:* Slot, Parent, X, Y (height), Z, Duration, Unknown 
 
+Modifies the position of an actor in the specified slot. The position is relative to the given parent. If X, Y, and Z are all set to 0, the position will match the parent's position.
+Parent index `0x0000` corresponds to the first charecter on the map, while `0xCB00` (203) will be the map's teleporter. Unknown indices default the parent to the map's origin.
+
+Coordinates are in OpenGL, thus Y defines the height. Every 120 units is equal to one tile. If the height (Y) is set, the character will fall until it hits the ground.
+
+If a duration is specified, the character will move to the new coordinates over the given time period. However, no animation will be played during this movement. To animate the character (e.g., walking), use the setAnimation command.
+
+ 
