@@ -24,6 +24,7 @@ Each command consists of a op code (byte) flowed by char that indicates the size
 | PlayBGM      | 91        | BGM Index, Volume(0-128)                                                                             | 1, 1 byte                    | [Play background music.](#PlayBGM)   |
 | SetActor     | 6D        | Slot, Sprite ID, Level, Allegiance                                                                   | 1, 2, 2, 1 byte              | [Spawn character.](#SetActor)   |
 | SetActorPos  | 65        | Slot, Parent, X, Y, Z, Duration, Unknown                                                             | 2, 2, 2, 2, 2, 2, 1 byte     | [Set/Animate character position.](#SetActorPos)   |
+| RotateActor  | 73        | Slot, Duration, Rotation                                                                             | 1, 2, 2 byte                 | [Rotate character.](#RotateActor)   |
 
 # Commands detailed overview
 
@@ -79,7 +80,7 @@ The last argument, Allegiance, determines the character's behavior:
  * 3: Passive (will do nothing)
  * 4: Neutral (will do nothing, and not agro enemies)
  
-## SetActorPos
+ ## SetActorPos
 
 * *Op Code:* 65
 * *Construction:* 65 0D 00 00 11 11 XX XX YY YY ZZ ZZ 55 55 66
@@ -92,4 +93,11 @@ Coordinates are in OpenGL, thus Y defines the height. Every 120 units is equal t
 
 If a duration is specified, the character will move to the new coordinates over the given time period. However, no animation will be played during this movement. To animate the character (e.g., walking), use the `setAnimation` command.
 
- 
+## RotateActor
+
+* *Op Code:* 73
+* *Construction:* 73 05 00 11 11 RR RR
+* *Arguments:* Slot, Duration, Rotation (Degree)
+
+Will rotate actor around Y axis over a given duration. Note the rotation is cumulative, means the rotation is not be set, but added to the existing value.
+Sprites will "somewhat" snap to the nearest 90° angle.
