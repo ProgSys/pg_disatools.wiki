@@ -9,7 +9,7 @@ Contains all the scripts run by the game. Unlike TALK.DAT it handles more of map
 | **uInt**    | 4 byte | Number of scripts                                             |
 | **uInt**    | 4 byte | Zero                                                          |
 
-Next there is a list of addresses (4 byte) flowered by a equal length list of Ids (4 byte). Afterwards the binary script data starts.
+Next there is a list of *addresses* (4 byte) flowered by a equal length list of *Ids* (4 byte). Afterwards the binary script data starts.
 
 # Commands overview
 
@@ -28,6 +28,9 @@ Each command consists of a op code (byte) flowed by char that indicates the size
 | SetActorAnimation | 67        | Slot, Animation ID, Facing override                                                                  | 1, 2, 2 byte                 | [Set character animation.](#SetActorAnimation)   |
 | SetMultRGBA       | 7A        | Slot, R, G, B, A, Duration                                                                           | 2, 2, 2, 2, 2, 2 byte        | [Set character color.](#SetMultRGBA)   |
 | RunFunction       | C8        | Function ID, Function integer value                                                                  | 2, 3 byte                    | Execute various functions, like hiding characters (25).   |
+| RunScript         | 12        | Script ID                                                                                            | 3 byte                       | Execute another script.   |
+| SetCameraPos      | 2C        | Parent, X, Y, Z, Duration                                                                            | 2, 2, 2, 2, 2 byte           | [Set/Animate camera look at position.](#SetCameraPos)   |
+| SetCameraZoom     | 29        | Duration, Distance to focus point                                                                    | 2, 2 byte                    | [Set/Animate camera's distance from look at position.](#SetCameraZoom)   |
 
 # Commands detailed overview
 
@@ -124,3 +127,29 @@ Sets sprites color multiplication of actor in the specified slot. Color channel 
 For Example, if green is set to 0 then the sprite will loose all green color:
 
 ![SetMultRGBA_example](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Sprite%20sheet/SetMultRGBA_example.gif)
+
+## RunScript
+
+* *Op Code:* 12  
+* *Construction:* 12 03 00 00 00
+* *Arguments:* Script ID
+
+Run another script from SCRIPT.DAT. The script ID is the one defined in the [header](#Header).
+
+## SetCameraPos
+
+* *Op Code:* 2C  
+* *Construction:* 2C 0A 00 00 11 11 22 22 33 33 44 44
+* *Arguments:* Parent, X, Y, Z, Duration
+
+Modifies the position the camera look at point (focus at point). The position is relative to the given parent, so all in all it functions basically the same as [SetActorPos](#SetActorPos) but just for the camera.
+
+![MapCameraExplanation](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Explanations/MapCameraExplanation.png)
+
+## SetCameraZoom
+
+* *Op Code:* 29  
+* *Construction:* 29 04 00 00 11 11
+* *Arguments:* Duration, Distance to focus point
+
+Modifies the distance of the camera from the look at point (focus at point). The higher the value the more the map is zoomed out. Can be transitioned over a given duration.
