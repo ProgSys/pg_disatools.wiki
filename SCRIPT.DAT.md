@@ -9,7 +9,7 @@ Contains all the scripts run by the game. Unlike TALK.DAT it handles more of map
 | **uInt**    | 4 byte | Number of scripts                                             |
 | **uInt**    | 4 byte | Zero                                                          |
 
-Next there is a list of *addresses* (4 byte) flowered by a equal length list of *Ids* (4 byte). Afterwards the binary script data starts.
+Next there is a list of **addresses** (4 byte) flowered by a equal length list of **Ids** (4 byte). Afterwards the binary script data starts.
 
 # Commands overview
 
