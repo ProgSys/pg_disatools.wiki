@@ -20,6 +20,7 @@ Each command consists of a op code (byte) flowed by char that indicates the size
 | Sleep             | 01        | Frames to sleep                                                                                      | 2 byte                       | [Script sleeps for given amount of frames.](#Sleep)                                                                                                                                                                       |
 | Return            | 02        | None                                                                                                 | 0 byte                       | Ends script                                                                                                                                                                           |
 | LockUser          | 05        | None                                                                                                 | 0 byte                       | [Takes away control from user.](#LockUser)                                                                                                                                                                           |
+| UnlockUser        | 06        | None                                                                                                 | 0 byte                       | [Gived back control to user.](#UnlockUser)                                                                                                                                                                           |
 | FadeOut           | 0A        | Unknown, Duration                                                                                    | 1, 2 byte                    | [Fade out screen from black](#FadeOut)   |
 | PlayBGM           | 91        | BGM Index, Volume(0-128)                                                                             | 1, 1 byte                    | [Play background music.](#PlayBGM)   |
 | SetActor          | 6D        | Slot, Sprite ID, Level, Allegiance                                                                   | 1, 2, 2, 1 byte              | [Spawn character.](#SetActor)   |
@@ -50,6 +51,15 @@ Script sleeps for given amount of frames.
 * *Arguments:* None
 
 Disables the control of the camera and game interaction. However the user still can progress throw the dialog.
+
+## UnlockUser
+
+* *Op Code:* 06
+* *Construction:* 06 00
+* *Arguments:* None
+
+Enables the control of the camera and game interaction. Should be used after calling [LockUser](#LockUser).
+
 
 ## FadeOut
 
