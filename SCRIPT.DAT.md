@@ -142,7 +142,7 @@ Run another script from SCRIPT.DAT. The script ID is the one defined in the [hea
 * *Construction:* 2C 0A 00 00 11 11 22 22 33 33 44 44
 * *Arguments:* Parent, X, Y, Z, Duration
 
-Modifies the position the camera look at point (focus at point). The position is relative to the given parent, so all in all it functions basically the same as [SetActorPos](#SetActorPos) but just for the camera.
+Modifies the position the camera look at point (focus at point). The position is relative to the given parent, so basically it functions the same as [SetActorPos](#SetActorPos) but just for the camera.
 
 ![MapCameraExplanation](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Explanations/MapCameraExplanation.png)
 
