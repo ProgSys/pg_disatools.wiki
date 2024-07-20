@@ -32,6 +32,7 @@ Each command consists of a op code (byte) flowed by char that indicates the size
 | RunScript         | 12        | Script ID                                                                                            | 3 byte                       | [Execute another script.](#RunScript)   |
 | SetCameraPos      | 2C        | Parent, X, Y, Z, Duration                                                                            | 2, 2, 2, 2, 2 byte           | [Set/Animate camera look at position.](#SetCameraPos)   |
 | SetCameraZoom     | 29        | Duration, Distance to focus point                                                                    | 2, 2 byte                    | [Set/Animate camera's distance from look at position.](#SetCameraZoom)   |
+| SetCursorPos      | 27        | Parent, X, Z, Duration                                                                               | 2, 2, 2, 2 byte              | [Set/Animate the cursor position.](#SetCursorPos)   |
 
 # Commands detailed overview
 
@@ -149,7 +150,7 @@ Run another script from SCRIPT.DAT. The script ID is the one defined in the [hea
 ## SetCameraPos
 
 * *Op Code:* 2C  
-* *Construction:* 2C 0A 00 00 11 11 22 22 33 33 44 44
+* *Construction:* 2C 0A 00 00 XX XX YY YY ZZ ZZ 44 44
 * *Arguments:* Parent, X, Y, Z, Duration
 
 Modifies the position the camera look at point (focus at point). The position is relative to the given parent, so basically it functions the same as [SetActorPos](#SetActorPos) but just for the camera.
@@ -163,3 +164,11 @@ Modifies the position the camera look at point (focus at point). The position is
 * *Arguments:* Duration, Distance to focus point
 
 Modifies the distance of the camera from the look at point (focus at point). The higher the value the more the map is zoomed out. Can be transitioned over a given duration.
+
+## SetCursorPos
+
+* *Op Code:* 27  
+* *Construction:* 27 08 00 00 XX XX ZZ ZZ 33 33
+* *Arguments:* Parent, X, Z, Duration
+
+Modifies of cursor. The underneath tile will be highlighted. The position is relative to the given parent, it works simmilar to [SetActorPos](#SetActorPos) but without the height. 
