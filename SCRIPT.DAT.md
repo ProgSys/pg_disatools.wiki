@@ -28,7 +28,7 @@ Each command consists of a op code (byte) flowed by char that indicates the size
 | SetActorAnimation | 67        | Slot, Animation ID, Facing override                                                                  | 1, 2, 2 byte                 | [Set character animation.](#SetActorAnimation)   |
 | SetMultRGBA       | 7A        | Slot, R, G, B, A, Duration                                                                           | 2, 2, 2, 2, 2, 2 byte        | [Set character color.](#SetMultRGBA)   |
 | RunFunction       | C8        | Function ID, Function integer value                                                                  | 2, 3 byte                    | Execute various functions, like hiding characters (25).   |
-| RunScript         | 12        | Script ID                                                                                            | 3 byte                       | Execute another script.   |
+| RunScript         | 12        | Script ID                                                                                            | 3 byte                       | [Execute another script.](#RunScript)   |
 | SetCameraPos      | 2C        | Parent, X, Y, Z, Duration                                                                            | 2, 2, 2, 2, 2 byte           | [Set/Animate camera look at position.](#SetCameraPos)   |
 | SetCameraZoom     | 29        | Duration, Distance to focus point                                                                    | 2, 2 byte                    | [Set/Animate camera's distance from look at position.](#SetCameraZoom)   |
 
