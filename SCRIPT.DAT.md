@@ -27,6 +27,7 @@ Each command consists of a op code (byte) flowed by char that indicates the size
 | RotateActor       | 73        | Slot, Duration, Rotation                                                                             | 1, 2, 2 byte                 | [Rotate character.](#RotateActor)   |
 | SetActorAnimation | 67        | Slot, Animation ID, Facing override                                                                  | 1, 2, 2 byte                 | [Set character animation.](#SetActorAnimation)   |
 | SetMultRGBA       | 7A        | Slot, R, G, B, A, Duration                                                                           | 2, 2, 2, 2, 2, 2 byte        | [Set character color.](#SetMultRGBA)   |
+| RunFunction       | C8        | Function ID, Function integer value                                                                  | 2, 3 byte                    | Execute various functions, like hiding characters (25).   |
 
 # Commands detailed overview
 
