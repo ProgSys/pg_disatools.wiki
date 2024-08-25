@@ -1,4 +1,4 @@
-Contains all the scripts run by the game. Unlike TALK.DAT it handles map logic and skill, rather then dialog.
+Contains all the scripts run by the game. Unlike TALK.DAT it handles map logic and skills, rather then dialog.
 
 # File structure
 
