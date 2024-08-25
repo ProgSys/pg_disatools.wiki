@@ -11,7 +11,7 @@ Contains all the scripts run by the game. Unlike TALK.DAT it handles map logic a
 
 Next there is a list of **addresses** (4 byte) flowered by a equal length list of **Ids** (4 byte). Afterwards the binary script data starts.
 
-# Commands overview
+# Commands overview (known so far)
 
 Each command consists of a op code (byte) flowed by char that indicates the size of the body that contains the arguments.
 
