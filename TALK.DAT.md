@@ -221,7 +221,9 @@ MenuEnd();
 * **Construction:** 14 NN 01 STRING 00 BRANSH_CODE… 
 * **Argument:** Number of entries (1 byte).
 
-MenuStart initializes the menu. The first argument specifies the total number of menu entries (including the initial entry and any MenuEntry entries). After this, there is a 01 byte, a null-terminated string for the first entry, and the branching code that will execute when this entry is selected. The string should not exceed 128 bytes and must be encoded in Shift-JIS. 
+MenuStart initializes the menu. The first argument specifies the total number of menu entries (including the initial entry and any MenuEntry entries). After this, there is a '01' byte, a null-terminated string for the first entry, and the branching code that will execute when this entry is selected. The string should not exceed 128 bytes and must be encoded in Shift-JIS. 
+
+(Note, the '01' is not the same as the [Dialog](#Dialog) command.)
 
 ### MenuEntry
 
