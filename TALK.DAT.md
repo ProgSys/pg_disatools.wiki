@@ -226,7 +226,7 @@ MenuStart initializes the menu. The first argument specifies the total number of
 
 It's now allowed to have sub menus directly, for that you must call another talk script inside the brash code.
 
-(Note, the '01' is not the same as the [Dialog](#Dialog) command.)
+(Note, the '01' is not the same as the [Dialog](#Dialog) command. In fact it's not even required in all cases, the game mainly use it to search for 0x1401.)
 
 ### MenuEntry
 
