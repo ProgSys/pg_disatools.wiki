@@ -228,6 +228,9 @@ It's now allowed to have sub menus directly, for that you must call another talk
 
 (Note, the '01' is not the same as the [Dialog](#Dialog) command. In fact it's not even required in all cases, the game mainly use it to search for 0x1401.)
 
+![MenuStartLogic](:https://github.com/user-attachments/assets/0fe35c54-4d4c-4e8b-a3fd-ca1715af93fc)
+
+
 ### MenuEntry
 
 * **Op Code:** 14
