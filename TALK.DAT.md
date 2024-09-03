@@ -120,7 +120,8 @@ Each command consists of a op code (byte) and a body with arguments.
 * *Construction:* 01 XX XX 00
 * *Arguments:* Zero terminating string in Shift JIS.
 
-Display the given string inside the text box. The string must be provided in [Shift_JIS](https://en.wikipedia.org/wiki/Shift_JIS) and be terminated by a 0 byte.
+Display the given string inside the text box. The string can't be larger then 128 bytes (or the memory will bleed over), must be encoded in [Shift_JIS](https://en.wikipedia.org/wiki/Shift_JIS) and be terminated by a 0 byte.
+You can have up to 3 dialog commands, each indicating the row inside the text box. The text also will be animated, appearing letter by letter. 
 
 ## LoadImg
 
