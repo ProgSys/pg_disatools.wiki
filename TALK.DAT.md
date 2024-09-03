@@ -201,10 +201,10 @@ Execute a script from TALK.DAT. The script will **not** run asynchronous.
 
 ## Menu
 
-A menu is created using branching instructions, with MenuStart to begin the menu, including the first entry, and MenuEntry for each additional entry and branching path. MenuEnd indicates the end of the menu and where the code execution will continue after the menu is closed. Basically it functions like a switch case.
+A menu is created using branching instructions, with [MenuStart](#MenuStart) to begin the menu, including the first entry, and [MenuEntry](#MenuEntry) for each additional entry and branching path. [MenuEnd](#MenuEnd) indicates the end of the menu and where the code execution will continue after the menu is closed. Basically it functions like a switch case.
 
+**Example:**
 ```
-Example:
 MenuStart(3, “First entry”);
 //code for entry 1
 MenuEntry(“Second entry”);
@@ -231,14 +231,13 @@ MenuStart initializes the menu. The first argument specifies the total number of
 
 MenuEntry adds additional entries to the menu after MenuStart is defined. The total number of MenuEntry instances should match the number specified in MenuStart minus one. Apart from not requiring an argument, it is constructed equally to MenuStart. 
 
-
 ### ExitMenu
 
 * **Op Code:** FF 
 * **Construction:** FF 
 * **Argument:** None.
 
-Used to exit the menu
+Used to exit the menu inside a code branch.
 
 ### MenuEnd
 
