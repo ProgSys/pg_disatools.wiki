@@ -84,25 +84,32 @@ All other effects are achived with the scripts within SCRIPT.DAT.
 
 Each command consists of a op code (byte) and a body with arguments.
 
-| Name      | Op Code   | Arguments                                                                                            | Arguments Size               | Description                                                                                                                                                                |
-|-----------|-----------|------------------------------------------------------------------------------------------------------|------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Dialog    | 01        | Display string in Shift JIS.                                                                         | x + 1 byte                   | [Display dialog](#Dialog)                                                                                                                                                                             |
-| Confirm   | 03        | Wait for user to confirm                                                                             | 0 byte                       |                                                                                                                                                                            |
-| CharLeft  | 04        | Char slot, uShort animation                                                                          | 2 + 3 byte                   | [Display image in slot at left.](#CharLeft/CharMid/CharRight)                                                                                                                                           |
-| Portrait  | 05        | Character portrait Id                                                                                | 2 byte                       | Character portrait to display                                                                                                                                              |
-| Voice     | 06        | Id of dialog                                                                                         | 2 byte                       | Play character dialog                                                                                                                           |
-| SpeechBubble | 07     | Bubble type, arrow position                                                                          | 1 + 1 byte                   | [The style of speech bubble.](#SpeechBubble)                                                                                                               |
-| NameLabel | 08        | uShort name id, Char label position                                                                  | 2 + 1 byte                   | [Display name lable](#NameLabel)                                                                                                                                                                           |
-| Set       | 09        | Set a game state flag                                                                                | 3 byte                       | [Set a bit in game state](#how-a-script-is-chosen-by-the-game)                                                                                                                                                                           |
-| Clear     | 0A        | Clear a game state flag                                                                              | 3 byte                       | [Clear a bit in game state](#how-a-script-is-chosen-by-the-game)                                                                                                                                                                           |
-| Script    | 0B        | Id of script from SCRIPT.DAT                                                                         | 3 byte                       | [Exectue script form SCRIPT.DAT](#Script)                                                                                                                                                                             |
-| Call      | 0C        | Id of talk script                                                                                    | 3 byte                       | [Exectue another talk script](#Call)                                                                                                                                                                        |
-| ShowBox   | C9        | Type?                                                                                                | 1 byte                       | Will open a box?                                                                                                                                                           |
-| CharRight | 18        | Char slot, uShort animation                                                                          | 2 + 3 byte                   | [Display image in slot at right.](#CharLeft/CharMid/CharRight)                                                                                                                                        |
-| CharMid   | 0E        | Char slot, uShort animation                                                                          | 2 + 3 byte                   | [Display image in slot at center.](#CharLeft/CharMid/CharRight)                                                                                                                                          |
-| LoadImg   | 64        | slot * 10000 + BUImageId                                                                             | 3 byte                       | [Load a BU** Image into a slot.](#LoadImg)
-| Select    | 14        | If it is the first select, then it must follow by a number of menu options, else it has no arguments | 1 byte                | Defines a conversation selection entry,  a dialog command must follow directly afterwards. If it the first entry then it also must define the number of total entrys.      |
-| EndSelect | FD        | None                                                                                                 |                 | Marks the end of conversation selection.                                                                                                                                   |
+| Name            | Op Code   | Arguments                                                                                            | Arguments Size               | Description                                                                                                                                                                |
+|-----------------|-----------|------------------------------------------------------------------------------------------------------|------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Dialog          | 01        | Display string in Shift JIS.                                                                         | x + 1 byte                   | [Display dialog](#Dialog)                                                                                                                                                                             |
+| ?               | 02        | None                                                                                                 | 0 byte                       | Very simmilar to confirm                                                                                                                                                                           |
+| Confirm         | 03        | None                                                                                                 | 0 byte                       | Wait for user to press confirm                                                                                                                                                                           |
+| CharLeft        | 04        | Char slot, uShort animation                                                                          | 2 + 3 byte                   | [Display image in slot at left.](#CharLeft/CharMid/CharRight)                                                                                                                                           |
+| Portrait        | 05        | Character portrait Id                                                                                | 2 byte                       | Character portrait to display                                                                                                                                              |
+| Voice           | 06        | Id of dialog                                                                                         | 2 byte                       | Play character dialog                                                                                                                           |
+| SpeechBubble    | 07        | Bubble type, arrow position                                                                          | 1 + 1 byte                   | [The style of speech bubble.](#SpeechBubble)                                                                                                               |
+| NameLabel       | 08        | uShort name id, Char label position                                                                  | 2 + 1 byte                   | [Display name lable](#NameLabel)                                                                                                                                                                           |
+| Set             | 09        | Set a game state flag                                                                                | 2 byte                       | [Set a bit in game state](#how-a-script-is-chosen-by-the-game)                                                                                                                                                                           |
+| Clear           | 0A        | Clear a game state flag                                                                              | 2 byte                       | [Clear a bit in game state](#how-a-script-is-chosen-by-the-game)                                                                                                                                                                           |
+| Script          | 0B        | Id of script from SCRIPT.DAT                                                                         | 3 byte                       | [Exectue script form SCRIPT.DAT](#Script)                                                                                                                                                                             |
+| Call            | 0C        | Id of talk script                                                                                    | 3 byte                       | [Exectue another talk script](#Call)                                                                                                                                                                        |
+| MenuStart       | 14        | Number of entries, followed by string of first entry and it's bransh code                            | 1 + x * y  byte              | [Defines the start of a menu.](#Menu)                                                                                                                                                                          |
+| MenuEntry       | 14        | String of entry and it's bransh code                                                                 | x * y  byte                  | [Defines consequent menu enries after MenuEntry.](#Menu)                                                                                                                                                                        |
+| ShowBox         | C9        | char (Boolean)                                                                                       | 1 byte                       | Will open a box?                                                                                                                                                           |
+| CharRight       | 18        | Char slot, uShort animation                                                                          | 2 + 3 byte                   | [Display image in slot at right.](#CharLeft/CharMid/CharRight)                                                                                                                                        |
+| CharMid         | 0E        | Char slot, uShort animation                                                                          | 2 + 3 byte                   | [Display image in slot at center.](#CharLeft/CharMid/CharRight)                                                                                                                                          |
+| LoadImg         | 64        | slot * 10000 + BUImageId                                                                             | 3 byte                       | [Load a BU** Image into a slot.](#LoadImg)
+| ?               | 65        | short, short, char                                                                                   | 5 byte                       | 
+| ?               | C9        | char (Boolean)                                                                                       | 1 byte                       | 
+| NOP             | FA        | char                                                                                                 | 1 byte                       | Does nothing skipping a byte, together with the op code its in total a short
+| MenuEnd         | FD        | None                                                                                                 | 0 byte                       | [Marks the end of conversation selection.](#Menu) 
+| MenuExit        | FF        | None                                                                                                 | 0 byte                       | [Marks the end an MenuEntry.](#Menu) 
+| ?               | FE        | None                                                                                                 | 0 byte                       | Seams to force end script
  
 
 # Commands detailed overview
@@ -192,16 +199,51 @@ A script from SCRIPT.DAT is used to control the camera, spawn cutscene character
 
 Execute a script from TALK.DAT. The script will **not** run asynchronous.
 
-# OLD TEXT
+## Menu
 
-Each command is identified by exacly one byte. Then commands are then followed by x number of arguments. In most cases its just one.
+A menu is created using branching instructions, with MenuStart to begin the menu, including the first entry, and MenuEntry for each additional entry and branching path. MenuEnd indicates the end of the menu and where the code execution will continue after the menu is closed. Basically it functions like a switch case.
 
-List of shared commands between TALK and PROGRAMM:
+```
+Example:
+MenuStart(3, “First entry”);
+//code for entry 1
+MenuEntry(“Second entry”);
+//code for entry 2
+MenuEntry(“Third entry”);
+//code for entry 3
+MenuEnd();
+//code after menu is closed
+```
 
-| Name   | Op Code   | Arguments                                 | Arguments Size                 | Description              |
-|--------|-----------|-------------------------------------------|--------------------------------|--------------------------|
-| Set    | 09        | Game state filter                         | 2 byte (uShort)                | Set a bit in game state flags |
-| Clear  | 0A        | Game state filter                         | 2 byte (uShort)                | Clears a bit in game state flags |
-| Script | 0B        | PROGRAMM Id to call                       | 3 byte (uInt)                  | Runs the PROGRAMM script |
-| Call   | 0C        | TALK Id to call, opcode (type of script?) | 2 byte (uShort), 1 byte (Enum) | Runs a TALK script     |
-| Return | FF        | None                                      |                                | End of script. Must follow by a script call to Id 0?           |
+### MenuStart
+
+* **Op Code:** 14
+* **Construction:** 14 NN 01 STRING 00 BRANSH_CODE… 
+* **Argument:** Number of entries (1 byte).
+
+MenuStart initializes the menu. The first argument specifies the total number of menu entries (including the initial entry and any MenuEntry entries). After this, there is a 01 byte, a null-terminated string for the first entry, and the branching code that will execute when this entry is selected. The string should not exceed 128 bytes and must be encoded in Shift-JIS. 
+
+### MenuEntry
+
+* **Op Code:** 14
+* **Construction:** 14 01 STRING 00 BRANSH_CODE… 
+* **Argument:** None.
+
+MenuEntry adds additional entries to the menu after MenuStart is defined. The total number of MenuEntry instances should match the number specified in MenuStart minus one. Apart from not requiring an argument, it is constructed equally to MenuStart. 
+
+
+### ExitMenu
+
+* **Op Code:** FF 
+* **Construction:** FF 
+* **Argument:** None.
+
+Used to exit the menu
+
+### MenuEnd
+
+* **Op Code:** FD 
+* **Construction:** FD 
+* **Argument:** None.
+
+Marks the end of the menu and the point where the code will continue after the menu is closed. 
