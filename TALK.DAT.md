@@ -159,7 +159,7 @@ For example, a value of `1002` means the image will slide from the right (2) to 
 * 11 - SLIDE_TO_LEFT
 * 13 - SLIDE_TO_ALMOST_LEFT
 
-The Modefier is a bit mask, with only two bits. The fist will mirror the image vertically. The second will offet the image down.
+The Modefier is a bit mask, with only two bits. The fist will mirror the image vertically. The second will offset the image down.
 
 
 ## SpeechBubble
