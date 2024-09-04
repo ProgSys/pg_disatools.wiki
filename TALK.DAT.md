@@ -89,7 +89,7 @@ Each command consists of a op code (byte) and a body with arguments.
 | Dialog          | 01        | Display string in Shift JIS.                                                                         | x + 1 byte                   | [Display dialog](#Dialog)                                                                                                                                                                             |
 | ?               | 02        | None                                                                                                 | 0 byte                       | Very simmilar to confirm                                                                                                                                                                           |
 | Confirm         | 03        | None                                                                                                 | 0 byte                       | Wait for user to press confirm                                                                                                                                                                           |
-| CharLeft        | 04        | Char slot, uShort animation                                                                          | 2 + 3 byte                   | [Display image in slot at left.](#CharLeft/CharMid/CharRight)                                                                                                                                           |
+| CharLeft        | 04        | Slot, seed and animation, modefier                                                                   | 2 + 2 + 1 byte               | [Display image in slot at left.](#CharLeft/CharMid/CharRight)                                                                                                                                           |
 | Portrait        | 05        | Character portrait Id                                                                                | 2 byte                       | Character portrait to display                                                                                                                                              |
 | Voice           | 06        | Id of dialog                                                                                         | 2 byte                       | Play character dialog                                                                                                                           |
 | SpeechBubble    | 07        | Bubble type, arrow position                                                                          | 1 + 1 byte                   | [The style of speech bubble.](#SpeechBubble)                                                                                                               |
@@ -101,8 +101,8 @@ Each command consists of a op code (byte) and a body with arguments.
 | MenuStart       | 14        | Number of entries, followed by string of first entry and it's bransh code                            | 1 + x * y  byte              | [Defines the start of a menu.](#Menu)                                                                                                                                                                          |
 | MenuEntry       | 14        | String of entry and it's bransh code                                                                 | x * y  byte                  | [Defines consequent menu enries after MenuEntry.](#Menu)                                                                                                                                                                        |
 | ShowBox         | C9        | char (Boolean)                                                                                       | 1 byte                       | Will open a box?                                                                                                                                                           |
-| CharRight       | 18        | Char slot, uShort animation                                                                          | 2 + 3 byte                   | [Display image in slot at right.](#CharLeft/CharMid/CharRight)                                                                                                                                        |
-| CharMid         | 0E        | Char slot, uShort animation                                                                          | 2 + 3 byte                   | [Display image in slot at center.](#CharLeft/CharMid/CharRight)                                                                                                                                          |
+| CharRight       | 18        | Slot, seed and animation, modefier                                                                   | 2 + 2 + 1 byte               | [Display image in slot at right.](#CharLeft/CharMid/CharRight)                                                                                                                                        |
+| CharMid         | 0E        | Slot, seed and animation, modefier                                                                   | 2 + 2 + 1 byte               | [Display image in slot at center.](#CharLeft/CharMid/CharRight)                                                                                                                                          |
 | LoadImg         | 64        | slot * 10000 + BUImageId                                                                             | 3 byte                       | [Load a BU** Image into a slot.](#LoadImg)
 | ?               | 65        | short, short, char                                                                                   | 5 byte                       | 
 | ?               | C9        | char (Boolean)                                                                                       | 1 byte                       | 
@@ -136,10 +136,10 @@ Thus call `script(0);` to force the game to wait for the image to be loaded.
 ## CharLeft/CharMid/CharRight
 
 * **Op Code:** 04/0E/18
-* **Construction:** 04/0E/18 00 11 11
-* **Arguments:** Slot Id (2 byte), Animation speed and type (speed * 100 + type)(3 byte)
+* **Construction:** 04/0E/18 00 11 11 22
+* **Arguments:** Slot Id (2 byte), Animation speed and type (speed * 100 + type)(2 byte), Modefier (1 byte)
 
-Display image in slot at position defined and orientation by op code. Image must have been fully loaded with [LoadImg](#LoadImg) otherwise the game will crash. 
+Display image in slot at position defined and default orientation by op code. Image must have been fully loaded with [LoadImg](#LoadImg) otherwise the game will crash. 
 
 The way the character image enters the frame is determined by the second argument, which is a combination of speed and type: `speed * 100 + type`. 
 The type indicates the entry animation, while the speed determines the speed of this animation.
@@ -158,6 +158,8 @@ For example, a value of `1002` means the image will slide from the right (2) to 
 * 9 - SLIDE_FROM_TOP
 * 11 - SLIDE_TO_LEFT
 * 13 - SLIDE_TO_ALMOST_LEFT
+
+The Modefier is a bit mask, with only two bits. The fist will mirror the image vertically. The second will offet the image down.
 
 
 ## SpeechBubble
