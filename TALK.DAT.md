@@ -87,8 +87,8 @@ Each command consists of a op code (byte) and a body with arguments.
 | Name            | Op Code   | Arguments                                                                                            | Arguments Size               | Description                                                                                                                                                                |
 |-----------------|-----------|------------------------------------------------------------------------------------------------------|------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Dialog          | 01        | Display string in Shift JIS.                                                                         | x + 1 byte                   | [Display dialog](#Dialog)                                                                                                                                                                             |
-| ?               | 02        | None                                                                                                 | 0 byte                       | Very simmilar to confirm                                                                                                                                                                           |
-| Confirm         | 03        | None                                                                                                 | 0 byte                       | Wait for user to press confirm                                                                                                                                                                           |
+| Confirm         | 02        | None                                                                                                 | 0 byte                       | [Wait for user to press confirm to continue dialog](#Confirm)                                                                                                                                                                          |
+| ConfirmClose    | 03        | None                                                                                                 | 0 byte                       | [Like Confirm, however it will close the dialog box](#ConfirmClose)                                                                                                                                                                        |
 | CharLeft        | 04        | Slot, seed and animation, modefier                                                                   | 2 + 2 + 1 byte               | [Display image in slot at left.](#CharLeft/CharMid/CharRight)                                                                                                                                           |
 | Portrait        | 05        | Character portrait Id                                                                                | 2 byte                       | Character portrait to display                                                                                                                                              |
 | Voice           | 06        | Id of dialog                                                                                         | 2 byte                       | Play character dialog                                                                                                                           |
@@ -120,8 +120,24 @@ Each command consists of a op code (byte) and a body with arguments.
 * *Construction:* 01 XX XX 00
 * *Arguments:* Zero terminating string in Shift JIS.
 
-Display the given string inside the text box. The string can't be larger then 128 bytes (or the memory will bleed over), must be encoded in [Shift_JIS](https://en.wikipedia.org/wiki/Shift_JIS) and be terminated by a 0 byte.
+Will open the dialog box and display the given string inside. The string can't be larger then 128 bytes (or the memory will bleed over), must be encoded in [Shift_JIS](https://en.wikipedia.org/wiki/Shift_JIS) and be terminated by a 0 byte.
 You can have up to 3 dialog commands, each indicating the row inside the text box. The text also will be animated, appearing letter by letter. 
+
+## Confirm
+
+* *Op Code:* 02
+* *Construction:* 02
+* *Arguments:* None
+
+Will pause and prompt the user to press continue between dialog lines. Usually used when the **same** character continues talking.
+
+## ConfirmClose
+
+* *Op Code:* 03
+* *Construction:* 03
+* *Arguments:* None
+
+Will pause and prompt the user to press continue between dialog lines. But unlike Confirm this will close the dialog box on confirmation. This is usually used when a **different** character starts talking. Or when the [SpeechBubble](#SpeechBubble) command is used to change the stlye of it to play a nice transition animation.
 
 ## LoadImg
 
