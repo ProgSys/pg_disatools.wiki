@@ -216,7 +216,7 @@ A script from SCRIPT.DAT is used to control the camera, spawn cutscene character
 * **Construction:** 0C 00 00 00
 * **Arguments:** Talk script Id (3 byte)
 
-Execute a script from TALK.DAT. The script will **not** run asynchronous.
+Execute a script from TALK.DAT. This **will** completely stop the current script execution and start a the new script. The game has not call stack, so after the called script finished it will **not** continue with the script who called it! 
 
 ## Menu
 
