@@ -104,7 +104,7 @@ Each command consists of a op code (byte) and a body with arguments.
 | CharRight       | 18        | Slot, seed and animation, modefier                                                                   | 2 + 2 + 1 byte               | [Display image in slot at right.](#CharLeft/CharMid/CharRight)                                                                                                                                        |
 | CharMid         | 0E        | Slot, seed and animation, modefier                                                                   | 2 + 2 + 1 byte               | [Display image in slot at center.](#CharLeft/CharMid/CharRight)                                                                                                                                          |
 | LoadImg         | 64        | slot * 10000 + BUImageId                                                                             | 3 byte                       | [Load a BU** Image into a slot.](#LoadImg)
-| ConfirmAuto     | 65        | delay, delayAlt, boolean to close the dialog box                                                     | 2 + 2 + 1 byte               | [Will automatecly ConfirmClose or Confirm after given dalay.](#confirmauto)
+| ConfirmAuto     | 65        | delay, delayAlt, boolean to close the dialog box                                                     | 2 + 2 + 1 byte               | [Will automatically ConfirmClose or Confirm after given delay.](#confirmauto)
 | NOP             | FA        | char                                                                                                 | 1 byte                       | Does nothing skipping a byte, together with the op code its in total a short
 | MenuEnd         | FD        | None                                                                                                 | 0 byte                       | [Marks the end of conversation selection.](#Menu) 
 | MenuExit        | FF        | None                                                                                                 | 0 byte                       | [Marks the end an MenuEntry.](#Menu) 
@@ -142,11 +142,11 @@ Will pause and prompt the user to press continue between dialog lines. But unlik
 
 * *Op Code:* 65
 * *Construction:* 65 11 11 22 22 33
-* *Arguments:* dalay, delay alternative (language), continue or confirm
+* *Arguments:* delay, delay alternative (language), continue or confirm
 
-Will pause, however it will **not** wait for user input, instead it will automatically trigger ConfirmClose (false) or Confirm (true) after a given dalay depending on last boolean argument. Also user can't skip forward.
-There are two delay timers, the first is base. The second is used if not zero and a certain game state flag is set (probebly language, so dalay is in sync with the audio track).
-For example, [it used in the Cutscene where Lahal interupts Vyers.](https://youtu.be/fFsQOCm_-fU?t=118).
+Will pause, however it will **not** wait for user input, instead it will automatically trigger ConfirmClose (false) or Confirm (true) after a given delay depending on last boolean argument. Also user can't skip forward.
+There are two delay timers, the first is base. The second is used if not zero and a certain game state flag is set (probably language, so delay is in sync with the audio track).
+For example, [it used in the Cut scene where Laharl interupts Vyers.](https://youtu.be/fFsQOCm_-fU?t=118).
 
 
 ## LoadImg
