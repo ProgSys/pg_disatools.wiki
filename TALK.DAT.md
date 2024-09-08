@@ -108,7 +108,7 @@ Each command consists of a op code (byte) and a body with arguments.
 | NOP             | FA        | char                                                                                                 | 1 byte                       | Does nothing skipping a byte, together with the op code its in total a short
 | MenuEnd         | FD        | None                                                                                                 | 0 byte                       | [Marks the end of conversation selection.](#Menu) 
 | MenuExit        | FF        | None                                                                                                 | 0 byte                       | [Marks the end an MenuEntry.](#Menu) 
-| ?               | FE        | None                                                                                                 | 0 byte                       | Seams to force end script
+| Restart         | FE        | None                                                                                                 | 0 byte                       | Restarts the script from the beginning. Usualy used in connection with menus.
  
 
 # Commands detailed overview
