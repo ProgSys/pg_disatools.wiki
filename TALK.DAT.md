@@ -105,10 +105,10 @@ Each command consists of a op code (byte) and a body with arguments.
 | CharMid         | 0E        | Slot, seed and animation, modefier                                                                   | 2 + 2 + 1 byte               | [Display image in slot at center.](#CharLeft/CharMid/CharRight)                                                                                                                                          |
 | LoadImg         | 64        | slot * 10000 + BUImageId                                                                             | 3 byte                       | [Load a BU** Image into a slot.](#LoadImg)
 | ConfirmAuto     | 65        | delay, delayAlt, boolean to close the dialog box                                                     | 2 + 2 + 1 byte               | [Will automatically ConfirmClose or Confirm after given delay.](#confirmauto)
-| NOP             | FA        | char                                                                                                 | 1 byte                       | Does nothing skipping a byte, together with the op code its in total a short
+| NOP             | FA        | char                                                                                                 | 1 byte                       | Does nothing skipping a byte, used to skip 1 byte menu commands.
 | MenuEnd         | FD        | None                                                                                                 | 0 byte                       | [Marks the end of conversation selection.](#Menu) 
-| MenuExit        | FF        | None                                                                                                 | 0 byte                       | [Marks the end an MenuEntry.](#Menu) 
-| Restart         | FE        | None                                                                                                 | 0 byte                       | Restarts the script from the beginning. Usualy used in connection with menus.
+| Return          | FF        | None                                                                                                 | 0 byte                       | Will terminate script.
+| Restart         | FE        | None                                                                                                 | 0 byte                       | Restarts the script from the beginning. Usually used in connection with menus.
  
 
 # Commands detailed overview
@@ -266,18 +266,10 @@ It's now allowed to have sub menus directly, for that you must call another talk
 
 MenuEntry adds additional entries to the menu after MenuStart is defined. The total number of MenuEntry instances should match the number specified in MenuStart minus one. Apart from not requiring an argument, it is constructed equally to MenuStart. 
 
-### ExitMenu
-
-* **Op Code:** FF 
-* **Construction:** FF 
-* **Argument:** None.
-
-Used to exit the menu inside a code branch.
-
 ### MenuEnd
 
 * **Op Code:** FD 
 * **Construction:** FD 
 * **Argument:** None.
 
-Marks the end of the menu and the point where the code will continue after the menu is closed. 
+Marks the end of the menu and the point where the code will continue after the menu is closed. Note this is solely a marker, if it where to be reached then it will be treated the same as return. Use NOP to skip it if needed.
