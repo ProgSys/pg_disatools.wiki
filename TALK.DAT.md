@@ -146,7 +146,7 @@ Will pause and prompt the user to press continue between dialog lines. But unlik
 
 Will pause, however it will **not** wait for user input, instead it will automatically trigger ConfirmClose (false) or Confirm (true) after a given delay depending on last boolean argument. Also user can't skip forward.
 There are two delay timers, the first is base. The second is used if not zero and a certain game state flag is set (probably language, so delay is in sync with the audio track).
-For example, [it used in the Cut scene where Laharl interupts Vyers.](https://youtu.be/fFsQOCm_-fU?t=118).
+For example [it is used in the cutscene where Laharl interrupts Vyers.](https://youtu.be/fFsQOCm_-fU?t=118).
 
 
 ## LoadImg
