@@ -32,21 +32,15 @@ Additionally, there's a base tile that duplicates all the data from the tile whe
 
 ```c++
 struct mpdfileChunkHeader { // 64 bytes
-	float map_offset_x;
-	float map_offset_y; 
-	float map_offset_z; 
+	float map_offset_x, map_offset_y, map_offset_z, map_offset_w; 
+	float xRot, yRot, zRot, wRot; //works but totaly broken ingame
+	float map_offset2_x, map_offset2_y, map_offset2_z; //why there are two offsets I don't know
 
-	float unknown1; //?
-
-	float xRot, yRot, zRot; //works but totaly broken ingame
-	float unknown_data[4];
-
-	unsigned short number_of_tiles; //number of tiles inside chunk
+	unsigned short number_of_tiles;
 	unsigned short unknown2;
 	unsigned short index;
 
 	unsigned char unknown_data2[14];
-
 };
 
 struct mpdfileChunkDef{
