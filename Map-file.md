@@ -9,16 +9,16 @@ Disa maps are usually straightforward, except when they are not. The MPD format 
 # File structure
 
 ## Overview
-| Name                         | Description                   |
-|-------------------------------|-------------------------------|
-| [Header](#Header) |  mpdfileHeader |
-| [Chunks](#Chunks) |  vector\<mpdfileChunk\> |
-| ├── [Chunk header](#Chunk-header)          |  mpdfileChunkHeader  |
-| ├── [Objects](#Objects)          |  std::array<mpdfileChunkObject, 32> - Maps Models  |
-| ├── [Event Tiles](#EventTiles)          |  std::array<mpdfileChunkEventTile, 16>  |
-| └── Base tile          |  mpdfileTile - Not used by the game
-| [Tiles](#Tiles)   |         vector\<mpdfileTile\> |
-| [Actors](#Actors)              |  vector\<mpdfileActopr\> |
+| Name                         | Format                   |Info
+|-------------------------------	|-------------------------------|-------------------------------|
+| [Header](#Header) 				|  mpdfileHeader ||
+| [Chunks](#Chunks) 				|  vector\<mpdfileChunk\> ||
+| ├── [Chunk header](#Chunk-header) |  mpdfileChunkHeader  ||
+| ├── [Objects](#Objects)          	|  std::array<mpdfileChunkObject, 32>  | Maps Models |
+| ├── [Event Tiles](#EventTiles)    |  std::array<mpdfileChunkEventTile, 16>  ||
+| └── Base tile          			|  mpdfileTile | Not used by the game |
+| [Tiles](#Tiles)   				|  vector\<mpdfileTile\> ||
+| [Actors](#Actors)              	|  vector\<mpdfileActopr\> ||
 
 ## The file header
 ```c++
