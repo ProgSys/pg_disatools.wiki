@@ -174,6 +174,17 @@ struct mpdfileTexdata{ //8 bytes
 }
 ``` 
 
+The four texture corners are computed as:
+```
+         (u,v)       (u + width, vRight)
+			A---------B
+			|         |
+			|         |
+			|         |
+			|         |
+			C---------D
+(u,v + height)      (u + width, vRight + heightRight)
+``` 
 # Actors
 
 ```c++
