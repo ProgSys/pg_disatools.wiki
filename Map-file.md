@@ -6,7 +6,19 @@ Based on these Original findings:
 
 Disa maps are usually straightforward, except when they are not. The MPD format acts as a container for all the map's information, such as where tiles and enemies are placed. Textures and models are stored in separate MPP files, with one containing the original SD textures and another prefixed with "NEW_" for the fancy HD textures. 
 
-Improve this text so its easier to understand:
+# File structure
+
+## Overview
+| Name                         | Description                   |
+|-------------------------------|-------------------------------|
+| [Header](#Header) |  mpdfileHeader |
+| [Chunks](#Chunks) |  vector\<mpdfileChunk\> |
+| ├── [Chunk header](#Chunk-header)          |  mpdfileChunkHeader  |
+| ├── [Objects](#Objects)          |  std::array<mpdfileChunkObject, 32> - Maps Models  |
+| ├── [Event Tiles](#EventTiles)          |  std::array<mpdfileChunkEventTile, 16>  |
+| └── Base tile          |  mpdfileTile - Not used by the game
+| [Tiles](#Tiles)   |         vector\<mpdfileTile\> |
+| [Actors](#Actors)              |  vector\<mpdfileActopr\> |
 
 ## The file header
 ```c++
