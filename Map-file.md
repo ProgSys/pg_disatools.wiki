@@ -162,16 +162,16 @@ The faces of a tile can have a up to two sets of UV Maps, one for a _Base Color_
 
 Each entry consists of:
 ```c++
-struct mpdfileTexdata { //8 bytes total
-  unsigned char u, 
-  unsigned char stretch; //?
-  unsigned char v, 
+struct mpdfileTexdata{ //8 bytes
+  unsigned char u;
+  unsigned char v; 
+  unsigned char vRight;
   unsigned char width;
-  unsigned char size_stretch; //?      
-  unsigned char height;   
-  unsigned char textureIndex; 
-  unsigned char transform; //rotation(0b11) - mirrorX(0b100) - mirrorZ(0b1000) - decalMode(0b110000)   
-};
+  unsigned char height; 
+  unsigned char heightRight;
+  unsigned char textureIndex;
+  unsigned char transform; //rotation(0b11) - mirrorX(0b100) - mirrorY(0b1000) - decalmode(0b110000)
+}
 ``` 
 
 # Actors
