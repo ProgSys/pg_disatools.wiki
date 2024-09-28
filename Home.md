@@ -12,10 +12,10 @@ Welcome to the pg_disatools wiki!
     * SH - [Sprite sheet](Sprite-sheet) 
     * NAME.DAT - [NAME.DAT](NAME.DAT) 
     * TALK.DAT - [TALK.DAT](TALK.DAT)
+    * MPD - [Map file](Map-file)
 * **Partially known:**
  * Disgaea 1:
     * IMY - [IMY](IMY)
-    * MPD - [Map file](Map-file)
     * MPP - [Map file textures and models](MPP)
     * GEO - [Disgaea scene graph model](GEO)
     * SCRIPT.DAT - [SCRIPT.DAT](SCRIPT.DAT)
