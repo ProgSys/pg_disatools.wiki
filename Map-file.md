@@ -176,6 +176,7 @@ struct mpdfileTexdata { //8 bytes total
 
 # Actors
 
+```c++
 struct mpdfileActor
 {
   unsigned short id;          // Class ID
