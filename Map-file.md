@@ -171,7 +171,7 @@ struct mpdfileTexdata{ //8 bytes
   unsigned char heightRight;
   unsigned char textureIndex;
   unsigned char transform; //rotation(0b11) - mirrorX(0b100) - mirrorY(0b1000) - decalmode(0b110000)
-}
+};
 ``` 
 
 The four texture corners are computed as:
@@ -205,7 +205,7 @@ struct mpdfileActor
   unsigned short unk8;
   unsigned short magic[4];
   char  unk[30];     // TBD stat modifiers?
-} 
+};
 ``` 
 
 
