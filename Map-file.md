@@ -20,7 +20,7 @@ The MPD format serves as a container that holds all the map's information, inclu
 | ├── [Event tiles](#Event-tiles)    |  std::array<mpdfileChunkEventTile, 16>  ||
 | └── Base tile          			|  mpdfileTile | Not used by the game |
 | [Tiles](#Tiles)   				|  vector\<mpdfileTile\> ||
-| └── [Tile Texture](#Tile-texture) |  std::array<mpdfileChunkEventTile, 12> ||
+| └── [Tile Texture](#Tile-texture) |  std::array<mpdfileTexdata, 12> ||
 | [Actors](#Actors)              	|  vector\<mpdfileActopr\> ||
 
 ## Header
