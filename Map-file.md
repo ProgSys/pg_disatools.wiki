@@ -4,7 +4,9 @@ Based on these Original findings:
 
 # MPD
 
-Disa maps are usually straightforward, except when they are not. The MPD format acts as a container for all the map's information, such as where tiles and enemies are placed. Textures and models are stored in separate MPP files, with one containing the original SD textures and another prefixed with "NEW_" for the fancy HD textures. 
+Write it better so its easyer to understand:
+
+The MPD format serves as a container that holds all the map's information, including the placement of tiles and enemies. Tiles are organized into chunks, each containing a certain number of tiles, but with a fixed number of objects (models) and event tile markings. Textures and the geometry of the object themself are stored in separate MPP files. One containing the original low-resolution (SD) textures, and another, prefixed with "NEW_", that includes the high-definition (HD) textures.
 
 # File structure
 
@@ -15,32 +17,51 @@ Disa maps are usually straightforward, except when they are not. The MPD format 
 | [Chunks](#Chunks) 				|  vector\<mpdfileChunk\> ||
 | ├── [Chunk header](#Chunk-header) |  mpdfileChunkHeader  ||
 | ├── [Objects](#Objects)          	|  std::array<mpdfileChunkObject, 32>  | Maps Models |
-| ├── [Event Tiles](#EventTiles)    |  std::array<mpdfileChunkEventTile, 16>  ||
+| ├── [Event tiles](#Event-tiles)    |  std::array<mpdfileChunkEventTile, 16>  ||
 | └── Base tile          			|  mpdfileTile | Not used by the game |
 | [Tiles](#Tiles)   				|  vector\<mpdfileTile\> ||
+| └── [Tile Texture](#Tile-texture) |  std::array<mpdfileChunkEventTile, 12> ||
 | [Actors](#Actors)              	|  vector\<mpdfileActopr\> ||
 
-## The file header
+## Header
+
+The file header mainly contains the number of chunks and actors, the rest doesn't seam to be read by the game at all.
+
 ```c++
 struct mpdfileHeader// 16 bytes
 {
 	unsigned short number_of_chunks; //number of chunks in map
 	unsigned short number_of_actors; //number of actors (enemies) in map
-	unsigned short unknown1; 
-	unsigned short unknown2; //the rest is kinda 0
+	unsigned short field_0x4; 
+	unsigned short field_0x6; //the rest is kinda 0
 
-	unsigned short unknown3;
-	unsigned short unknown4;
-	unsigned short unknown5;
-	unsigned short unknown6;
+	unsigned short field_0x8;
+	unsigned short field_0xA;
+	unsigned short field_0xC;
+	unsigned short field_0xE;
 }
 ```
 
 ## Chunks
 
-A chunk holds up to 32 objects (models), 16 even tiles and infinite amount of tiles. Why the chunks are needed in the first place, don’t ask me. As basically all maps only use one. But you can rotate and transform a chunk and all of its content inside freely, which never was used in game and creates stage results, but its fun regardless. 
+A chunk contains basic positional information, up to 32 objects (models), and 16 event tiles. The number of tiles within the chunk is listed by size (i.e. how many tiles are included), but the actual tile list appears only after all chunks have been defined. While more than one chunk can exist, 99% of the time only one is used. Rotation and translation data is applied only from the first chunk. For additional chunks, this data is ignored. Also while rotation works the developers seam to never used it, and produces rather strange results in game anyway, but its fun regardless. 
+
+Additionally, there's a "base tile", its purpose its rather dubious. It seems to duplicate the data from the tile where the player spawns, but the game appears to never actually read or use this information.
+
+```c++
+struct mpdfileChunkDef{
+	mpdfileChunkHeader header;
+	std::array<mpdfileChunkObject, 32> objects; //80 - (80 + 1152 bytes)
+	std::array<mpdfileChunkEventTile, 16> eventTiles; // 1232 - (1232+ 64)
+	mpdfileTile baseTile; // Never used by the game?
+};
+```
+
+ Why the chunks are needed in the first place, don’t ask me. As basically all maps only use one. But you can rotate and transform a chunk and all of its content inside freely, which never was used in game and creates strange results, but its fun regardless. 
 
 Additionally, there's a base tile that duplicates all the data from the tile where the player spawns. Why they choose to copy everything instead of simply saving the coordinates (x,z) of its location on the map, I have no clue, but I suppose it gets the job done. And yes, if there are multiple chunks, only the first one is utilized; the others appear to be dead data. 
+
+### Chunk header
 
 ```c++
 struct mpdfileChunkHeader { // 64 bytes
@@ -54,24 +75,11 @@ struct mpdfileChunkHeader { // 64 bytes
 
 	unsigned char unknown_data2[14];
 };
-
-struct mpdfileChunkDef{
-	mpdfileChunkHeader header;
-	std::array<mpdfileChunkObject, 32> objects; //80 - (80 + 1152 bytes)
-	std::array<mpdfileChunkEventTile, 16> eventTiles; // 1232 - (1232+ 64)
-	mpdfileTile baseTile; // Player span location
-
-};
-
-struct mpdfileChunk{
-	mpdfileChunkDef info;
-	std::vector<mpdfileTile> tiles;
-};
 ```
 
 So first come the chunks that are fixed size, the tiles are stored separately **after** the chunks in a big list. The amount of them for each chunk you can find in it's header.
 
-## Objects
+### Objects
 
 Objects refer to models, and each chunk can hold a maximum of 32 of them. If an object is not used, it's set to be invisible. The MPD file doesn't actually contain any geometry; instead, it's stored inside the MPP file.
 
@@ -90,7 +98,7 @@ struct mpdfileChunkObject //36 bytes
 };
 ``` 
 
-### Transformation
+#### Transformation
 
 How the transformation is applied is very weird. Instead of applying the values directly to a single node in the scene graph, the translation plus a fixed scale is applied to the object node, while rotation and scale are applied to each root node of the object itself.
 
@@ -100,33 +108,26 @@ How the transformation is applied is very weird. Instead of applying the values 
 
 I use OpenGl, so my up axis is Y.
 
-## Texture for each face of tile
-```c++
-struct mpdfileTexdata textures[12]; 
-``` 
-The faces of a tile can have a up to two sets of UV Maps, one for a _Base Color_ and one for a _Decal Layer_. Usage is indicated if _textureIndex_ is zero or not. The top face of the tile can additionally have a shadow map, which functions the same as a _decal_. (The shadow map seams to be drawn by hand)
+## Event tiles
 
-`Base color:[N, W, S, E, Top], Decal:[N, W, S, E, Top], Shadowmap:[Top], [Unknown (is always zero?) ]`
+Event tiles are (x,z) positions to mark tiles with additional information.
 
-Each entry consists of:
 ```c++
-typedef struct  { //8 bytes total
-  unsigned char u, 
-  unsigned char stretch; //?
-  unsigned char v, 
-  unsigned char width;
-  unsigned char size_stretch; //?      
-  unsigned char height;   
-  unsigned char textureIndex; 
-  unsigned char transform; //rotation(0b11) - mirrorX(0b100) - mirrorZ(0b1000) - decalMode(0b110000)   
-} __attribute__((packed, aligned(1))) mpdfileTexdata;
+truct mpdfileChunkEventTile // 4 byte
+{
+	  char  x, z;
+	  unsigned short eventID;
+};
 ``` 
 
-# Tile
+Only one event ID is currently known: ID 1 is used to mark where the teleporter will spawn.
+
+# Tiles
+
 Each tile consists of:
 
 ```c++
-typedef struct  { 
+struct mpdfileTile { 
   mpdfileTexdata textures[12];  // Base color: N, E, S, W, Top; Decal layer: N, E, S, W, Top; Shadowmap; Unknown (is always zero?) 
 	/*
 	*  NW2-----NE3
@@ -134,7 +135,7 @@ typedef struct  {
 	*  |       |
 	*  SW0-----SE1
 	*/
-  std::array<char, 4>  cornersTop;   // Height in each corner of the tile, negative = up; (SW, SE, NW, NE) 
+  std::array<char, 4> cornersTop;   // Height in each corner of the tile, negative = up; (SW, SE, NW, NE) 
   std::array<char, 2> sideN; //North bottom points, are usualy 0 if side face is hidden or starts from ground
   std::array<char, 2> sideE; //East bottom points, are usualy 0 if side face is hidden or starts from ground
   std::array<char, 2> sideS; //South bottom points, are usualy 0 if side face is hidden or starts from ground
@@ -147,5 +148,53 @@ typedef struct  {
   unsigned char  geo_color;
   unsigned char  geo_mark;     // 0 = No geopanel, 100 = Has geopanel
   unsigned char  pad2[6];
-} __attribute__((packed, aligned(1))) mpdfileTile;
+};
 ``` 
+
+## Tile texture
+
+```c++
+struct mpdfileTexdata textures[12]; 
+``` 
+The faces of a tile can have a up to two sets of UV Maps, one for a _Base Color_ and one for a _Decal Layer_. Usage is indicated if _textureIndex_ is zero or not. The top face of the tile can additionally have a shadow map, which functions the same as a _decal_. (The shadow map seams to be drawn by hand)
+
+`Base color:[N, W, S, E, Top], Decal:[N, W, S, E, Top], Shadowmap:[Top], [Unknown (is always zero?) ]`
+
+Each entry consists of:
+```c++
+struct mpdfileTexdata { //8 bytes total
+  unsigned char u, 
+  unsigned char stretch; //?
+  unsigned char v, 
+  unsigned char width;
+  unsigned char size_stretch; //?      
+  unsigned char height;   
+  unsigned char textureIndex; 
+  unsigned char transform; //rotation(0b11) - mirrorX(0b100) - mirrorZ(0b1000) - decalMode(0b110000)   
+};
+``` 
+
+# Actors
+
+struct mpdfileActor
+{
+  unsigned short id;          // Class ID
+  unsigned short level;
+  unsigned char  alliance; //0 = User controlled, 1 = Enemy, 2 = Enemy, third party (will have turn first), 3 = Passive (will do nothing), 4 = Neutral (will do nothing, and not agro enemies)
+  char  x, z;
+  char  rotation;    // -1 = W, 0 = N, 1 = E, 2 = S
+  unsigned char  visible;
+  unsigned char  ai;          // 0 = Disabled, 1 = Guard, 2 = Attack
+  unsigned char  unk5, unk6; //health multiplyer? speed?
+  unsigned short items[4];
+  unsigned char  appearance;  // 0 = Appear Normal, 1 = Absent 2nd, 2 = Appear 2nd
+  unsigned char  unk7;
+  unsigned short geo_effect;  // Only(?) used for geosymbols, val%10 = color, val/10 = effect
+  unsigned short unk8;
+  unsigned short magic[4];
+  char  unk[30];     // TBD stat modifiers?
+} 
+``` 
+
+
+
