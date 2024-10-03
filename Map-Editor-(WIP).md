@@ -1,0 +1,20 @@
+# Development release
+
+## Install/Uninstall
+
+### Install
+
+1. Download zip and unpack it
+2. Run `Disa Map Editor.exe`
+3. On first start up it will ask you to open the `dis1_st.exe`
+3.1. You can find it's location in `Steam`->`Right clicking the game tile`->`Manage`->`Browse Local Files`
+4. Press confirm, it will modify the exe and unzip all necessary files into the directory
+
+### Uninstall
+
+Sadly the only way right now is to delete everything except `SAVEDATA` and `Verify integrity of game files` in Steam
+
+
+
+
+
