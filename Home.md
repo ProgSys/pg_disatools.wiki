@@ -28,6 +28,8 @@ Welcome to the pg_disatools wiki!
    * [Adding a blinking eye animation for Laharl](Adding-a-blinking-eye-animation-for-Laharl) 
    * [Replacing a sprite with a HD version](Replacing-a-sprite-with-a-HD-version) 
    * [Edit weapon sprites](Edit-weapon-sprites) 
+* Map Editor:
+   * [Map Editor](Map-Editor-Wip) 
 * Some random stuff
    * [Issue about adding a new class](https://github.com/ProgSys/pg_disatools/issues/8)
    * [Out of memory game crash](Change-the-amount-of-memory-the-game-should-allocate-when-loading-game-data) 
