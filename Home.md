@@ -29,7 +29,7 @@ Welcome to the pg_disatools wiki!
    * [Replacing a sprite with a HD version](Replacing-a-sprite-with-a-HD-version) 
    * [Edit weapon sprites](Edit-weapon-sprites) 
 * Map Editor:
-   * [Map Editor](Map-Editor-Wip) 
+   * [Map-Editor-(WIP)](Map-Editor-(WIP)) 
 * Some random stuff
    * [Issue about adding a new class](https://github.com/ProgSys/pg_disatools/issues/8)
    * [Out of memory game crash](Change-the-amount-of-memory-the-game-should-allocate-when-loading-game-data) 
