@@ -1,6 +1,6 @@
 # Development release
 
-(Can be very buggy!)
+(Can be very buggy and unstable! Use with care.)
 
 [https://www.dropbox.com/scl/fi/tsiz3ak520uow2npyzs76/Disa-Map-Editor-v0.2.0-alpha.zip?rlkey=3cx4axqvkyne26z2uw6r8fxtv&dl=0](https://www.dropbox.com/scl/fi/tsiz3ak520uow2npyzs76/Disa-Map-Editor-v0.2.0-alpha.zip?rlkey=3cx4axqvkyne26z2uw6r8fxtv&dl=0)
 
