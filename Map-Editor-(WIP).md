@@ -2,7 +2,7 @@
 
 (Can be very buggy and unstable! Use with care.)
 
-[### **V0.2.1**](https://www.dropbox.com/scl/fi/kr4sislen3xr9z9ajfw7g/Disa-Map-Editor-v0.2.1-alpha.zip?rlkey=ldyummbckpbektqu01ojobpr5&dl=0)
+### [**V0.2.1**](https://www.dropbox.com/scl/fi/kr4sislen3xr9z9ajfw7g/Disa-Map-Editor-v0.2.1-alpha.zip?rlkey=ldyummbckpbektqu01ojobpr5&dl=0)
 
 ## Install/Uninstall
 
