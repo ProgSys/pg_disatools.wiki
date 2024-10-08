@@ -3,7 +3,7 @@
 (Can be very buggy and unstable! Use with care.)
 
 **Releases**:
-### [**Disa Map Editor V0.2.1 alpha**](https://www.dropbox.com/scl/fi/kr4sislen3xr9z9ajfw7g/Disa-Map-Editor-v0.2.1-alpha.zip?rlkey=ldyummbckpbektqu01ojobpr5&dl=0)
+### [**Disa Map Editor V0.2.2 alpha**](https://www.dropbox.com/scl/fi/dn0394kzcq2wx04wuk34s/Disa-Map-Editor-v0.2.2-alpha.zip?rlkey=ac3by513oso7kmk29jfgbvpre&dl=0)
 
 ## Install/Uninstall
 
@@ -14,6 +14,7 @@
 3. On first start up it will ask you to open the `dis1_st.exe`
 3.1. You can find it's location in `Steam`->`Right clicking the game tile`->`Manage`->`Browse Local Files`
 4. Press confirm, it will modify the exe and unzip all necessary files into the directory
+5. If you are missing Dll's then you might need to also [Microsoft Visual C++ Redistributable 2022](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170)
 
 ### Uninstall
 
