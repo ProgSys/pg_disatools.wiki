@@ -3,10 +3,7 @@
 (Can be very buggy and unstable! Use with care.)
 
 **Releases**:
-### [**Disa Map Editor V0.2.3 alpha**](https://www.dropbox.com/scl/fi/8fhokxenp9nyexngmha9e/Disa-Map-Editor-v0.2.3-alpha.zip?rlkey=l999tr4wcttgwzfzwg2m6rggn&dl=0)
-
-*Known problems:*
-- HD textures may not work properly, so please use SD textures
+### [**Disa Map Editor V0.2.4 alpha**](https://www.dropbox.com/scl/fi/xz7ejtn0eoah9vbn2w30q/Disa-Map-Editor-v0.2.4-alpha.zip?rlkey=h7j9v4qusms27q2l40xxojs1b&dl=0)
 
 ## Install/Uninstall
 
