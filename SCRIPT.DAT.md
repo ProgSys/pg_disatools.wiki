@@ -17,23 +17,93 @@ Each command consists of a op code (byte) flowed by char that indicates the size
 
 | Name              | Op Code   | Arguments                                                                                            | Arguments Size               | Description                                                                                                                                                                |
 |-------------------|-----------|------------------------------------------------------------------------------------------------------|------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Sleep             | 01        | Frames to sleep                                                                                      | 2 byte                       | [Script sleeps for given amount of frames.](#Sleep)                                                                                                                                                                       |
-| Return            | 02        | None                                                                                                 | 0 byte                       | Ends script                                                                                                                                                                           |
-| LockUser          | 05        | None                                                                                                 | 0 byte                       | [Takes away control from user.](#LockUser)                                                                                                                                                                           |
-| UnlockUser        | 06        | None                                                                                                 | 0 byte                       | [Gives back control to user.](#UnlockUser)                                                                                                                                                                           |
-| LoadTalkScript    | 11        | scriptId, dungeonId, unknownFlag                                                                     | 3, 2, 2 byte                 | Loads talk script into memory                                                                                                                                                                           |
-| FadeOut           | 0A        | Unknown, Duration                                                                                    | 1, 2 byte                    | [Fade out screen from black](#FadeOut)   |
-| PlayBGM           | 91        | BGM Index, Volume(0-128)                                                                             | 1, 1 byte                    | [Play background music.](#PlayBGM)   |
-| SetActor          | 6D        | Slot, Sprite ID, Level, Allegiance                                                                   | 1, 2, 2, 1 byte              | [Spawn character.](#SetActor)   |
-| SetActorPos       | 65        | Slot, Parent, X, Y, Z, Duration, Unknown                                                             | 2, 2, 2, 2, 2, 2, 1 byte     | [Set/Animate character position.](#SetActorPos)   |
-| RotateActor       | 73        | Slot, Duration, Rotation                                                                             | 1, 2, 2 byte                 | [Rotate character.](#RotateActor)   |
-| SetActorAnimation | 67        | Slot, Animation ID, Facing override                                                                  | 1, 2, 2 byte                 | [Set character animation.](#SetActorAnimation)   |
-| SetMultRGBA       | 7A        | Slot, R, G, B, A, Duration                                                                           | 2, 2, 2, 2, 2, 2 byte        | [Set character color.](#SetMultRGBA)   |
-| RunFunction       | C8        | Function ID, Function integer value                                                                  | 2, 3 byte                    | Execute various functions, like hiding characters (25).   |
-| RunScript         | 12        | Script ID                                                                                            | 3 byte                       | [Execute another script.](#RunScript)   |
-| SetCameraPos      | 2C        | Parent, X, Y, Z, Duration                                                                            | 2, 2, 2, 2, 2 byte           | [Set/Animate camera look at position.](#SetCameraPos)   |
-| SetCameraZoom     | 29        | Duration, Distance to focus point                                                                    | 2, 2 byte                    | [Set/Animate camera's distance from look at position.](#SetCameraZoom)   |
-| SetCursorPos      | 27        | Parent, X, Z, Duration                                                                               | 2, 2, 2, 2 byte              | [Set/Animate the cursor position.](#SetCursorPos)   |
+| fx00               | 00        | |||
+| Sleep              | 01        | Frames to sleep                                                                                      | 2 byte                       | [Script sleeps for given amount of frames.](#Sleep)   |
+| Return             | 02        | None                                                                                                 | 0 byte                       | Ends script                                                                                                                                                                           |
+| fx03               | 03        | |||
+| fx04               | 04        | |||
+| LockUser           | 05        | None                                                                                                 | 0 byte                       | [Takes away control from user.](#LockUser)                                                                                                                                                                           |
+| UnlockUser         | 06        | None                                                                                                 | 0 byte                       | [Gives back control to user.](#UnlockUser)                                                                                                                                                                           |
+| fx07               | 07        | |||
+| fx08               | 08        | |||
+| FadeOut            | 0A        | Unknown, Duration                                                                                    | 1, 2 byte                    | [Fade out screen from black](#FadeOut)   |
+| fx0b               | 0B        | |||
+| fx0c               | 0C        | |||
+| fx0e               | 0E        | |||
+| LoadTalkScript     | 11        | scriptId, dungeonId, unknownFlag                                                                     | 3, 2, 2 byte                 | Loads talk script into memory                                                                                                                                                                           |
+| RunScript          | 12        | Script ID                                                                                            | 3 byte                       | [Execute another script.](#RunScript)   |
+| fx15               | 15        | |||
+| fx16               | 16        | |||
+| fx17               | 17        | |||
+| fx18               | 18        | |||
+| fx1c               | 1C        | |||
+| fx23               | 23        | |||
+| fx24               | 24        | |||
+| SetCursorPos       | 27        | Parent, X, Z, Duration                                                                               | 2, 2, 2, 2 byte              | [Set/Animate the cursor position.](#SetCursorPos)   |
+| fx28               | 28        | |||
+| SetCameraZoom      | 29        | Duration, Distance to focus point                                                                    | 2, 2 byte                    | [Set/Animate camera's distance from look at position.](#SetCameraZoom)   |
+| fx2a               | 2A        | |||
+| fx2b               | 2B        | |||
+| SetCameraPos       | 2C        | Parent, X, Y, Z, Duration                                                                            | 2, 2, 2, 2, 2 byte           | [Set/Animate camera look at position.](#SetCameraPos)   |
+| fx2d               | 2D        | |||
+| fx2e               | 2E        | |||
+| fx32               | 32        | |||
+| fx33               | 33        | |||
+| fx34               | 34        | |||
+| fx37               | 37        | |||
+| fx38               | 38        | |||
+| fx39               | 39        | |||
+| fx3a               | 3A        | |||
+| fx46               | 46        | |||
+| fx4e               | 4E        | |||
+| fx4f               | 4F        | |||
+| fx50               | 50        | |||
+| fx51               | 51        | |||
+| fx53               | 53        | |||
+| fx54               | 54        | |||
+| fx55               | 55        | |||
+| fx5a               | 5A        | |||
+| fx5c               | 5C        | |||
+| fx61               | 61        | |||
+| fx64               | 64        | |||
+| SetActorPos        | 65        | Slot, Parent, X, Y, Z, Duration, Unknown                                                             | 2, 2, 2, 2, 2, 2, 1 byte     | [Set/Animate character position.](#SetActorPos)   |
+| fx66               | 66        | |||
+| SetActorAnimation  | 67        | Slot, Animation ID, Facing override                                                                  | 1, 2, 2 byte                 | [Set character animation.](#SetActorAnimation)   |
+| fx68               | 68        | |||
+| fx69               | 69        | |||
+| fx6a               | 6A        | |||
+| fx6b               | 6B        | |||
+| SetActor           | 6D        | Slot, Sprite ID, Level, Allegiance                                                                   | 1, 2, 2, 1 byte              | [Spawn character.](#SetActor)   |
+| fx6e               | 6E        | |||
+| fx6f               | 6F, CC    | |||
+| fx70               | 70        | |||
+| fx71               | 71, CD    | |||
+| fx72               | 72, CE    | |||
+| RotateActor        | 73        | Slot, Duration, Rotation                                                                             | 1, 2, 2 byte                 | [Rotate character.](#RotateActor)   |
+| fx74               | 74, CF    | |||
+| fx77               | 77        | |||
+| fx78               | 78        | |||
+| fx79               | 79        | |||
+| SetMultRGBA        | 7A        | Slot, R, G, B, A, Duration                                                                           | 2, 2, 2, 2, 2, 2 byte        | [Set character color.](#SetMultRGBA)   |
+| fx7b               | 7B        | |||
+| fx82               | 82        | |||
+| fx83               | 83        | |||
+| fx87               | 87        | |||
+| fx88               | 88        | |||
+| fx8c               | 8C        | |||
+| fx8d               | 8D        | |||
+| PlayBGM            | 91        | BGM Index, Volume(0-128)                                                                             | 1, 1 byte                    | [Play background music.](#PlayBGM)   |
+| fx92               | 92        | |||
+| fx93               | 93        | |||
+| fx94               | 94        | |||
+| fx95               | 95        | |||
+| fx98               | 98        | |||
+| RunFunction        | C8        | Function ID, Function integer value                                                                  | 2, 3 byte                    | Execute various functions, like hiding characters (25).   |
+| fxc9               | C9        | |||
+| fxca               | CA        | |||
+| fxcb               | CB        | |||
+| fxd0               | D0        | |||
+| fxd1               | D1        | |||
 
 # Commands detailed overview
 
