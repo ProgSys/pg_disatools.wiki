@@ -201,12 +201,18 @@ struct mpdfileActor
   unsigned short items[4];
   unsigned char  appearance;  // 0 = Appear Normal, 1 = Absent 2nd, 2 = Appear 2nd
   unsigned char  unk7;
-  unsigned short geo_effect;  // Only(?) used for geosymbols, val%10 = color, val/10 = effect
+  unsigned short geo_effect;  // Only used for geosymbols, val%10 = color, val/10 = effect
   unsigned short unk8;
   unsigned short magic[4];
   char  unk[30];     // TBD stat modifiers?
 };
 ``` 
+### Items
 
+Each actor can carry up to 4 items, stored as an array of item IDs. The first item in this array must always be a weapon, with its ID taken from the list in **MITEM.DAT**. However, not all items are compatible with all actors: for instance, monsters can only use weapons designated for monsters. Using incompatible items will cause the game to break (it plays wrong animations causing a softlock).
+
+### Geo effect
+
+Only used by Geo Symbols with id 2800 and is a compound number: Is structured so that the last digit determines the color (val % 10), while the remaining digits (from integer division by 10) specify the effect id. The effect descriptions are defined in **GE.DAT**.
 
 
