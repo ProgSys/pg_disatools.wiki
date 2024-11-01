@@ -59,3 +59,7 @@ Use the File Manager to import your new .SH back to enjoy your work ingame.
 <p align="center">
   <img src="https://github.com/ProgSys/pg_disatools/blob/master/images/HD%20sprite%20tutorial/replace_old.png"/>
 </p>
+
+# Game crash when exceeding file size
+
+The game doesn't allocate its memory dynamically, instead it has a fixed buffer size into witch all game data is loaded. If its exceeded then the game will simply crash. To fix that you can use the **"Increase memory allocation"** function inside of the File Manager to modify the used memory size. Try to keep it as low as possible as this memory will always be used even if your file size is below it.
