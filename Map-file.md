@@ -213,6 +213,6 @@ Each actor can carry up to 4 items, stored as an array of item IDs. The first it
 
 ### Geo effect
 
-Only used by Geo Symbols with id 2800 and is a compound number: Is structured so that the last digit determines the color (val % 10), while the remaining digits (from integer division by 10) specify the effect id. The effect descriptions are defined in **GE.DAT**.
+Only used by Geo Symbols with id 2800 and is a compound number: Is structured so that the last digit determines the color (val % 10), while the remaining digits (from integer division by 10) specify the effect id. The effect descriptions are defined in **GE.DAT** and the colors follow binary counting.
 
 
