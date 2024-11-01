@@ -27,7 +27,7 @@ Now we will need to set the color table offset (![img](https://raw.githubusercon
 >NOTE: Your sprite will need to have less or equal then 32 colors.
 
 
-# A More Efficient Approach 
+# A more efficient approach 
 
 If you found the previous method a bit cumbersome, here's an alternative approach that should be way faster:
 
