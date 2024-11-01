@@ -62,4 +62,4 @@ Use the File Manager to import your new .SH back to enjoy your work ingame.
 
 # Game crash when exceeding file size
 
-The game doesn't allocate its memory dynamically, instead it has a fixed buffer size into witch all game data is loaded. If its exceeded then the game will simply crash. To fix that you can use the **"Increase memory allocation"** function inside of the File Manager to modify the used memory size. Try to keep it as low as possible as this memory will always be used even if your file size is below it.
+The game doesn't allocate its memory dynamically, instead it has a fixed buffer size into witch all game data is loaded. If its exceeded then the game will simply crash. To fix that you can use the [Increase memory allocation](https://github.com/ProgSys/pg_disatools/wiki/Change-the-amount-of-memory-the-game-should-allocate-when-loading-game-data) function inside of the File Manager to modify the used memory size. Try to keep it as low as possible as this memory will always be used even if your file size is below it.
