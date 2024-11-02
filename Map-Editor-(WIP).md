@@ -8,7 +8,7 @@
 All feedback is appreciated! Be it here or on [Requiem Discord server](https://discord.gg/kYkEBXdD).
 
 **Known Problems:*
-* When importing a new PNG texture and selection DXT1 or DXT5 compression, the process can take a very long time for big image. Reason is that my compression algorithm is total garbage.
+* When importing a new PNG texture and selecting DXT1 or DXT5 compression, the process can take a very long time for a big image. Reason is that my compression algorithm is total garbage.
 * Saving new assets can sometimes corrupt the mpp file
 
 ## Install/Uninstall
