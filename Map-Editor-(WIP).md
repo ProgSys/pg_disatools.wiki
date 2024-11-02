@@ -26,18 +26,20 @@ Sadly the only way right now is to delete everything except `SAVEDATA` and `Veri
 ### Basic rundown on how to create a new campaign
 
 1. In the overview press the **Plus** button in the top toolbar to create a new campaign
-1.1. It will ask you for a name. Note, this name will be used to create a **zip file** under `mod\CustomCampaigns` so choose a name as unique as possible to reduce naming conflicts if you plan to share your campaign with others
+* It will ask you for a name. Note, this name will be used to create a **zip file** under `mod\CustomCampaigns` so choose a name as unique as possible to reduce naming conflicts if you plan to share your campaign with others
 2. It will first open the **settings** tab, where you can enter all your basic information 
-2.1. Here you can also add a preview and background image, by simply right clicking into the time and then selecting import image
+* Here you can also add a preview and background image, by simply right clicking into the time and then selecting import image
 3. Next navigate to the **Dungeons** tab, via the toolbar buttons at the top center
 4. Press the **Plus** button in the top toolbar to create a new map
 5. A setup window will open. In it you need to enter a unique name and select one of the starter styles
 6. Once the map it added via **Confirm**, click the new tile to open it
 7. Press **Edit** in the toolbar to start editing 
-7.1. Navigation in the 3D view is done via WASD, camera is rotated with the right mouse button 
-7.2. Selection is performed with the left mouse button. Holding **Shift** allows you to select multiple items
-7.3. Pressing Delete on your Keyboard will delete your selection
+* Navigation in the 3D view is done via WASD, camera is rotated with the right mouse button 
+* Selection is performed with the left mouse button. Holding **Shift** allows you to select multiple items
+* Pressing Delete on your Keyboard will delete your selection
 8. That's it for a basic rundown. The different editing modes should be mostly self explanatory, but here are still some tips:
-8.1. To change textures or add new geometry (model) you need to press the brush icon inside the **assets window** while being in the correct editing mode.
+* To change textures or add new geometry (model) you need to press the brush icon inside the **assets window** while being in the correct editing mode.
+* For now, to share your creations with others they first need to run the map editor once. Then they just need to copy your campaign **zip file** into `mod\CustomCampaigns`. After that they can select your map in game at the portal lady
+* Feature requests I recommend to post here. While questions are welcome here or on [Requiem Discord server](https://discord.gg/kYkEBXdD). Please note I sometimes have long streaks where I don't read anything, so if you are unlucky it can take a while before you hear anything back from me. 
 
 
