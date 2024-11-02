@@ -39,6 +39,7 @@ Sadly the only way right now is to delete everything except `SAVEDATA` and `Veri
 6. Once the map it added via **Confirm**, click the new tile to open it
 7. Press **Edit** in the toolbar to start editing 
 * Navigation in the 3D view is done via **WASD**, camera is rotated with the right mouse button 
+* Middle mouse button will pan the view, while scroll wheel will zoom
 * Selection is performed with the left mouse button. Holding **Shift** allows you to select multiple items
 * Pressing **Delete** on your Keyboard will delete your selection
 8. That's it for a basic rundown. The different editing modes should be mostly self explanatory, but here are still some tips:
