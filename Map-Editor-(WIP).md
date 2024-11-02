@@ -5,6 +5,8 @@
 **Releases**:
 ### [**Disa Map Editor V0.2.7 alpha**](https://www.dropbox.com/scl/fi/5s6jczy9vfcwrjd1mg2z2/Disa-Map-Editor-v0.2.7-alpha.zip?rlkey=ybhkej2o7bxf0zad7k95pehh6&dl=0)
 
+All feedback is appreciated! Be it here or on [Requiem Discord server](https://discord.gg/kYkEBXdD).
+
 ## Install/Uninstall
 
 ### Install
@@ -21,7 +23,21 @@
 
 Sadly the only way right now is to delete everything except `SAVEDATA` and `Verify integrity of game files` in Steam
 
+### Basic rundown on how to create a new campaign
 
-
+1. In the overview press the **Plus** button in the top toolbar to create a new campaign
+1.1. It will ask you for a name. Note, this name will be used to create a **zip file** under `mod\CustomCampaigns` so choose a name as unique as possible to reduce naming conflicts if you plan to share your campaign with others
+2. It will first open the **settings** tab, where you can enter all your basic information 
+2.1. Here you can also add a preview and background image, by simply right clicking into the time and then selecting import image
+3. Next navigate to the **Dungeons** tab, via the toolbar buttons at the top center
+4. Press the **Plus** button in the top toolbar to create a new map
+5. A setup window will open. In it you need to enter a unique name and select one of the starter styles
+6. Once the map it added via **Confirm**, click the new tile to open it
+7. Press **Edit** in the toolbar to start editing 
+7.1. Navigation in the 3D view is done via WASD, camera is rotated with the right mouse button 
+7.2. Selection is performed with the left mouse button. Holding **Shift** allows you to select multiple items
+7.3. Pressing Delete on your Keyboard will delete your selection
+8. That's it for a basic rundown. The different editing modes should be mostly self explanatory, but here are still some tips:
+8.1. To change textures or add new geometry (model) you need to press the brush icon inside the **assets window** while being in the correct editing mode.
 
 
