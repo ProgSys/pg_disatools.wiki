@@ -23,7 +23,7 @@ All feedback is appreciated! Be it here or on [Requiem Discord server](https://d
 
 Sadly the only way right now is to delete everything except `SAVEDATA` and `Verify integrity of game files` in Steam
 
-### Basic rundown on how to create a new campaign
+## Basic rundown on how to create a new campaign
 
 1. In the overview press the **Plus** button in the top toolbar to create a new campaign
 * It will ask you for a name. Note, this name will be used to create a **zip file** under `mod\CustomCampaigns` so choose a name as unique as possible to reduce naming conflicts if you plan to share your campaign with others
