@@ -42,7 +42,7 @@ Sadly the only way right now is to delete everything except `SAVEDATA` and `Veri
 * Selection is performed with the left mouse button. Holding **Shift** allows you to select multiple items
 * Pressing **Delete** on your Keyboard will delete your selection
 8. That's it for a basic rundown. The different editing modes should be mostly self explanatory, but here are still some tips:
-* Don't forget to save often. There is no autosave.
+* Don't forget to **save often**. There is no autosave.
 * To change textures or add new geometry (model) you need to press the brush icon inside the **assets window** while being in the correct editing mode.
 * For now, to share your creations with others they first need to run the map editor once. Then they just need to copy your campaign **zip file** into `mod\CustomCampaigns`. After that they can select your map in game at the portal lady
 * Feature requests I recommend to post here. While questions are welcome here or on [Requiem Discord server](https://discord.gg/kYkEBXdD). Please note I sometimes have long streaks where I don't read anything, so if you are unlucky it can take a while before you hear anything back from me. 
