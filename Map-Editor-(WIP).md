@@ -3,7 +3,7 @@
 (Can be very buggy and unstable! Use with care.)
 
 **Releases**:
-### [**Disa Map Editor V0.2.7 alpha**](https://www.dropbox.com/scl/fi/5s6jczy9vfcwrjd1mg2z2/Disa-Map-Editor-v0.2.7-alpha.zip?rlkey=ybhkej2o7bxf0zad7k95pehh6&dl=0)
+### [**Disa Map Editor V0.2.8 alpha**](https://www.dropbox.com/scl/fi/luj56vsy5ucqp3vhmcvyv/Disa-Map-Editor-v0.2.8-alpha.zip?rlkey=3tznw1s9dmjty0yaazu5fi3i3&dl=0)
 
 All feedback is appreciated! Be it here or on [Requiem Discord server](https://discord.gg/kYkEBXdD).
 
