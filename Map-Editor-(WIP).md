@@ -49,7 +49,7 @@ Sadly the only way right now is to delete everything except `SAVEDATA` and `Veri
 
 ## Basic rundown on how to create custom dialog
 
-* Create a new file `myDisalog.tscript`
+* Create a new file `myDialog.tscript`
 * Open and add following script (function names can be referenced at [TALK.DAT](https://github.com/ProgSys/pg_disatools/wiki/TALK.DAT)):
 ```
 scriptCustom("Base::genericDungeonIntro");//calls provided script from "mod/CustomTalkScript" folder
@@ -98,7 +98,7 @@ script(0);
 ```
 * In Map Editor import the script
 * Inside the Plan context set the script for your Dungeon inside scripts tab
-* Tip: Scripts are prioritized loaded from folder. So instead of updating the zip file for testing you can also add the script under `mod\CustomTalkScript\YourCampaignName\myDisalog.tscript`   
+* Tip: Scripts are prioritized loaded from folder. So instead of updating the zip file for testing you can also add the script under `mod\CustomTalkScript\YourCampaignName\myDialog.tscript`   
 
 
 
