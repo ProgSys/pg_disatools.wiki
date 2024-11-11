@@ -96,7 +96,7 @@ Script(0);
 return;
 script(0);
 ```
-* In Map Editor import the script
+* In Map Editor, import the script for your Campaign (toolbar folder button)
 * Inside the Plan context set the script for your Dungeon inside scripts tab
 * Tip: Scripts are prioritized loaded from folder. So instead of updating the zip file for testing you can also add the script under `mod\CustomTalkScript\YourCampaignName\myDialog.tscript`   
 
