@@ -47,4 +47,58 @@ Sadly the only way right now is to delete everything except `SAVEDATA` and `Veri
 * For now, to share your creations with others they first need to run the map editor once. Then they just need to copy your campaign **zip file** into `mod\CustomCampaigns`. After that they can select your map in game at the portal lady
 * Feature requests I recommend to post here. While questions are welcome here or on [Requiem Discord server](https://discord.gg/kYkEBXdD). Please note I sometimes have long streaks where I don't read anything, so if you are unlucky it can take a while before you hear anything back from me. 
 
+## Basic rundown on how to create custom dialog
+
+* Create a new file `myDisalog.tscript`
+* Open and add following script (function names can be referenced at [TALK.DAT](https://github.com/ProgSys/pg_disatools/wiki/TALK.DAT)):
+```
+scriptCustom("Base::genericDungeonIntro");//calls provided script from "mod/CustomTalkScript" folder
+Script(0);
+LoadImg(3, 108);
+Script(0);
+LoadImg(1, 102);
+Script(0);
+LoadImg(2, 304);
+Script(0);
+
+Showbox(true);
+Script(0);
+
+
+//Laharl speeks
+CharLeft(1, 30, 1, 0); //slot, speed, animation, modified
+SpeechBubble(1, 1);
+NameLabel(4, 1);
+Dialog("What is this?");
+ConfirmClose();
+
+//Etna showes up
+CharRight(2, 30, 2, 0);
+SpeechBubble(1, 2);
+NameLabel(5, 4);
+Dialog("Its a test!");
+ConfirmClose();
+
+//Laharl speeks again
+CharLeft(3, 0, 0, 0);
+SpeechBubble(1, 2);
+NameLabel(4, 1);
+Dialog("Whatever!");
+ConfirmClose();
+
+//both exit
+CharLeft(-1, 15, 1, 0);
+CharRight(-1, 15, 2, 0);
+Script(10000);
+Showbox(false);
+Script(0);
+
+return;
+script(0);
+```
+* In Map Editor import the script
+* Inside the Plan context set the script for your Dungeon inside scripts tab
+* Tip: Scripts are prioritized loaded from folder. So instead of updating the zip file for testing you can also add the script under `mod\CustomTalkScript\YourCampaignName\myDisalog.tscript`   
+
+
 
