@@ -1,12 +1,3 @@
-# Development release
-
-(Can be very buggy and unstable! Use with care.)
-
-**Releases**:
-### [**Disa Map Editor V0.2.9 alpha**](https://www.dropbox.com/scl/fi/9vs2qir23pq3px8n2wyee/Disa-Map-Editor-v0.2.9-alpha.zip?rlkey=1kf2acqkauqlew6ov9a2dlj0q&dl=0)
-
-All feedback is appreciated! Be it here or on [Requiem Discord server](https://discord.gg/kYkEBXdD).
-
 **Known Problems:*
 * When importing a new PNG texture and selecting DXT1 or DXT5 compression, the process can take a very long time for a big image. Reason is that my compression algorithm is total garbage.
 
