@@ -168,6 +168,8 @@ The last argument, Allegiance, determines the character's behavior:
  * 3: Passive (will do nothing)
  * 4: Neutral (will do nothing, and not agro enemies)
  
+Geo Symbols should use "2: Enemy, third party", otherwise the game will use [out of bounds memory to run code](https://github.com/ProgSys/pg_disatools/issues/29) (probably AI) and eventually crash.
+
 ## SetActorPos
 
 * *Op Code:* 65
