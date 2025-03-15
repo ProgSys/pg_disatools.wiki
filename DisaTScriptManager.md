@@ -64,7 +64,10 @@ struct DisaTScriptManager {
 	int bgBoxLocation;          //0x4828
 	int bgBoxSpeed;          //0x482c
 
-	/// run talk script
+	/// Run talk script (load commands and schedule to run them, execution is done very tick in TalkScriptExec)
 	int __thiscall FUN_004bf7e0_RunTalkScript(unsigned int scriptId, unsigned int dungeonId, unsigned int unknownFlag, unsigned int param_4);
 };
+
+/// Execute commands. Will perform one or more commands each call until script reaches end. Function is called every tick
+void __fastcall FUN_004bfa60_TalkScriptExec(DisaTScriptManager* disaTScriptManager);
 ```
