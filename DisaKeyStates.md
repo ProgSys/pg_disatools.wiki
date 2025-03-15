@@ -1,7 +1,7 @@
 Contains the an array of the last state of every logical button defined in the settings menu.
 Located at 0x00778d98.
 
-```
+```c++
 /**
 * @brief Stores the last key states
 * Starts at 0x00778d98
