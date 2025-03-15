@@ -63,5 +63,8 @@ struct DisaTScriptManager {
 	unsigned char field_0x481c[12];          //0x481c
 	int bgBoxLocation;          //0x4828
 	int bgBoxSpeed;          //0x482c
+
+	/// run talk script
+	int __thiscall FUN_004bf7e0_RunTalkScript(unsigned int scriptId, unsigned int dungeonId, unsigned int unknownFlag, unsigned int param_4);
 };
 ```
