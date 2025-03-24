@@ -19,6 +19,9 @@ Sadly the only way right now is to delete everything except `SAVEDATA` and `Veri
 
 ## Basic rundown on how to create a new campaign
 
+First of all what is even a campaign? A campaign in this case is not a separate mode, but more of a map pack that can contain story. When one is created it can be selected at the dimension gate lady.
+
+Now how to create one:
 1. In the overview press the **Plus** button in the top toolbar to create a new campaign
 * It will ask you for a name. Note, this name will be used to create a **zip file** under `mod\CustomCampaigns` so choose a name as unique as possible to reduce naming conflicts if you plan to share your campaign with others
 2. It will first open the **settings** tab, where you can enter all your basic information 
