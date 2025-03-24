@@ -34,7 +34,7 @@ Now how to create one:
 * Navigation in the 3D view is done via **WASD**, camera is rotated with the right mouse button 
 * Middle mouse button will pan the view, while scroll wheel will zoom
 * Selection is performed with the left mouse button. Holding **Shift** allows you to select multiple items
-** In Material Mode you can hold **Alt** to select all tiles between start and end
+ * In Material Mode you can hold **Alt** to select all tiles between start and end
 * Pressing **Delete** on your Keyboard will delete your selection
 8. That's it for a basic rundown. The different editing modes should be mostly self explanatory, but here are still some tips:
 * Don't forget to **save often**. There is no autosave.
