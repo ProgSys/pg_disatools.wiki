@@ -19,7 +19,7 @@ Sadly the only way right now is to delete everything except `SAVEDATA` and `Veri
 
 ## Basic rundown on how to create a new campaign
 
-First of all what is even a campaign? A campaign in this case is not a separate mode, but more of a map pack that can contain story. When one is created it can be selected at the dimension gate lady.
+First of all what is even a campaign? A campaign in this case is not a separate mode, but more of a map pack that can contain a story. When one is created and fulfills some basic requirements, it then can then be selected at the dimension gate lady.
 
 Now how to create one:
 1. In the overview press the **Plus** button in the top toolbar to create a new campaign
