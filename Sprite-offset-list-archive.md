@@ -36,7 +36,7 @@ struct DisaSpriteLoaderInfo {
     unsigned short* spriteIds;  //0x10 points to the sprite ids inside anmData
 
     /**
-    * @brief Will traverse over each sprite and write a procces result into data
+    * @brief Will traverse over each sprite and write a processedresult into data
     * data must be preallocated with the appropriate size (count * 0x1200)
     */
     void FUN_004de780_processANM(int param_2);
