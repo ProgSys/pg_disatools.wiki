@@ -26,3 +26,41 @@ It is possible to add new sprites, for a new character or effect, however the ga
 ## Data Loading
 
 Internally the game has several buckets to load the different archives, with "ANM00.DAT" being permanently loaded into the very first one. Other archives are dynamically loaded into the other free buckets. The game then searches throw the buckets backwards (FUN_004de880) to find the requested sprite by id.
+
+```c++
+struct DisaSpriteLoaderInfo {
+    int count;               //0x0 number of sprites inside anmData
+    int initialized;        //0x4 true when processed
+    char* data;              //0x8 processed data after FUN_004de780 was called, each having length of 0x1200
+    DisaSpriteOffsetListArchiveData* anmData;   //0x0C double array: unit size, unit[size] addresses offset, ushort[size] ids, .sh files 
+    unsigned short* spriteIds;  //0x10 points to the sprite ids inside anmData
+
+    /**
+    * @brief Will traverse over each sprite and write a procces result into data
+    * data must be preallocated with the appropriate size (count * 0x1200)
+    */
+    void FUN_004de780_processANM(int param_2);
+};
+
+/**
+* @brief Find sprite data for given id
+*/
+char* __fastcall FUN_004de880_getSpriteData(unsigned int spriteId) {
+
+    DisaSpriteLoaderInfo* spriteBucketBegin = &FP::getData<DisaSpriteLoaderInfo>(0x00749afc - sizeof(DisaSpriteLoaderInfo) * 3); //0x00749abf
+    DisaSpriteLoaderInfo* spriteBucketEnd = &FP::getData<DisaSpriteLoaderInfo>(0x00749afc);
+ 
+    for (DisaSpriteLoaderInfo& info : std::ranges::subrange(spriteBucketBegin, spriteBucketEnd + 1) | std::views::reverse ) {
+        if (info.count == 0) continue;
+        auto idsRange = std::ranges::subrange(info.spriteIds, info.spriteIds + info.count);
+        auto findIt = std::ranges::find(idsRange, spriteId);
+        if (findIt == idsRange.end()) continue;
+		
+        //each processed data has a fixed length of 0x1200
+        const unsigned int offset = std::distance(idsRange.begin(), findIt) * 0x1200;
+        return info.data + offset;
+    }
+
+    return nullptr;
+}
+```
