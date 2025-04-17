@@ -21,7 +21,7 @@ The MPD format serves as a container that holds all the map's information, inclu
 | └── Base tile          			|  mpdfileTile | Not used by the game |
 | [Tiles](#Tiles)   				|  vector\<mpdfileTile\> ||
 | └── [Tile Texture](#Tile-texture) |  std::array<mpdfileTexdata, 12> ||
-| [Actors](#Actors)              	|  vector\<mpdfileActopr\> ||
+| [Actors](#Actors)              	|  vector\<mpdfileActor\> ||
 
 ## Header
 
