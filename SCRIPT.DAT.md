@@ -122,7 +122,7 @@ Script sleeps for given amount of frames.
 * *Arguments:* CounterStart, CounterEnd
 
 The start of a repeat loop, equalent to a for loop "for(i = CounterStart; i < CounterEnd; ++i)". Nested loops are not allowed as counter is a global variable.
-*CounterStart* can be set as other commands can use it.
+Other commands can reference the counter (like Slot in SetActorPos) when its set to `0x3f21`.
 
 ```c++
 case 3: {
@@ -214,7 +214,7 @@ Geo Symbols should use "2: Enemy, third party", otherwise the game will use [out
 * *Construction:* 65 0D 00 00 11 11 XX XX YY YY ZZ ZZ 55 55 66
 * *Arguments:* Slot, Parent Slot, X, Y (height), Z, Duration, Unknown 
 
-Modifies the position of an actor in the specified slot. The position is relative to the given parent. If X, Y, and Z are all set to 0, the position will match the parent's position.
+Modifies the position of an actor in the specified slot ([supports repeat](RepeatStart)). The position is relative to the given parent. If X, Y, and Z are all set to 0, the position will match the parent's position.
 Parent Slot index `0x0000` corresponds to the first character on the map, while `0xCB00` (203) will be the map's teleporter. Unknown indices default the parent to the map's origin.
 
 Coordinates are in OpenGL, thus Y defines the height. Every 120 units is equal to one tile. If the height (Y) is set, the character will fall until it hits the ground.
