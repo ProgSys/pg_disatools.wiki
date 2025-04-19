@@ -17,8 +17,8 @@ Each command consists of a op code (byte) flowed by char that indicates the size
 
 | Name              | Op Code   | Arguments                                                                                            | Arguments Size               | Description                                                                                                                                                                |
 |-------------------|-----------|------------------------------------------------------------------------------------------------------|------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| fx00               | 00        | |||
-| Sleep              | 01        | Frames to sleep                                                                                      | 2 byte                       | [Script sleeps for given amount of frames.](#Sleep)   |
+| Nop               | 00        | None (not even number of args)                                                                      |0 byte                         | [Releases execution back to the engine.](#Nop)          |
+| Sleep              | 01        | Ticks to wait                                                                                      | 2 byte                       | [Script wait for given amount of ticks.](#Sleep)   |
 | Return             | 02        | None                                                                                                 | 0 byte                       | Ends script                                                                                                                                                                           |
 | RepeatStart        | 03        | CounterStart, CounterEnd                                                                             | 2, 2 byte                    | [The setup of a "for(int i = CounterStart; i < CounterEnd; ++i)" loop.](#RepeatStart) |
 | RepeatEnd          | 04        | None                                                                                                 | 0 byte                       | [Indicator where the for loop ends.](#RepeatEnd)                       |
@@ -107,13 +107,21 @@ Each command consists of a op code (byte) flowed by char that indicates the size
 
 # Commands detailed overview
 
+## Nop
+
+* *Op Code:* 00
+* *Construction:* 00
+* *Arguments:* None
+
+Pauses execution for one tick. Probably so the engine can prosses some events. So its kinda the same as (Sleep)[Sleep].
+
 ## Sleep
 
 * *Op Code:* 01
 * *Construction:* 01 02 00 00
-* *Arguments:* Frames to sleep
+* *Arguments:* Ticks to wait
 
-Script sleeps for given amount of frames.
+Execution waits for given amount of game ticks. During the time previously defined animations/effects are performed.
 
 ## RepeatStart
 
