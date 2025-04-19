@@ -46,7 +46,7 @@ Each command consists of a op code (byte) flowed by char that indicates the size
 | fx2b               | 2B        | |||
 | SetCameraPos       | 2C        | Parent, X, Y, Z, Duration                                                                            | 2, 2, 2, 2, 2 byte           | [Set/Animate camera look at position.](#SetCameraPos)   |
 | fx2d               | 2D        | |||
-| fx2e               | 2E        | |||
+| SetCameraRotation  | 2E        | |||
 | fx32               | 32        | |||
 | fx33               | 33        | |||
 | fx34               | 34        | |||
