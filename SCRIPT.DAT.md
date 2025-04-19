@@ -20,7 +20,7 @@ Each command consists of a op code (byte) flowed by char that indicates the size
 | Nop               | 00        | None (not even number of args)                                                                      |0 byte                         | [Releases execution back to the engine.](#Nop)          |
 | Sleep              | 01        | Ticks to wait                                                                                      | 2 byte                       | [Script wait for given amount of ticks.](#Sleep)   |
 | Return             | 02        | None                                                                                                 | 0 byte                       | Ends script                                                                                                                                                                           |
-| RepeatStart        | 03        | CounterStart, CounterEnd                                                                             | 2, 2 byte                    | [The setup of a "for(int i = CounterStart; i < CounterEnd; ++i)" loop.](#RepeatStart) |
+| RepeatStart        | 03        | Counter start, Counter end                                                                             | 2, 2 byte                    | [The setup of a `for(int i = CounterStart; i < CounterEnd; ++i)` loop.](#RepeatStart) |
 | RepeatEnd          | 04        | None                                                                                                 | 0 byte                       | [Indicator where the for loop ends.](#RepeatEnd)                       |
 | LockUser           | 05        | None                                                                                                 | 0 byte                       | [Takes away control from user.](#LockUser)                                                                                                                                                                           |
 | UnlockUser         | 06        | None                                                                                                 | 0 byte                       | [Gives back control to user.](#UnlockUser)                                                                                                                                                                           |
@@ -90,7 +90,7 @@ Each command consists of a op code (byte) flowed by char that indicates the size
 | fx83               | 83        | |||
 | fx87               | 87        | |||
 | fx88               | 88        | |||
-| fx8c               | 8C        | |||
+| PlaySound          | 8C        | Sound Index, Volume(0-128), Channel?                                                                     | 2, 1, 2 byte                  | [Play sound effect.](#PlaySound)|
 | fx8d               | 8D        | |||
 | PlayBGM            | 91        | BGM Index, Volume(0-128)                                                                             | 1, 1 byte                    | [Play background music.](#PlayBGM)   |
 | fx92               | 92        | |||
@@ -196,6 +196,14 @@ By default, a level with an assigned script begins with a black background overl
 This is usually done after all the necessary cutscene characters have been spawned, so the player dosn't sees them pop in.
 
 I have no idea what the first argument does. Testing different values doesn't seem to produce any noticeable effect.
+
+## PlaySound
+
+* *Op Code:* 8c
+* *Construction:* 91 02 00 11
+* *Arguments:* Sound Index, Volume(0-128), Channel
+
+Will play a sound effect. Example, index 304 is an explosion.
 
 ## PlayBGM
 
