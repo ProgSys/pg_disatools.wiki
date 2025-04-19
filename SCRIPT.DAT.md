@@ -40,7 +40,7 @@ Each command consists of a op code (byte) flowed by char that indicates the size
 | fx23               | 23        | |||
 | fx24               | 24        | |||
 | SetCursorPos       | 27        | Parent, X, Z, Duration                                                                               | 2, 2, 2, 2 byte              | [Set/Animate the cursor position.](#SetCursorPos)   |
-| fx28               | 28        | |||
+| SetCameraMode?     | 28        | Mode                                                                                                 | 1 byte                       | [Set the behaviour of the camera.](#SetCameraMode)                  |
 | SetCameraZoom      | 29        | Duration, Distance to focus point                                                                    | 2, 2 byte                    | [Set/Animate camera's distance from look at position.](#SetCameraZoom)   |
 | fx2a               | 2A        | |||
 | fx2b               | 2B        | |||
@@ -272,6 +272,19 @@ For Example, if green is set to 0 then the sprite will loose all green color:
 * *Arguments:* Script ID
 
 Run another script from SCRIPT.DAT. The script ID is the one defined in the [header](#Header).
+
+## SetCameraMode
+
+* *Op Code:* 28  
+* *Construction:* 28 01 00 
+* *Arguments:* Mode
+
+Not fully understood. Allows you to control who the camera (look at point) should follow.
+*Options:*
+* 0: Normal mode? 
+* 1: Disabled?
+* 2: Follow player character
+* 3: Follow target enemy (like of a skill)
 
 ## SetCameraPos
 
