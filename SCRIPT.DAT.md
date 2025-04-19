@@ -121,8 +121,15 @@ Script sleeps for given amount of frames.
 * *Construction:* 03 04 00 00 11 11
 * *Arguments:* CounterStart, CounterEnd
 
-The start of a repeat loop, equalent to a for loop `for(i = CounterStart; i < CounterEnd; ++i)`. Nested loops are not allowed as counter is a global variable.
+The start of a repeat loop, equivalent to a for loop `for(i = CounterStart; i < CounterEnd; ++i)`. Nested loops are not allowed as counter (`i`) is a global variable.
 Other commands can reference the counter (like Slot in SetActorPos) when its set to `0x3f21`.
+Example:
+```
+03 04 | 40 00 | 42 00 #RepeatStart from 64 to 65
+65 0d | 21 3f | 65 00 | 00 00 | 38 04 | 00 00 | 3c 00 | 01 #SetActorPos with slot beeing the counter
+04 00 #RepeatEnd
+```
+
 
 ```c++
 case 3: {
