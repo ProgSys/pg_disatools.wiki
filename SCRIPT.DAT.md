@@ -20,8 +20,8 @@ Each command consists of a op code (byte) flowed by char that indicates the size
 | fx00               | 00        | |||
 | Sleep              | 01        | Frames to sleep                                                                                      | 2 byte                       | [Script sleeps for given amount of frames.](#Sleep)   |
 | Return             | 02        | None                                                                                                 | 0 byte                       | Ends script                                                                                                                                                                           |
-| fx03               | 03        | |||
-| fx04               | 04        | |||
+| RepeatStart        | 03        | CounterStart, CounterEnd                                                                             | 2, 2 byte                    | [The setup of a "for(int i = CounterStart; i < CounterEnd; ++i)" loop.](#ForLoop) |
+| RepeatEnd          | 04        | None                                                                                                 | 0 byte                       | [Indicator where the for loop ends.](#ForLoop)                       |
 | LockUser           | 05        | None                                                                                                 | 0 byte                       | [Takes away control from user.](#LockUser)                                                                                                                                                                           |
 | UnlockUser         | 06        | None                                                                                                 | 0 byte                       | [Gives back control to user.](#UnlockUser)                                                                                                                                                                           |
 | fx07               | 07        | |||
