@@ -20,8 +20,8 @@ Each command consists of a op code (byte) flowed by char that indicates the size
 | fx00               | 00        | |||
 | Sleep              | 01        | Frames to sleep                                                                                      | 2 byte                       | [Script sleeps for given amount of frames.](#Sleep)   |
 | Return             | 02        | None                                                                                                 | 0 byte                       | Ends script                                                                                                                                                                           |
-| RepeatStart        | 03        | CounterStart, CounterEnd                                                                             | 2, 2 byte                    | [The setup of a "for(int i = CounterStart; i < CounterEnd; ++i)" loop.](#ForLoop) |
-| RepeatEnd          | 04        | None                                                                                                 | 0 byte                       | [Indicator where the for loop ends.](#ForLoop)                       |
+| RepeatStart        | 03        | CounterStart, CounterEnd                                                                             | 2, 2 byte                    | [The setup of a "for(int i = CounterStart; i < CounterEnd; ++i)" loop.](#RepeatStart) |
+| RepeatEnd          | 04        | None                                                                                                 | 0 byte                       | [Indicator where the for loop ends.](#RepeatEnd)                       |
 | LockUser           | 05        | None                                                                                                 | 0 byte                       | [Takes away control from user.](#LockUser)                                                                                                                                                                           |
 | UnlockUser         | 06        | None                                                                                                 | 0 byte                       | [Gives back control to user.](#UnlockUser)                                                                                                                                                                           |
 | fx07               | 07        | |||
@@ -115,6 +115,44 @@ Each command consists of a op code (byte) flowed by char that indicates the size
 
 Script sleeps for given amount of frames.
 
+# RepeatStart
+
+* *Op Code:* 03
+* *Construction:* 03 04 00 00 11 11
+* *Arguments:* CounterStart, CounterEnd
+
+The start of a repeat loop, equalent to a for loop "for(i = CounterStart; i < CounterEnd; ++i)". Nested loops are not allowed as counter is a global variable.
+*CounterStart* can be set as other commands can use it.
+
+```
+case 3: {
+	disaScriptMemory->repeatLoopCounter = arg_1; //CounterStart
+	disaScriptMemory->repeatLoopMax = arg_2; //CounterEnd
+	disaScriptMemory->repeatLoopStartCodePointer = disaScriptMemory->codePointer + 6; //set next command as loop start
+	disaScriptMemory->repeatLoopMax = clamp(disaScriptMemory->repeatLoopMax, 0, disaScriptMemory->repeatLoopCounter); //ensure values are valid
+} break;
+```
+
+## RepeatEnd
+
+* *Op Code:* 04
+* *Construction:* 00 
+* *Arguments:* None
+
+Loops back to start of loop if counter is smaller then max as defined by the last RepeatStart.
+
+```
+case 4: {
+	if (disaScriptMemory->repeatLoopCounter < disaScriptMemory->repeatLoopMax) {
+		++disaScriptMemory->repeatLoopCounter;
+		disaScriptMemory->codePointer = disaScriptMemory->repeatLoopStartCodePointer; //loop back
+	}else{
+		//reset and exit loop
+		disaScriptMemory->repeatLoopCounter = 0;
+		disaScriptMemory->repeatLoopMax = 0;
+	}
+} break;
+```
 
 ## LockUser
 
