@@ -88,7 +88,7 @@ Each command consists of a op code (byte) flowed by char that indicates the size
 | fx7b               | 7B        | |||
 | fx82               | 82        | |||
 | fx83               | 83        | |||
-| fx87               | 87        | |||
+| PlayVoice          | 87        | ?                                                                                                    |?                              | Play character Voiceline |
 | fx88               | 88        | |||
 | PlaySound          | 8C        | Sound Index, Volume(0-128), Channel?                                                                     | 2, 1, 2 byte                  | [Play sound effect.](#PlaySound)|
 | fx8d               | 8D        | |||
