@@ -115,7 +115,7 @@ Each command consists of a op code (byte) flowed by char that indicates the size
 
 Script sleeps for given amount of frames.
 
-# RepeatStart
+## RepeatStart
 
 * *Op Code:* 03
 * *Construction:* 03 04 00 00 11 11
