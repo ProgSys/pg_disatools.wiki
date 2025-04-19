@@ -113,7 +113,7 @@ Each command consists of a op code (byte) flowed by char that indicates the size
 * *Construction:* 00
 * *Arguments:* None
 
-Pauses execution for one tick. Probably so the engine can prosses some events. So its kinda the same as (Sleep)[Sleep].
+Pauses execution for one tick. Probably so the engine can prosses some events. So its kinda the same as [Sleep](Sleep).
 
 ## Sleep
 
@@ -297,4 +297,4 @@ Modifies the distance of the camera from the look at point (focus at point). The
 * *Construction:* 27 08 00 00 XX XX ZZ ZZ 33 33
 * *Arguments:* Parent, X, Z, Duration
 
-Modifies of cursor. The underneath tile will be highlighted. The position is relative to the given parent, it works simmilar to [SetActorPos](#SetActorPos) but without the height. 
+Modifies of cursor. The underneath tile will be highlighted. The position is relative to the given parent, it works similar to [SetActorPos](#SetActorPos) but without the height. 
