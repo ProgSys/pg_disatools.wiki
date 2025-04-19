@@ -124,7 +124,7 @@ Script sleeps for given amount of frames.
 The start of a repeat loop, equalent to a for loop "for(i = CounterStart; i < CounterEnd; ++i)". Nested loops are not allowed as counter is a global variable.
 *CounterStart* can be set as other commands can use it.
 
-```
+```c++
 case 3: {
 	disaScriptMemory->repeatLoopCounter = arg_1; //CounterStart
 	disaScriptMemory->repeatLoopMax = arg_2; //CounterEnd
@@ -141,7 +141,7 @@ case 3: {
 
 Loops back to start of loop if counter is smaller then max as defined by the last RepeatStart.
 
-```
+```c++
 case 4: {
 	if (disaScriptMemory->repeatLoopCounter < disaScriptMemory->repeatLoopMax) {
 		++disaScriptMemory->repeatLoopCounter;
