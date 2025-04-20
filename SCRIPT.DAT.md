@@ -22,7 +22,7 @@ Each command consists of a `op code` (byte) followed by char that indicates the 
 
 | Name              | Op Code   | Arguments                                                                                            | Arguments Size               | Description                                                                                                                                                                |
 |-------------------|-----------|------------------------------------------------------------------------------------------------------|------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Nop               | 00        | None (not even number of args)                                                                      |0 byte                         | [Invalid command.](#Nop)          |
+| ERROR | 00        | None (not even number of args)                                                                      |0 byte                         | [Invalid command.](#Error)          |
 | Sleep              | 01        | Ticks to wait                                                                                      | 2 byte                       | [Script wait for given amount of ticks.](#Sleep)   |
 | Return             | 02        | None                                                                                                 | 0 byte                       | Ends script                                                                                                                                                                           |
 | RepeatStart        | 03        | Counter start, Counter end                                                                             | 2, 2 byte                    | [The setup of a `for(int i = CounterStart; i < CounterEnd; ++i)` loop.](#RepeatStart) |
@@ -31,6 +31,7 @@ Each command consists of a `op code` (byte) followed by char that indicates the 
 | UnlockUser         | 06        | None                                                                                                 | 0 byte                       | [Gives back control to user.](#UnlockUser)                                                                                                                                                                           |
 | If                 | 07        | Extended size, Compare operations, Code to execute                                                     | 1, 1,n * 7, x byte           | [If statement that executes code when true.](#If) |
 | fx08               | 08        | |||
+| Nop                | 09        | None                                                                                                 | 0 byte                       | Does nothing. Usualy used to indicate the end of an if code block.|
 | FadeOut            | 0A        | Unknown, Duration                                                                                    | 1, 2 byte                    | [Fade out screen from black](#FadeOut)   |
 | fx0b               | 0B        | |||
 | fx0c               | 0C        | |||
@@ -112,13 +113,13 @@ Each command consists of a `op code` (byte) followed by char that indicates the 
 
 # Commands detailed overview
 
-## Nop
+## Error
 
 * *Op Code:* 00
 * *Construction:* 00
 * *Arguments:* None
 
-Stop execution of script. Usualy means there is an error.
+Stop execution of script. Usually means there is an error.
 
 ## Sleep
 
