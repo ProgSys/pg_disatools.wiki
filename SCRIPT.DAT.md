@@ -191,23 +191,23 @@ Enables the control of the camera and game interaction. Should be used after cal
 * *Op Code:* 07
 * *Construction:* 07 00 BB NN AA AA AA OP BB BB BB CODE
 * *Arguments:* 
-** 00: body size 
-** BB: extended body size 
-** NN: Number of Compare Operations
-** AA AA AA OP BB BB BB: Compare Operation
-*** AA AA AA: leftArg
-*** OP: Operator
-*** BB BB BB: rightArg
-** CODE: Commands to exectute if true
+   - 00: body size 
+   - BB: extended body size 
+   - NN: Number of Compare Operations
+   - AA AA AA OP BB BB BB: Compare Operation
+     - AA AA AA: leftArg
+     - OP: Operator
+     - BB BB BB: rightArg
+   - CODE: Commands to exectute if true
 
 Conditional "if" statement, that has some unusual structure compared to other commands.
 
 ### Body Size Calculation
 
-First the total size of the command is computed differently. As it has an additinal `extended body size` argument, that is needed if the body exceeds 256 total bytes.
+First the total size of the command is computed differently. As it has an additional `extended body size` argument, that is needed if the body exceeds 256 total bytes.
 Thus the size of the body section is calculated as: `totalBodySize = bodySize + extendedBodySize * 256 + 1`.
 
-Note: The `+1` is added as the `extended body size` argument itself is **not** included in the `bodySize`. The rest compare operations and the actual code are included.
+> Note: The `+1` is added as the `extended body size` argument itself is **not** included in the `bodySize`. The rest compare operations and the actual code are included.
 
 ### Compare Operations
 
@@ -218,13 +218,13 @@ If more than two conditions are provided, the entire statement fails! The code b
 Each comparison operation takes the form of: `leftArg <operator> rightArg`.
 Where `<operator>` is one of the following:
 
-|Code | Operation|
-|10 | `==` (equal)|
-|11 | `<`  (less than)|
-|12 | `>`  (greater than)|
-|13 | `<=` (less than or equal)|
-|14 | `>=` (greater than or equal)|
-|15 | `!=` (not equal)|
+| Code | Operation |
+| 10 | `==` (equal) |
+| 11 | `<`  (less than) |
+| 12 | `>`  (greater than) |
+| 13 | `<=` (less than or equal) |
+| 14 | `>=` (greater than or equal) |
+| 15 | `!=` (not equal) |
 
 If all provided compare operations evaluate to `true`, the following CODE block will be executed. If any condition fails (or if there are too many comparisons), the CODE block will be skipped entirely.
 
