@@ -199,7 +199,7 @@ Enables the control of the camera and game interaction. Should be used after cal
    └┬┘ └┬┘ └┬┘ └─────────┬─────────┘
     │   │   │            │
     │   │   │            └── Compare Operation(s)
-	│   │   └── Number of Compare Operations (NN)
+    │   │   └── Number of Compare Operations (NN)
     │   └── Extended Body Size (BB)
     └── Body Size (00)
 
