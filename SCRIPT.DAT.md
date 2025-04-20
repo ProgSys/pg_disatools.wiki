@@ -25,7 +25,7 @@ Each command consists of a `op code` (byte) followed by char that indicates the 
 | RepeatEnd          | 04        | None                                                                                                 | 0 byte                       | [Indicator where the for loop ends.](#RepeatEnd)                       |
 | LockUser           | 05        | None                                                                                                 | 0 byte                       | [Takes away control from user.](#LockUser)                                                                                                                                                                           |
 | UnlockUser         | 06        | None                                                                                                 | 0 byte                       | [Gives back control to user.](#UnlockUser)                                                                                                                                                                           |
-| If                 | 07        | Buffer size, Compare operations, Code to execute if true                                             | 1, 1,n * 7, x byte           | [If statement that executes code when true.](#If) |
+| If                 | 07        | Extended size, Compare operations, Code to execute                                                     | 1, 1,n * 7, x byte           | [If statement that executes code when true.](#If) |
 | fx08               | 08        | |||
 | FadeOut            | 0A        | Unknown, Duration                                                                                    | 1, 2 byte                    | [Fade out screen from black](#FadeOut)   |
 | fx0b               | 0B        | |||
@@ -218,28 +218,13 @@ If more than two conditions are provided, the entire statement fails! The code b
 Each comparison operation takes the form of: `leftArg <operator> rightArg`.
 Where `<operator>` is one of the following:
 
-Code | Operation
-10 | `==` (equal)
-11 | `<`  (less than)
-12 | `>`  (greater than)
-13 | `<=` (less than or equal)
-14 | `>=` (greater than or equal)
-15 | `!=` (not equal)
-
-Its an if statment, but it is a bit starge. First the size if the body is computed differently then of the other commands, as it has an additinal `buffer size` argument after the `body size` argument.
-This is needed on the case the code size is bigger then 256 bytes. The compution of the code block is then `codeSize = bodySize + bufferSize * 256`. 
-Also note the `buffer size` argument is not countet in `body size`, but the folloing operations do.
-
-Next after the `buffer size` follows the number of compare operations. While you can define more then two the game seams to only assept up to two.
-More and the game consideres the entire opration a failure, regardless what the compare operations resluted in.
-
-There are total 6 posible compare oprations:
-* 10: leftArg == rightArg;
-* 11: leftArg < rightArg;
-* 12: leftArg > rightArg;
-* 13: leftArg <= rightArg;
-* 14: leftArg >= rightArg;
-* 15: leftArg != rightArg;
+|Code | Operation|
+|10 | `==` (equal)|
+|11 | `<`  (less than)|
+|12 | `>`  (greater than)|
+|13 | `<=` (less than or equal)|
+|14 | `>=` (greater than or equal)|
+|15 | `!=` (not equal)|
 
 If all provided compare operations evaluate to `true`, the following CODE block will be executed. If any condition fails (or if there are too many comparisons), the CODE block will be skipped entirely.
 
