@@ -244,7 +244,7 @@ Where `<operator>` is one of the following:
 Multiple comparison operations are combined using either **AND** or **OR**, depending on an internal setting. If the evalation is `true` (or if there are too many comparisons), the following CODE block will be executed. If any condition fails, the CODE block will be skipped entirely.
 
 Pseudocode:
-```
+```c++
 bool shouldExecuteCode(unsigned int operationsSize){
 	//contains the results of each operation and some other data
 	unsigned char* resultsOfOperations = &FP::getData<unsigned char>(0x006e80f0);
