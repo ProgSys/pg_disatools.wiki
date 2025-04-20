@@ -15,6 +15,10 @@ Next there is a list of **addresses** (4 byte) flowered by a equal length list o
 
 Each command consists of a `op code` (byte) followed by char that indicates the size of the body (`body size`) that contains the arguments. 
 
+* *Construction:* OP BB BODY
+   - OP: Op Code
+   - BB: Body size
+   - BODY: Command body. Contains Arguments or other data to execute the command                                                                                            
 
 | Name              | Op Code   | Arguments                                                                                            | Arguments Size               | Description                                                                                                                                                                |
 |-------------------|-----------|------------------------------------------------------------------------------------------------------|------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -207,7 +211,7 @@ Conditional "if" statement, that has some unusual structure compared to other co
 First the total size of the command is computed differently. As it has an additional `extended body size` argument, that is needed if the body exceeds 256 total bytes.
 Thus the size of the body section is calculated as: `totalBodySize = bodySize + extendedBodySize * 256 + 1`.
 
-> Note: The `+1` is added as the `extended body size` argument itself is **not** included in the `bodySize`. The rest compare operations and the actual code are included.
+> Note: The `+1` is added as the `extended body size` argument itself is **not** included in the `bodySize`. The rest, compare operations and the actual code are included.
 
 ### Compare Operations
 
