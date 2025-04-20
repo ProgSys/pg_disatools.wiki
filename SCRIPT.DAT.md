@@ -193,31 +193,41 @@ Enables the control of the camera and game interaction. Should be used after cal
 ## If
 
 * *Op Code:* 07
-* *Construction:* 07 00 BB NN AA AA AA OP BB BB BB CODE
+* *Construction:* 
+```
+07 00  BB  NN  LL LL LL OP RR RR RR ... CODE
+   └┬┘ └┬┘ └┬┘ └─────────┬─────────┘
+    │   │   │            │
+    │   │   │            └── Compare Operation(s)
+	│   │   └── Number of Compare Operations (NN)
+    │   └── Extended Body Size (BB)
+    └── Body Size (00)
+
+```
 * *Arguments:* 
    - 00: body size 
    - BB: extended body size 
    - NN: Number of Compare Operations
-   - AA AA AA OP BB BB BB: Compare Operation
-     - AA AA AA: leftArg
+   - LL LL LL OP BB BB BB: Compare Operation
+     - LL LL LL: leftArg
      - OP: Operator
-     - BB BB BB: rightArg
+     - RR RR RR: rightArg
    - CODE: Commands to exectute if true
 
 Conditional "if" statement, that has some unusual structure compared to other commands.
 
 ### Body Size Calculation
 
-First the total size of the command is computed differently. As it has an additional `extended body size` argument, that is needed if the body exceeds 256 total bytes.
+First the total size of the body computed differently than others due to the `extendedBodySize` field. This allows for the body to be larger than 256 bytes.
 Thus the size of the body section is calculated as: `totalBodySize = bodySize + extendedBodySize * 256 + 1`.
 
-> Note: The `+1` is added as the `extended body size` argument itself is **not** included in the `bodySize`. The rest, compare operations and the actual code are included.
+> Note: The `+1` accounts for the `extendedBodySize` byte itself, which is **not** included in `bodySize`. Everything after that — the compare operations and the code — **is** included.
 
 ### Compare Operations
 
 Immediately following the size arguments is the number of comparison operations (NN). 
 You can define multiple conditions, but in practice, the game appears to only accept up to two. 
-If more than two conditions are provided, the entire statement fails! The code block will be skipped even if the conditions are true.
+If more than two conditions are provided, the entire statement will succeed! The code block will be executed even if the conditions evaluate to false.
 
 Each comparison operation takes the form of: `leftArg <operator> rightArg`.
 Where `<operator>` is one of the following:
@@ -231,7 +241,28 @@ Where `<operator>` is one of the following:
 | 0x0E (14)   | `>=` (greater than or equal) |
 | 0x0F (15)   | `!=` (not equal) |
 
-If all provided compare operations evaluate to `true`, the following CODE block will be executed. If any condition fails (or if there are too many comparisons), the CODE block will be skipped entirely.
+Multiple comparison operations are combined using either **AND** or **OR**, depending on an internal setting. If the evalation is `true` (or if there are too many comparisons), the following CODE block will be executed. If any condition fails, the CODE block will be skipped entirely.
+
+Pseudocode:
+```
+bool shouldExecuteCode(unsigned int operationsSize){
+	//contains the results of each operation and some other data
+	unsigned char* resultsOfOperations = &FP::getData<unsigned char>(0x006e80f0);
+
+	if (operationsSize == 1) {
+		return static_cast<bool>(*resultsOfOperations);
+	}else if (operationsSize == 2) {
+		if(resultsOfOperations[0x80] == 20)
+			return static_cast<bool>(resultsOfOperations[0]) && static_cast<bool>(resultsOfOperations[1]); 
+		if(resultsOfOperations[0x80] == 21)
+			return static_cast<bool>(resultsOfOperations[0]) || static_cast<bool>(resultsOfOperations[1]);
+		return false; // Unknown mode
+		
+	}
+	 // If more than 2 comparisons, auto-execute
+	return true;
+}
+```
 
 ## FadeOut
 
