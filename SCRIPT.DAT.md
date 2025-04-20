@@ -13,18 +13,19 @@ Next there is a list of **addresses** (4 byte) flowered by a equal length list o
 
 # Commands overview (known so far)
 
-Each command consists of a op code (byte) flowed by char that indicates the size of the body that contains the arguments.
+Each command consists of a `op code` (byte) followed by char that indicates the size of the body (`body size`) that contains the arguments. 
+
 
 | Name              | Op Code   | Arguments                                                                                            | Arguments Size               | Description                                                                                                                                                                |
 |-------------------|-----------|------------------------------------------------------------------------------------------------------|------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Nop               | 00        | None (not even number of args)                                                                      |0 byte                         | [Releases execution back to the engine.](#Nop)          |
+| Nop               | 00        | None (not even number of args)                                                                      |0 byte                         | [Invalid command.](#Nop)          |
 | Sleep              | 01        | Ticks to wait                                                                                      | 2 byte                       | [Script wait for given amount of ticks.](#Sleep)   |
 | Return             | 02        | None                                                                                                 | 0 byte                       | Ends script                                                                                                                                                                           |
 | RepeatStart        | 03        | Counter start, Counter end                                                                             | 2, 2 byte                    | [The setup of a `for(int i = CounterStart; i < CounterEnd; ++i)` loop.](#RepeatStart) |
 | RepeatEnd          | 04        | None                                                                                                 | 0 byte                       | [Indicator where the for loop ends.](#RepeatEnd)                       |
 | LockUser           | 05        | None                                                                                                 | 0 byte                       | [Takes away control from user.](#LockUser)                                                                                                                                                                           |
 | UnlockUser         | 06        | None                                                                                                 | 0 byte                       | [Gives back control to user.](#UnlockUser)                                                                                                                                                                           |
-| fx07               | 07        | |||
+| If                 | 07        | Buffer size, Compare operations, Code to execute if true                                             | 1, 1,n * 7, x byte           | [If statement that executes code when true.](#If) |
 | fx08               | 08        | |||
 | FadeOut            | 0A        | Unknown, Duration                                                                                    | 1, 2 byte                    | [Fade out screen from black](#FadeOut)   |
 | fx0b               | 0B        | |||
@@ -113,7 +114,7 @@ Each command consists of a op code (byte) flowed by char that indicates the size
 * *Construction:* 00
 * *Arguments:* None
 
-Pauses execution for one tick. Probably so the engine can prosses some events. So its kinda the same as [Sleep](Sleep).
+Stop execution of script. Usualy means there is an error.
 
 ## Sleep
 
@@ -185,6 +186,62 @@ Disables the control of the camera and game interaction. However the user still 
 
 Enables the control of the camera and game interaction. Should be used after calling [LockUser](#LockUser).
 
+## If
+
+* *Op Code:* 07
+* *Construction:* 07 00 BB NN AA AA AA OP BB BB BB CODE
+* *Arguments:* 
+** 00: body size 
+** BB: extended body size 
+** NN: Number of Compare Operations
+** AA AA AA OP BB BB BB: Compare Operation
+*** AA AA AA: leftArg
+*** OP: Operator
+*** BB BB BB: rightArg
+** CODE: Commands to exectute if true
+
+Conditional "if" statement, that has some unusual structure compared to other commands.
+
+### Body Size Calculation
+
+First the total size of the command is computed differently. As it has an additinal `extended body size` argument, that is needed if the body exceeds 256 total bytes.
+Thus the size of the body section is calculated as: `totalBodySize = bodySize + extendedBodySize * 256 + 1`.
+
+Note: The `+1` is added as the `extended body size` argument itself is **not** included in the `bodySize`. The rest compare operations and the actual code are included.
+
+### Compare Operations
+
+Immediately following the size arguments is the number of comparison operations (NN). 
+You can define multiple conditions, but in practice, the game appears to only accept up to two. 
+If more than two conditions are provided, the entire statement fails! The code block will be skipped even if the conditions are true.
+
+Each comparison operation takes the form of: `leftArg <operator> rightArg`.
+Where `<operator>` is one of the following:
+
+Code | Operation
+10 | `==` (equal)
+11 | `<`  (less than)
+12 | `>`  (greater than)
+13 | `<=` (less than or equal)
+14 | `>=` (greater than or equal)
+15 | `!=` (not equal)
+
+Its an if statment, but it is a bit starge. First the size if the body is computed differently then of the other commands, as it has an additinal `buffer size` argument after the `body size` argument.
+This is needed on the case the code size is bigger then 256 bytes. The compution of the code block is then `codeSize = bodySize + bufferSize * 256`. 
+Also note the `buffer size` argument is not countet in `body size`, but the folloing operations do.
+
+Next after the `buffer size` follows the number of compare operations. While you can define more then two the game seams to only assept up to two.
+More and the game consideres the entire opration a failure, regardless what the compare operations resluted in.
+
+There are total 6 posible compare oprations:
+* 10: leftArg == rightArg;
+* 11: leftArg < rightArg;
+* 12: leftArg > rightArg;
+* 13: leftArg <= rightArg;
+* 14: leftArg >= rightArg;
+* 15: leftArg != rightArg;
+
+If all provided compare operations evaluate to `true`, the following CODE block will be executed. If any condition fails (or if there are too many comparisons), the CODE block will be skipped entirely.
 
 ## FadeOut
 
