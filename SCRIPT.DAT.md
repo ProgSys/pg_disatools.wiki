@@ -223,12 +223,13 @@ Each comparison operation takes the form of: `leftArg <operator> rightArg`.
 Where `<operator>` is one of the following:
 
 | Code | Operation |
-| 10 | `==` (equal) |
-| 11 | `<`  (less than) |
-| 12 | `>`  (greater than) |
-| 13 | `<=` (less than or equal) |
-| 14 | `>=` (greater than or equal) |
-| 15 | `!=` (not equal) |
+|------|-----------|
+| 10   | `==` (equal) |
+| 11   | `<`  (less than) |
+| 12   | `>`  (greater than) |
+| 13   | `<=` (less than or equal) |
+| 14   | `>=` (greater than or equal) |
+| 15   | `!=` (not equal) |
 
 If all provided compare operations evaluate to `true`, the following CODE block will be executed. If any condition fails (or if there are too many comparisons), the CODE block will be skipped entirely.
 
