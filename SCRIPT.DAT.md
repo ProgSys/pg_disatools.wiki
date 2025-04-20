@@ -224,12 +224,12 @@ Where `<operator>` is one of the following:
 
 | Code | Operation |
 |------|-----------|
-| 10   | `==` (equal) |
-| 11   | `<`  (less than) |
-| 12   | `>`  (greater than) |
-| 13   | `<=` (less than or equal) |
-| 14   | `>=` (greater than or equal) |
-| 15   | `!=` (not equal) |
+| 0x0A (10)   | `==` (equal) |
+| 0x0B (11)   | `<`  (less than) |
+| 0x0C (12)   | `>`  (greater than) |
+| 0x0D (13)   | `<=` (less than or equal) |
+| 0x0E (14)   | `>=` (greater than or equal) |
+| 0x0F (15)   | `!=` (not equal) |
 
 If all provided compare operations evaluate to `true`, the following CODE block will be executed. If any condition fails (or if there are too many comparisons), the CODE block will be skipped entirely.
 
