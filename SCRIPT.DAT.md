@@ -241,7 +241,8 @@ Where `<operator>` is one of the following:
 | 0x0E (14)   | `>=` (greater than or equal) |
 | 0x0F (15)   | `!=` (not equal) |
 
-Multiple comparison operations are combined using either **AND** or **OR**, depending on an internal setting. If the evalation is `true` (or if there are too many comparisons), the following CODE block will be executed. If any condition fails, the CODE block will be skipped entirely.
+Multiple comparison operations are combined using either **AND** or **OR**, depending on an internal setting. If the evaluation is `true` (or if there are too many comparisons), the following CODE block will be executed. If any condition fails, the CODE block will be skipped entirely.
+The OR case also negates the first value (unsure).
 
 Pseudocode:
 ```c++
@@ -255,9 +256,7 @@ bool shouldExecuteCode(unsigned int operationsSize){
 		if(resultsOfOperations[0x80] == 20)
 			return static_cast<bool>(resultsOfOperations[0]) && static_cast<bool>(resultsOfOperations[1]); 
 		if(resultsOfOperations[0x80] == 21)
-			return static_cast<bool>(resultsOfOperations[0]) || static_cast<bool>(resultsOfOperations[1]);
-		return false; // Unknown mode
-		
+			return !static_cast<bool>(resultsOfOperations[0]) || static_cast<bool>(resultsOfOperations[1]);
 	}
 	 // If more than 2 comparisons, auto-execute
 	return true;
