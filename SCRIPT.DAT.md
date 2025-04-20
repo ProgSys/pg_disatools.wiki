@@ -156,7 +156,7 @@ case 3: {
 ## RepeatEnd
 
 * *Op Code:* 04
-* *Construction:* 00 
+* *Construction:* 04 00 
 * *Arguments:* None
 
 Loops back to start of loop if counter is smaller then max as defined by the last RepeatStart.
