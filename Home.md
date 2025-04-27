@@ -45,4 +45,4 @@ Welcome to the pg_disatools wiki!
 * IMY format: https://gbatemp.net/threads/phantom-kingdom-portable-english-translation.365313/page-5#post-5041911
 * Save file: 
   - https://github.com/Xkeeper0/disgaea-pc-tools 
-  - https://zenhax.com/viewtopic.php%40t%3D4698.html, https://github.com/Xkeeper0/disgaea-pc-tools
+  - https://zenhax.com/viewtopic.php%40t%3D4698.html
