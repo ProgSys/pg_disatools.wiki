@@ -27,9 +27,6 @@ struct PG_DisaBaseStats { //16 unsigned chars
     unsigned short speed;
     unsigned short hit;
     unsigned short resistence;
-
-    nlohmann::json toJson() const;
-    void fromJson(const nlohmann::json& j);
 };
 
 struct PG_DisaStats { //32 unsigned chars
