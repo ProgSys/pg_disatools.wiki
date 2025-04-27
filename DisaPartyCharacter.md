@@ -1,6 +1,6 @@
 # Player units
 
-Player units are stored at a fixed buffer at `0x00619E98` with the size (277624 bytes later) at 0x0065db10. This layout is also mirrored in the save file as the game simply dumps its memory 1 to 1 into a file.
+Player units are stored at a fixed buffer at `0x00619E98` with the size (number of units in party) at `0x0065db10` (277624 bytes later). This layout is also mirrored in the save file as the game simply dumps its memory 1 to 1 into a file. Thus the first character inside a save file starts at `0x0BB8 (3000)` with `PG_DisaPartyCharacter` being its structure.
 
 
 ```c++
