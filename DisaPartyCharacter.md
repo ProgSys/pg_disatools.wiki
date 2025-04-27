@@ -1,5 +1,8 @@
 # Player units
 
+Player units are stored at a fixed buffer at 0x00619E98 with the size (277624 bytes later) at 0x0065db10. This layout is also mirrored in the save file as the game simply dumps its memory 1 to 1 into a file.
+
+
 ```c++
 struct PG_DisaStartingStats { //8 unsigned chars
     unsigned char hp;
@@ -176,3 +179,48 @@ struct PG_DisaPartyCharacter { //1720 unsigned char
     unsigned short field_0x6b6;
 };
 ```
+
+## Experience table
+At start up the game computes a look up table for all 9999 levels to know how much experience is needed for a level:
+```c++
+// Function to initialize the level table
+void FUN_0048cc90_GenerateLevelExperienceTable() {
+    constexpr int kMaxLevel = 10000;
+    std::vector<uint64_t> levelTable(kMaxLevel);
+
+    constexpr float softcapStart = 98.0f;
+    constexpr float softcapDivisor = 20.0f;
+    constexpr float capModifier = 103.0f;
+    constexpr float maxCurveValue = 4.920000076293945f;
+    constexpr float curveDivisor = 25.0f;
+
+    auto& levels = FP::getData<std::array<unsigned long long, kMaxLevel>>(0x005E9B28);
+
+    for (int level = 0; level < kMaxLevel; ++level) {
+        float fLevel = static_cast<float>(level);
+        float growthFactor = fLevel / curveDivisor + 1.f;
+
+        float scaledLevel = fLevel;
+        if (fLevel > softcapStart) {
+            float over = fLevel - softcapStart;
+            scaledLevel = (over / (over / softcapDivisor + 1.f)) + capModifier;
+        }
+
+        // Clamp growth factor
+        growthFactor = std::min(growthFactor, maxCurveValue);
+
+        // Final experience formula
+        float result = (fLevel + 1.f) * (scaledLevel + 1.f) * (2.f + fLevel) * growthFactor * 0.25f;
+
+        levelTable[level] = FUN_00523fc6(result); //convert float to  64-bit (function is very strange)
+    }
+
+}
+```
+This code is not 100% as original as the for loop actually starts at '-1' resulting the game to write a 0 at an invalid memory address (overflow). They are lucky that it doesn't override anything important. The conversion function `FUN_00523fc6` is also very strange as its rounding methods are very unusual, and I was unable to reverse it accurately. For example it transforms the float 274.0f to a 373 uint64.
+
+However this is not all, each character then also has a scaling factor defined in "CHAR.DAT", which is used multiply each value in the look up table.
+
+
+ 
+
