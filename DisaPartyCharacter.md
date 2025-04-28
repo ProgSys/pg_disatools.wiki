@@ -135,7 +135,8 @@ struct PG_DisaPartyCharacter { //1720 unsigned char
     unsigned int level;
     unsigned short characterId; // found in CHAR_E.DAT
     unsigned short spriteId; // found in CHAR_E.DAT
-    std::array<unsigned short, 7> unknownData5;
+    unsigned short charDatIndex; // index to entry in CHAR_E.DAT (sometimes used by some functions, but most the time they just search using characterId)
+    std::array<unsigned short, 6> unknownData5;
 
     unsigned char unknownStat1;
     unsigned char activeResFire; //are recalculateed 
