@@ -40,9 +40,9 @@ The json file is where you declare all the resources and define new characters. 
 | ├── identifier | Yes      | An unique identifier.      |
 | ├── spriteIdentifier | Yes      | Reference to a defined sprite identifier.      |
 | ├── faceIdentifier | Yes      | Reference to a defined face (portrait) identifier.      |
-| ├── deriveFrom | Optional     | Can be defined to inherit settings for a previously defined character. <br>Useful if you just want to change a few stats or color table.     |
-| ├── isRecruitable | Optional     | Default true. Defines if character can be recruited in the dark assembly.     |
-| ├── recruitGroupName | Optional     | Used to group characters into a row in the dark assembly (variance).<br>Characters with the same Group Name will share same row.      |
+| ├── deriveFrom | | Can be defined to inherit settings for a previously defined character. <br>Useful if you just want to change a few stats or color table.     |
+| ├── isRecruitable | | Default true. Defines if character can be recruited in the dark assembly.     |
+| ├── recruitGroupName | | Used to group characters into a row in the dark assembly (variance).<br>Characters with the same Group Name will share same row.      |
 | ├── name | Yes     | The name of the character. Number of characters is limited      |
 | ├── title | Yes     | The title/class of the character. Number of characters is limited      |
 | └── ... |      | The other values mirror the data table `CHAR_E.DAT`.      |
