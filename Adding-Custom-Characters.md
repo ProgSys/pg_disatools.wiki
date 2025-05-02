@@ -29,14 +29,14 @@ The json file is where you declare all the resources and define new characters. 
 | name           | Yes      | Name of the character mod                                       |
 | author         |          | Name of mod creator                                             |
 | description    |          | Mod description                                                 |
-| sprites        |          | List of custom Sprites definitions                              |
+| **sprites**    |          | List of custom Sprites definitions                              |
 | ├── identifier | Yes      | An unique identifier. Can be used to override original sprites. |
 | └── file       | Yes      | Filename to sprite, located inside "sprites" folder             |
-| faces          |          | List of custom portrait definitions                             |
+| **faces**      |          | List of custom portrait definitions                             |
 | ├── identifier | Yes      | An unique identifier. Can be used to override original portraits.                                                           |
 | ├── fileHD     | Yes*     | Filename to tx2, located inside "img" folder                                                                  |
 | └── fileSD     | Yes*     | Filename to tx2, located inside "img" folder                                                                 |
-| characters     |          | List of custom Character definitions      |
+| c**haracters** |          | List of custom Character definitions      |
 | ├── identifier | Yes      | An unique identifier.      |
 | ├── spriteIdentifier | Yes      | Reference to a defined sprite identifier.      |
 | ├── faceIdentifier | Yes      | Reference to a defined face (portrait) identifier.      |
@@ -46,6 +46,10 @@ The json file is where you declare all the resources and define new characters. 
 | ├── name | Yes     | The name of the character. Number of characters is limited      |
 | ├── title | Yes     | The title/class of the character. Number of characters is limited      |
 | └── ... |      | The other values mirror the data table `CHAR_E.DAT`.      |
+
+## Override original sprite
+
+If you just want to override existing sprites, to create an HD mod for example, then you can simply use the numerical game identifier `disa::<id of sprite>`. For example `disa::2210` will override the Prinny sprite. The numerical id can be found inside `ANM` files. 
 
 ## Example Json
 
