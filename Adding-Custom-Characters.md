@@ -53,6 +53,7 @@ The json file is where you declare all the resources and define new characters. 
 ## Override original sprite
 
 If you just want to override existing sprites, to create an HD mod for example, then you can simply use the numerical game identifier `disa::<id of sprite>`. For example `disa::2210` will override the Prinny sprite. The numerical id can be found inside `ANM` files. 
+The same also works with portraits (faces).
 
 ## Example Json
 
