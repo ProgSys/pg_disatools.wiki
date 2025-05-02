@@ -60,12 +60,12 @@ The same also works with portraits (faces).
 
 ## Recruitment
 
-Custom characters can be recruited like normal character in a new sub menu inside the Dark Assembly, if 'isRecruitable' is true.
+Custom characters can be recruited like normal character in a new sub menu inside the Dark Assembly, if `isRecruitable` is true.
 Alternatively it is possible to create custom scripts to give the player a new character, like when a map was finished. However that topic is not very researched.
 
 ## Savefiles
 
-Save files that contain custom characters are modified to have additional metadata at the end. This is needed to remap the static numerical identifiers that the game uses to the more generic string identifier.
+Save files with custom characters are modified by adding extra information (metadata) at the end. This metadata is used to convert the game's fixed number-based character IDs into more flexible string-based IDs. Since this data is just added to the end of the file, unmodded versions can load the game, however they will crash trying to reference the unknown numerical IDs. The Modded version should fallback to a Prinny when it fails to find a character. 
 
 ## Example Json
 
