@@ -33,7 +33,7 @@ The json file is where you declare all the resources and define new characters. 
 | ├── identifier | Yes      | An unique identifier. Can be used to [override original sprites](#override-original-sprite). |
 | └── file       | Yes      | Filename to sprite, located inside "sprites" folder             |
 | **faces**      |          | List of custom portrait definitions                             |
-| ├── identifier | Yes      | An unique identifier. Can be used to [override original sprites](#override original portraits).                                                           |
+| ├── identifier | Yes      | An unique identifier. Can be used to [override original sprites](#override-original-sprite).                                                           |
 | ├── fileHD     | Yes*     | Filename to tx2, located inside "img" folder                                                                  |
 | └── fileSD     | Yes*     | Filename to tx2, located inside "img" folder                                                                 |
 | **characters** |          | List of custom Character definitions      |
