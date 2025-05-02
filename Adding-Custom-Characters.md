@@ -24,6 +24,29 @@ To create a new character you need to create a .zip file inside `mod\CustomChara
 
 The json file is where you declare all the resources and define new characters. You can find a full [example](#example-json) below.
 
+| Field          | Required | Description                                                     |
+|----------------|----------|-----------------------------------------------------------------|
+| name           | Yes      | Name of the character mod                                       |
+| author         |          | Name of mod creator                                             |
+| description    |          | Mod description                                                 |
+| sprites        |          | List of custom Sprites definitions                              |
+| ├── identifier | Yes      | An unique identifier. Can be used to override original sprites. |
+| └── file       | Yes      | Filename to sprite, located inside "sprites" folder             |
+| faces          |          | List of custom portrait definitions                             |
+| ├── identifier | Yes      | An unique identifier. Can be used to override original portraits.                                                           |
+| ├── fileHD     | Yes*     | Filename to tx2, located inside "img" folder                                                                  |
+| └── fileSD     | Yes*     | Filename to tx2, located inside "img" folder                                                                 |
+| characters     |          | List of custom Character definitions      |
+| ├── identifier | Yes      | An unique identifier.      |
+| ├── spriteIdentifier | Yes      | Reference to a defined sprite identifier.      |
+| ├── faceIdentifier | Yes      | Reference to a defined face (portrait) identifier.      |
+| ├── deriveFrom | Optional     | Can be defined to inherit settings for a previously defined character. Usefull if you just want to change a few stats or color table.     |
+| ├── isRecruitable | Optional     | Default true. Defines if character can be recruted in the dark assembly.     |
+| ├── recruitGroupName | Optional     | Used to group characters into a row in the dark assembly (variance). Characters with the same Group Name will share the row.      |
+| ├── name | Yes     | The name of the character. Number of characters is limited      |
+| ├── title | Yes     | The title/class of the character. Number of characters is limited      |
+| └── ... |      | The other values mirror the data table `CHAR_E.DAT`.      |
+
 ## Example Json
 
 ```json
