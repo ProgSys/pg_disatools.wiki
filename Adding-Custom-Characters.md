@@ -57,6 +57,8 @@ The same also works with portraits (faces).
 
 ## Example Json
 
+### Example new character
+
 ```json
 {
 	"name": "My Amazing Character Mod",
@@ -143,5 +145,59 @@ The same also works with portraits (faces).
 		}
 	
 	]
+}
+```
+
+### Example HD mod
+
+```json
+{
+	"name": "HD Sprites",
+	"author": "My Name",
+	"description": "HD Sprites",
+	
+	"sprites": [
+		{ "identifier": "disa::1", "file": "0001_LAHARL.SH" },
+		{ "identifier": "disa::2", "file": "0002_ETNA.SH" },
+		{ "identifier": "disa::3", "file": "0003_FLONNE.SH" },
+		{ "identifier": "disa::1010", "file": "1010_BRAWLER_MALE.SH" },
+		{ "identifier": "disa::1020", "file": "1020_BRAWLER_FEMALE.SH" },
+		{ "identifier": "disa::1030", "file": "1030_WARRIOR_MALE.SH" },
+		{ "identifier": "disa::1040", "file": "1040_WARRIOR_FEMALE.SH" },
+		{ "identifier": "disa::1050", "file": "1050_MAJIN.SH" },
+		{ "identifier": "disa::1060", "file": "1060_NINJA.SH" },
+		{ "identifier": "disa::1070", "file": "1070_RONIN.SH" },
+		{ "identifier": "disa::1080", "file": "1080_KNIGHT.SH" },
+		{ "identifier": "disa::1090", "file": "1090_ARCHER.SH" },
+		{ "identifier": "disa::1100", "file": "1100_SKULL.SH" },
+		{ "identifier": "disa::1110", "file": "1110_MAGE.SH" },
+		{ "identifier": "disa::1120", "file": "1120_CLERIC_MALE.SH" },
+		{ "identifier": "disa::1130", "file": "1130_CLERIC_FEMALE.SH" },
+		{ "identifier": "disa::1140", "file": "1140_SCOUT.SH" },
+		{ "identifier": "disa::1150", "file": "1150_RECRUIT.SH" },
+		{ "identifier": "disa::1160", "file": "1160_ANGEL.SH" },
+		{ "identifier": "disa::1170", "file": "1170_ROGUE.SH" },
+		{ "identifier": "disa::2000", "file": "2000_HOBBIT.SH" },
+		{ "identifier": "disa::2010", "file": "2010_GHOST.SH" },
+		{ "identifier": "disa::2020", "file": "2020_GOLEM.SH" },
+		{ "identifier": "disa::2030", "file": "2030_MANEATER.SH" },
+		{ "identifier": "disa::2040", "file": "2040_IMP.SH" },
+		{ "identifier": "disa::2050", "file": "2050_KILLERARMOR.SH" },
+		{ "identifier": "disa::2060", "file": "2060_PUMPKIN.SH" },
+		{ "identifier": "disa::2070", "file": "2070_GARGOYLE.SH" },
+		{ "identifier": "disa::2080", "file": "2080_NIGHTMARE.SH" },
+		{ "identifier": "disa::2090", "file": "2090_SERPENT.SH" },
+		{ "identifier": "disa::2100", "file": "2100_CYCLOPS.SH" },
+		{ "identifier": "disa::2110", "file": "2110_DRAGON.SH" },
+		{ "identifier": "disa::2120", "file": "2120_ZOMBIE.SH" },
+		{ "identifier": "disa::2130", "file": "2130_BRUTE.SH" },
+		{ "identifier": "disa::2150", "file": "2150_MANTICORE.SH" },
+		{ "identifier": "disa::2160", "file": "2160_EMPUSA.SH" },
+		{ "identifier": "disa::2170", "file": "2170_NEKOMATA.SH" },
+		{ "identifier": "disa::2180", "file": "2180_VAMPIRE.SH" },
+		{ "identifier": "disa::2190", "file": "2190_EFREET.SH" },
+		{ "identifier": "disa::2210", "file": "2210_PRINNY.SH" },
+		{ "identifier": "disa::3600", "file": "3600_FILE.SH" }
+	  ]
 }
 ```
