@@ -48,7 +48,7 @@ The json file is where you declare all the resources and define new characters. 
 | └── ... |      | The other values mirror the data table `CHAR_E.DAT`.      |
 
 > [!WARNING] 
-> Note all file names are case sensitive!
+> All file names are case sensitive! The name in the json and in zip must be fully identical!
 
 ## Override original sprite
 
