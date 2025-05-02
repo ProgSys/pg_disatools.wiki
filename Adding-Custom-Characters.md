@@ -3,7 +3,7 @@
 https://www.dropbox.com/scl/fi/ovzpj1f8vxkokdfjc3d2s/Disgaea-Tools-v1.0.3-alpha-prerelease.zip?rlkey=zf5z5zqzyjkqytimtju0ievz6&dl=0
 
 > [!WARNING] 
-> It is strongly recommended to create a backup of your save files! As they are modified by my tool to contain extra metadata.
+> It is strongly recommended to create a backup of your save files! As they are modified by my tool to contain extra [metadata](#savefiles).
 
 ## Known-Problems
 
