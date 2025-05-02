@@ -34,8 +34,8 @@ The json file is where you declare all the resources and define new characters. 
 | └── file       | Yes      | Filename to sprite, located inside "sprites" folder             |
 | **faces**      |          | List of custom portrait definitions                             |
 | ├── identifier | Yes      | An unique identifier. Can be used to override original portraits.                                                           |
-| ├── fileHD     | Yes*     | Filename to tx2, located inside "img" folder                                                                  |
-| └── fileSD     | Yes*     | Filename to tx2, located inside "img" folder                                                                 |
+| ├── fileHD     | Yes*[^1]     | Filename to tx2, located inside "img" folder                                                                  |
+| └── fileSD     | Yes*[^1]     | Filename to tx2, located inside "img" folder                                                                 |
 | c**haracters** |          | List of custom Character definitions      |
 | ├── identifier | Yes      | An unique identifier.      |
 | ├── spriteIdentifier | Yes      | Reference to a defined sprite identifier.      |
@@ -46,6 +46,9 @@ The json file is where you declare all the resources and define new characters. 
 | ├── name | Yes     | The name of the character. Number of characters is limited      |
 | ├── title | Yes     | The title/class of the character. Number of characters is limited      |
 | └── ... |      | The other values mirror the data table `CHAR_E.DAT`.      |
+[^1]: Only one is required
+
+Note all file names are case sensitive!
 
 ## Override original sprite
 
