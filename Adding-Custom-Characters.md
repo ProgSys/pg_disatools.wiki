@@ -65,7 +65,7 @@ Alternatively it is possible to create custom scripts to give the player a new c
 
 ## Savefiles
 
-Save files with custom characters are modified by adding extra information (metadata) at the end. This metadata is used to convert the game's fixed number-based character IDs into more flexible string-based IDs. Since this data is just added to the end of the file, unmodded versions can load the game, however they will crash trying to reference the unknown numerical IDs. The Modded version should fallback to a Prinny when it fails to find a character. 
+Save files with custom characters are modified by adding extra information (metadata) at the end. This metadata is used to convert the game's fixed number-based character IDs into more flexible string-based IDs. Since this data is just added to the end of the file, unmodded versions can load the savefile, however they will crash trying to reference the unknown numerical IDs. The Modded version should fallback to a Prinny when it fails to find a character. 
 
 ## Example Json
 
