@@ -22,11 +22,11 @@ To create a new character you need to create a .zip file inside `mod\CustomChara
 | img            | Folder with custom images, like portraits (*.TX2) |
 
 
-The json file is where you declare all the resources and define new characters. 
+The json file is where you declare all the resources and define new characters. You can find a full [example](example-json) below.
 
 ## Example Json
 
-```
+```json
 {
 	"name": "My Amazing Character Mod",
 	"author": "My Name",
