@@ -2,6 +2,9 @@
 
 https://www.dropbox.com/scl/fi/ovzpj1f8vxkokdfjc3d2s/Disgaea-Tools-v1.0.3-alpha-prerelease.zip?rlkey=zf5z5zqzyjkqytimtju0ievz6&dl=0
 
+> [!WARNING] 
+> It is strongly recommended to create a backup of your save files! As they are modified by my tool to contain extra metadata.
+
 ## Known-Problems
 
 * Pretty-Prinny will crash the game
@@ -54,6 +57,15 @@ The json file is where you declare all the resources and define new characters. 
 
 If you just want to override existing sprites, to create an HD mod for example, then you can simply use the numerical game identifier `disa::<id of sprite>`. For example `disa::2210` will override the Prinny sprite. The numerical id can be found inside `ANM` files. 
 The same also works with portraits (faces).
+
+## Recruitment
+
+Custom characters can be recruited like normal character in a new sub menu inside the Dark Assembly, if 'isRecruitable' is true.
+Alternatively it is possible to create custom scripts to give the player a new character, like when a map was finished. However that topic is not very researched.
+
+## Savefiles
+
+Save files that contain custom characters are modified to have additional metadata at the end. This is needed to remap the static numerical identifiers that the game uses to the more generic string identifier.
 
 ## Example Json
 
