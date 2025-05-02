@@ -46,6 +46,7 @@ The json file is where you declare all the resources and define new characters. 
 | ├── name | Yes     | The name of the character. Number of characters is limited      |
 | ├── title | Yes     | The title/class of the character. Number of characters is limited      |
 | └── ... |      | The other values mirror the data table `CHAR_E.DAT`.      |
+
 [^1]: Only one is required
 
 Note all file names are case sensitive!
