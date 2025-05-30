@@ -74,6 +74,7 @@ Save files with custom characters are modified by adding extra information (meta
 
 ```json
 {
+        "id": "c38a0f9c-f1fa-4e09-b620-41dbb0708f9c",
 	"name": "My Amazing Character Mod",
 	"author": "My Name",
 	"description": "Elum Epsum texto maxo",
@@ -165,6 +166,7 @@ Save files with custom characters are modified by adding extra information (meta
 
 ```json
 {
+        "id": "665634ea-ccd3-4fea-9714-d4ff68d030ef",
 	"name": "HD Sprites",
 	"author": "My Name",
 	"description": "HD Sprites",
