@@ -29,6 +29,7 @@ The json file is where you declare all the resources and define new characters. 
 
 | Field          | Required | Description                                                     |
 |----------------|----------|-----------------------------------------------------------------|
+| id             | Yes      | A unique UUID                                                   |
 | name           | Yes      | Name of the character mod                                       |
 | author         |          | Name of mod creator                                             |
 | description    |          | Mod description                                                 |
