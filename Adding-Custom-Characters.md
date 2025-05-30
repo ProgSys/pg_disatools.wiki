@@ -31,8 +31,9 @@ The json file is where you declare all the resources and define new characters. 
 |----------------|----------|-----------------------------------------------------------------|
 | id             | Yes      | A unique UUID                                                   |
 | name           | Yes      | Name of the character mod                                       |
-| author         |          | Name of mod creator                                             |
-| description    |          | Mod description                                                 |
+| author         | Advised  | Name of mod creator                                             |
+| description    | Advised  | Mod description                                                 |
+| previewImage   | Advised  | Filename to png used as thumbnail, located inside "img" folder  |
 | **sprites**    |          | List of custom Sprites definitions                              |
 | ├── identifier | Yes      | An unique identifier. Can be used to [override original sprites](#override-original-sprite). |
 | └── file       | Yes      | Filename to sprite, located inside "sprites" folder             |
