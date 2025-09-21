@@ -141,7 +141,7 @@ struct mpdfileTile {
   std::array<char, 2> sideS; //South bottom points, are usualy 0 if side face is hidden or starts from ground
   std::array<char, 2> sideW; //West bottom points, are usualy 0 if side face is hidden or starts from ground
   unsigned char  unk2[4];      // TBD 
-  unsigned char  visible;
+  unsigned char  visibleFlags; //default 0
   char  x, z; //position of tile
   unsigned char  unk4, unk5, unk6, unk7;
   unsigned char  mobility;     // 0 = Unlimited, 1 = Fly only, 2 = Impassable
