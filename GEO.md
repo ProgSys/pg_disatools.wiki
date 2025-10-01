@@ -193,5 +193,6 @@ Note that `totalSize` is an unsigned short, which is used to jump to the next te
 
 In Blender the scale to fit a default cube exactly in a tile is 6 (Dimension 12):
 <img width="732" height="544" alt="image" src="https://github.com/user-attachments/assets/af185354-00ba-4c87-9a46-6df8066d604e" />
+
 There is no need for an offset, the origin of the geometry is place at the center of a tile.
 
