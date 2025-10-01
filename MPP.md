@@ -26,7 +26,7 @@ Each offset is a uInt (4 bytes).
 
 The number of offsets depends on whether normal maps are included:
 ```c++
-   total_file_count = number_of_textures * (has_normals? 2: 1) + number_of_models
+   int total_file_count = number_of_textures * (has_normals? 2: 1) + number_of_models
 ```
 
 ### Files
