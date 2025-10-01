@@ -189,4 +189,9 @@ throw "No idea what it is!?";
 ```
 Note that `totalSize` is an unsigned short, which is used to jump to the next texture inside the list. This limits the size of any texture to 65,535 bytes, except for the last texture, which can be of any size :P
 
+# Blender scaling
+
+In Blender the scale to fit a default cube exactly in a tile is 6 (Dimension 12):
+<img width="732" height="544" alt="image" src="https://github.com/user-attachments/assets/af185354-00ba-4c87-9a46-6df8066d604e" />
+
 
