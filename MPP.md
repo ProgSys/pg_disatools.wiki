@@ -1,7 +1,16 @@
-MPP is a file container holding textures ([.TX2](Textures)) and models (.GEO). Each map (.MPD) in Disgaea has two corresponding MPP files, one containing the original assets and one the upgraded HD textures (there filename ends with "NEW").
+An MPP file is a simple container format. It only stores textures ([.TX2](Textures)) and models (.GEO) that are used by map (.MPD) files.
+
+There are two versions of MPP files:
+* Without normal maps
+* With normal maps (marked by a flag in the header)
+
+The last variant is generally only used by the containers that store the upgraded HD textures (there filename ends with "NEW").
 
 ## File structure
 
+All data is stored back-to-back (no padding or gaps).
+
+### Header
 | Type        | Size   | Description                          |
 |-------------|--------|--------------------------------------|
 | **uShort**  | 2 byte | Number of textures                   |
@@ -10,15 +19,22 @@ MPP is a file container holding textures ([.TX2](Textures)) and models (.GEO). E
 | **uShort**  | 2 byte | Unknown                              |
 | **uInt**    | 4 byte | Total size                           |
 
-If "has normals" is none zero (true), then each texture has a corresponding normal texture. This means the number of normals is same as number of textures. Only the HD textures have normal maps.
+### Address List
 
-The header is followed by an address list, containing the starting offsets of each file.
-Each offset is a **uInt** (4 byte) and the number of offsets can be easily calculated:
+After the header comes a list of file offsets.
+Each offset is a uInt (4 bytes).
+
+The number of offsets depends on whether normal maps are included:
 ```
-if(has_normals)
-   return number_of_textures * 2 + number_of_models
-else
-   return number_of_textures + number_of_models
+   total_file_count = number_of_textures * (has_normals? 2: 1) + number_of_models
 ```
-The files are packed with no gaps, so to get the file size you need to calculate the difference between the offsets.
+
+### Files
+
+Files are packed directly after one another. To calculate a file’s size, subtract its offset from the next one.
+
+There are no filenames stored in the container. The game expects the files in a fixed order:
+* Color textures (always first)
+* Normal maps (only if the header flag is set; count matches color textures)
+* Models
 
