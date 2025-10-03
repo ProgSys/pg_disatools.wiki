@@ -232,7 +232,7 @@ Example Laharl's Base Hp stat from CHAR_E.DAT is 18. So his initial HP stat when
 ```c++
   (([0-6] + 47) * 18 * (10 + 1)) / 100 = [93, 95, 97, 99, 100, 102, 104]
 ```
-The HP value then is scaled with the level up to a maximum of 400%:
+The HP value then is scaled with the level up to a maximum of 400% (FUN_004db610):
 ```c++
 unsigned long long scaleHP = level <= 34 ? 3 * (level-1) : (level + 65);
 scaleHP = min(100 + scaleHP, 400); //max 400%
