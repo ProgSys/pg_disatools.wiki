@@ -210,6 +210,14 @@ struct mpdfileActor
   char  unk[26];     // TBD stat modifiers?
 };
 ``` 
+### Ai
+
+There are in total 4 known AI modes:
+0. **Disabled:** Ai will do nothing
+1. **Guard:** Will stay in position until enemy is in range or attacked
+2. **Attack:** Will actively advance towards the enemy to attack 
+3. **Hold ground:** Will never move only attack the enemy if in range
+
 ### Items
 
 Each actor can carry up to 4 items, stored as an array of item IDs. The first item in this array must always be a weapon, with its ID taken from the list in **MITEM.DAT**. However, not all items are compatible with all actors: for instance, monsters can only use weapons designated for monsters. Using incompatible items will cause the game to break (it plays wrong animations causing a softlock).
