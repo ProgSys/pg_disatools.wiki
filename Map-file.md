@@ -203,14 +203,21 @@ struct mpdfileActor
   unsigned char  appearance;  // 0 = Appear Normal, 1 = Absent 2nd, 2 = Appear 2nd
   unsigned char  unk7;
   unsigned short geo_effect;  // Only used for geosymbols, val%10 = color, val/10 = effect
-  unsigned short unk8;
-  unsigned short magic[4];
-  char  unk[30];     // TBD stat modifiers?
+  unsigned char weapon_mastery_multiplier; // Multiplies all weapon masteries and unlocks all relevant skills 
+  unsigned char unk8;
+  unsigned short magic[4]; // None weapon related magic spells
+  unsigned char magic_level[4];
+  char  unk[26];     // TBD stat modifiers?
 };
 ``` 
 ### Items
 
 Each actor can carry up to 4 items, stored as an array of item IDs. The first item in this array must always be a weapon, with its ID taken from the list in **MITEM.DAT**. However, not all items are compatible with all actors: for instance, monsters can only use weapons designated for monsters. Using incompatible items will cause the game to break (it plays wrong animations causing a softlock).
+
+### Magic
+
+Each actor can have up to 4 extra magic spells, stored as an array of item IDs followed by an array of there levels. The IDs are taken from **MAGIC.DAT**.
+The game will automatically assign spells to an actor (in a semi-random way) based on the actor’s class, type, and level. So these are additional magic spells to further customize an actor. You can not assign weapon related skills as those are determined by the weapon mastery.
 
 ### Geo effect
 
