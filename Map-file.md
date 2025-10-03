@@ -216,7 +216,7 @@ There are four known AI modes:
 * 0 – **Disabled**: The AI is disabled and will take no action.
 * 1 – **Guard**: The AI holds its position, engaging only if attacked or if an enemy enters its range.
 * 2 – **Attack**: The AI actively advances toward enemies to brutally fight.
-* 3 – **Hold Ground**: The AI remains stationary, attacking only enemies that come within range.
+* 3 – **Hold Ground**: The AI remains stationary, attacking only enemies that come within weapon range.
 
 ### Items
 
