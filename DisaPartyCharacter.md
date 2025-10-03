@@ -234,7 +234,7 @@ Example Laharl's Base Hp stat from CHAR_E.DAT is 18. So his initial HP stat when
 ```
 The HP value then is scaled with the level up to a maximum of 400% (FUN_004db610):
 ```c++
-unsigned long long scaleHP = level <= 34 ? 3 * (level-1) : (level + 65);
+unsigned long long scaleHP = level <= 34 ? 3 * (level - 1) : (level + 65);
 scaleHP = min(100 + scaleHP, 400); //max 400%
 HP_out = (HP0 * scaleHP)  / 100;
 ```
@@ -242,12 +242,12 @@ HP_out = (HP0 * scaleHP)  / 100;
 ## Random number generator
 
 The random number generator is very simple:
-```
+```c++
 unsigned long long getRandomeNumber() {
-static unsigned long long seed;
-seed *= 877;
-seed += 57377;
-return seed;
+   static unsigned long long seed;
+   seed *= 877;
+   seed += 57377;
+   return seed;
 }
 ```
 
