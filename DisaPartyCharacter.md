@@ -225,12 +225,18 @@ However this is not all, each character then also has a scaling factor defined i
 Stats (HP, SP, Atk, Def, Int, Spd, Hit, Res) computation for a unit loaded into a level (FUN_004dafc0) is done in two steps. First the base stats are computed, then they are further modified.
 
 Base stats are computed by this formula:
-```
+```c++
 unsigned int stat = ((semiRandomeNumber % 7 + 47) * baseStat * (level + 1)) / 100
 ```
 Example Laharl's Base Hp stat from CHAR_E.DAT is 18. So his initial HP stat when he is level 10 and any random number would be:
-```
+```c++
   (([0-6] + 47) * 18 * (10 + 1)) / 100 = [93, 95, 97, 99, 100, 102, 104]
+```
+The HP value then is scaled with the level up to a maximum of 400%:
+```c++
+unsigned long long scaleHP = level <= 34 ? 3 * (level-1) : (level + 65);
+scaleHP = min(100 + scaleHP, 400); //max 400%
+HP_out = (HP0 * scaleHP)  / 100;
 ```
 
 ## Random number generator
