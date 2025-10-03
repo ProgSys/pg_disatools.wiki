@@ -219,6 +219,32 @@ This code is not 100% as original as the for loop actually starts at '-1' result
 
 However this is not all, each character then also has a scaling factor defined in "CHAR.DAT", which is used multiply each value in the look up table.
 
+## Stat computation
+
+Stats (HP, SP, Atk, Def, Int, Spd, Hit, Res) computation for a unit loaded into a level (FUN_004dafc0) is done in two steps. First the base stats are computed, then they are further modified.
+
+Base stats are computed by this formula:
+```
+unsigned int stat = ((semiRandomeNumber % 7 + 47) * baseStat * (level + 1)) / 100
+```
+Example Laharl's Base Hp stat from CHAR_E.DAT is 18. So his initial HP stat when he is level 10 and any random number would be:
+```
+  (([0-6] + 47) * 18 * (10 + 1)) / 100 = [93, 95, 97, 99, 100, 102, 104]
+```
+
+## Random number generator
+
+The random number generator is very simple:
+```
+unsigned long long getRandomeNumber() {
+static unsigned long long seed;
+seed *= 877;
+seed += 57377;
+return seed;
+}
+```
+
+
 
  
 
