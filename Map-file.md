@@ -197,7 +197,8 @@ struct mpdfileActor
   char  rotation;    // -1 = W, 0 = N, 1 = E, 2 = S
   unsigned char  visible;
   unsigned char  ai;          // 0 = Disabled, 1 = Guard, 2 = Attack
-  unsigned char  unk5, unk6; //health multiplyer? speed?
+  unsigned char  health_multiplier; 
+  unsigned char  unk6; // speed?
   unsigned short items[4];
   unsigned char  appearance;  // 0 = Appear Normal, 1 = Absent 2nd, 2 = Appear 2nd
   unsigned char  unk7;
