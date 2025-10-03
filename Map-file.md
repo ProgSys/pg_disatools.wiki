@@ -212,11 +212,11 @@ struct mpdfileActor
 ``` 
 ### Ai
 
-There are in total 4 known AI modes:
-0. **Disabled:** Ai will do nothing
-1. **Guard:** Will stay in position until enemy is in range or attacked
-2. **Attack:** Will actively advance towards the enemy to attack 
-3. **Hold ground:** Will never move only attack the enemy if in range
+There are four known AI modes:
+* 0 – **Disabled**: The AI is disabled and will take no action.
+* 1 – **Guard**: The AI holds its position, engaging only if attacked or if an enemy enters its range.
+* 2 – **Attack**: The AI actively advances toward enemies to brutally fight.
+* 3 – **Hold Ground**: The AI remains stationary, attacking only enemies that come within range.
 
 ### Items
 
