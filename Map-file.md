@@ -238,9 +238,9 @@ The mapper then can control if an actor will spawn for a given difficulty by set
 This variable encodes two settings at once:
 * Division by 3 (/ 3) → defines the target difficulty value for comparison.
 * Modulo by 3 (% 3) → defines the comparison mode:
-** 0 → spawn **before** the target difficulty
-** 1 → spawn **at or after** the target difficulty
-** 2 → spawn **exactly** at the target difficulty
+> * 0 → spawn **before** the target difficulty
+> * 1 → spawn **at or after** the target difficulty
+> * 2 → spawn **exactly** at the target difficulty
 
 ```c++
 bool isCharacterAddedByDifficulty(int difficultySpawnRule, int difficulty){
