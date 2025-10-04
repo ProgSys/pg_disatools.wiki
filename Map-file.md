@@ -198,7 +198,7 @@ struct mpdfileActor
   unsigned char  visible;
   unsigned char  ai;          // 0 = Disabled, 1 = Guard, 2 = Attack
   unsigned char  health_multiplier; 
-  unsigned char  unk6; // speed?
+  unsigned char  unused; // speed? Could not find anywhere in decomp where it is used.
   unsigned short items[4];
   unsigned short difficulty_spawn_rule;  // 0 == Always Spawn, Difficulty: (x - 1) / 3, TestMode: (x - 1) % 3
   unsigned short geo_effect;  // Only used for geosymbols, val%10 = color, val/10 = effect
