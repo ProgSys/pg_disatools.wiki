@@ -200,8 +200,7 @@ struct mpdfileActor
   unsigned char  health_multiplier; 
   unsigned char  unk6; // speed?
   unsigned short items[4];
-  unsigned char  appearance;  // 0 = Appear Normal, 1 = Absent 2nd, 2 = Appear 2nd
-  unsigned char  unk7;
+  unsigned short difficultySpawnRule;  // 0 == Always Spawn, Difficulty: (x - 1) / 3, TestMode: (x - 1) % 3
   unsigned short geo_effect;  // Only used for geosymbols, val%10 = color, val/10 = effect
   unsigned char weapon_mastery_multiplier; // Multiplies all weapon masteries and unlocks all relevant skills 
   unsigned char unk8;
@@ -231,4 +230,29 @@ The game will automatically assign spells to an actor (in a semi-random way) bas
 
 Only used by Geo Symbols with id 2800 and is a compound number: Is structured so that the last digit determines the color (val % 10), while the remaining digits (from integer division by 10) specify the effect id. The effect descriptions are defined in **GE.DAT** and the colors follow binary counting.
 
+### Difficulty Spawn Rule
 
+The difficulty of the game can be modified depending on what bills the player passed. Doing so simply increases an internal difficultly counter by 1. 
+The mapper then can control if an actor will spawn for a given difficulty by setting the `difficultySpawnRule`.
+
+This variable encodes two settings at once:
+* Division by 3 (/ 3) → defines the target difficulty value for comparison.
+* Modulo by 3 (% 3) → defines the comparison mode:
+** 0 → spawn **before** the target difficulty
+** 1 → spawn **at or after** the target difficulty
+** 2 → spawn **exactly** at the target difficulty
+
+```c++
+bool isCharacterAddedByDifficulty(int difficultySpawnRule, int difficulty){
+	if (difficultySpawnRule <= 0) return true; //no setting, always added
+	const int difficultySelected = ((difficultySpawnRule - 1) / 3) + 1;
+	const int comparisonMode = (difficultySpawnRule - 1) % 3;
+
+	switch(comparisonMode){
+		case 0: return difficultySelected > difficulty;
+		case 1: return difficultySelected <= difficulty;
+		case 2: return difficultySelected == difficulty;
+	}
+	return false;
+}
+```
