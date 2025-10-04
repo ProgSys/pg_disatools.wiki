@@ -200,7 +200,7 @@ struct mpdfileActor
   unsigned char  health_multiplier; 
   unsigned char  unk6; // speed?
   unsigned short items[4];
-  unsigned short difficultySpawnRule;  // 0 == Always Spawn, Difficulty: (x - 1) / 3, TestMode: (x - 1) % 3
+  unsigned short difficulty_spawn_rule;  // 0 == Always Spawn, Difficulty: (x - 1) / 3, TestMode: (x - 1) % 3
   unsigned short geo_effect;  // Only used for geosymbols, val%10 = color, val/10 = effect
   unsigned char weapon_mastery_multiplier; // Multiplies all weapon masteries and unlocks all relevant skills 
   unsigned char unk8;
