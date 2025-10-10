@@ -47,6 +47,8 @@ The json file is where you declare all the resources and define new characters. 
 | ├── recruitGroupName | | Used to group characters into a row in the dark assembly (variance).<br>Characters with the same Group Name will share same row.      |
 | ├── name | Yes     | The name of the character. Number of characters is limited      |
 | ├── title | Yes     | The title/class of the character. Number of characters is limited      |
+| ├── skillIds | | IDs to special skills that the character can use. Found in `MAGIC.DAT`.    |
+| ├── skillLevels | | Level requirements when the skills are learned.  |
 | └── ... |      | The other values mirror the data table `CHAR_E.DAT`.      |
 
 > [!WARNING] 
@@ -147,7 +149,9 @@ If you want to add custom animations or general scrips that technically possible
 			"unknownValue0x7f": 0, 
 			"unknownValue0x81": 0, 
 			"unknownValue0x83": 10, 
-			"counter": 1
+			"counter": 1,
+			"skillIds": [1011, 1012],
+			"skillLevels": [10, 12]
 		},
 		{
 			"identifier" : "gaia2",
