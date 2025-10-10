@@ -15,8 +15,7 @@ https://www.dropbox.com/scl/fi/a5qd51gza48pluv6afi4g/Disa-Mod-Manager-V0.3.4-alp
 
 ## Requirements
 
-* Pre-Release Version
-* Run Map Editor setup at least once
+* Run Mod Manager or Map Editor setup at least once
 
 ## Adding a new character
 
