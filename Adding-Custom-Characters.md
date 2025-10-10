@@ -1,3 +1,5 @@
+You can define a new custom character or override the data of existing characters. This also makes it easy to create HD mods,  [see example blow](#xample-HD-mod).
+
 > [!WARNING] 
 > It is strongly recommended to create a backup of your save files! As they are modified by my tool to contain extra [metadata](#savefiles).
 
