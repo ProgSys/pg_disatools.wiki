@@ -47,8 +47,8 @@ The json file is where you declare all the resources and define new characters. 
 | ├── recruitGroupName | | Used to group characters into a row in the dark assembly (variance).<br>Characters with the same Group Name will share same row.      |
 | ├── name | Yes     | The name of the character. Number of characters is limited      |
 | ├── title | Yes     | The title/class of the character. Number of characters is limited      |
-| ├── skillIds | | IDs to special skills that the character can use. Found in `MAGIC.DAT`.    |
-| ├── skillLevels | | Level requirements when the skills are learned.  |
+| ├── skillIds | | IDs to special skills that the character can use. Found in `MAGIC.DAT`. Max 20.    |
+| ├── skillLevels | | Level requirements when the skills are learned. Max 20.   |
 | └── ... |      | The other values mirror the data table `CHAR_E.DAT`.      |
 
 > [!WARNING] 
