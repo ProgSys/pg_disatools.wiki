@@ -1,11 +1,3 @@
-**Right now only possible with the Pre-Release Version:**
-
-https://www.dropbox.com/scl/fi/kgcbvrg44npn3rt5bvf8m/Disgaea-Tools-v1.0.4-alpha-prerelease.zip?rlkey=p0qidyygox3njtjuc8p7v27db&dl=0
-
-**Pre-Release Version of Mod Manager:**
-
-https://www.dropbox.com/scl/fi/a5qd51gza48pluv6afi4g/Disa-Mod-Manager-V0.3.4-alpha.zip?rlkey=euxvfx1lfs0gmg7gdl7mjl3q0&dl=0
-
 > [!WARNING] 
 > It is strongly recommended to create a backup of your save files! As they are modified by my tool to contain extra [metadata](#savefiles).
 
