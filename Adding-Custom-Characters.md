@@ -10,6 +10,7 @@ You can define a new custom character or override the data of existing character
 ## Requirements
 
 * If you are missing Dll's then you might need to also install [Microsoft Visual C++ Redistributable 2022](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170) (Many games install it in the background so you may have it already)
+ * You need both X64 and X86 of the 2015–2022 Version
 * Run Mod Manager or Map Editor setup at least once
 
 ## Adding a new character
