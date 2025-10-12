@@ -268,7 +268,7 @@ For testing purposes, you can also add characters directly through the modding t
 1. Run the game in **Windowed Mode**.
 2. Press **F2** to open the terminal window.
 3. Type the following command: `ac:<identifier>,<level>`
-    * The [identifier](#Identifiers) the is the character you defined with the namespace of your mod.
+    * The [identifier](#Identifiers) of the character you defined including the namespace of your mod.
 
 Example: `ac:Test::Gaia,42` (Will add character Gaia with level 42)
 
