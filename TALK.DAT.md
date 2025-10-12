@@ -1,6 +1,6 @@
 TALK.DAT is a container that holds Talk scripts, which are to the most part a linear scripting language designed for in-game conversations and menu options.
 
-It is located at SUBDATA.DAT->START.DAT, START.DAT (needs to be [decompressed first](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Laharl%20blink%20tutorial/extract%20Laharl.png)).
+It is located at `SUBDATA.DAT->START.DAT`. `START.DAT` (needs to be [decompressed first](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Laharl%20blink%20tutorial/extract%20Laharl.png)).
 
 Original work has been done by **Krisan Thyme** by his [Toolpack](https://steamcommunity.com/app/405900/discussions/4/371918937281416805/).
 
