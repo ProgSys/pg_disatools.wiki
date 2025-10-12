@@ -33,6 +33,7 @@ The json file is where you declare all the resources and define new characters. 
 | author         | Advised  | Name of mod creator                                             |
 | description    | Advised  | Mod description                                                 |
 | previewImage   | Advised  | Filename to png used as thumbnail, located inside "img" folder  |
+| namesspace  | | **Must be unique!!!** By default the name of your zip. No special characters or spaces.  |
 | **sprites**    |          | List of custom Sprites definitions                              |
 | ├── identifier | Yes      | An unique identifier. Can be used to [override original sprites](#override-original-sprite). |
 | └── file       | Yes      | Filename to sprite, located inside "sprites" folder             |
@@ -75,6 +76,30 @@ The json file is where you declare all the resources and define new characters. 
 
 > [!WARNING] 
 > All file names are case sensitive! The name in the json and in zip must be fully identical!
+
+# Identifiers
+
+The game uses numerical values as its identifier. The issue with those is that they are not particular unique, specifically if custom content is added. As then every content creator would need to coordinate between each other so they don't use the same numerical id.
+To solve this the modding tools implement a **string-based identifier**. These identifiers **must not contain spaces or special characters**.
+
+This string based identifier consists out of two parts a **namespace** and the **name**, separated by a `::`. By default, the namespace is the name of the mod’s .zip file, but it can be overridden in the mod’s JSON definition. Each mod should have a **unique** namespace to avoid conflicts.
+
+The only time namespaces can overlap is when one mod is intentionally modifying another mod’s files. In that case, the modifying mod should load after the one it targets. 
+
+The default namespace of the game is `disa`. For example `disa::1` is the identifier of Laharl's character and sprite.
+
+In your own JSON definition you don't need to explicitly write the namespace, its implicitly added if not present.
+
+## Mod Id
+
+Each mod also has a Mod ID, which is a unique UUID.
+This ID is used to track the mod in **save files** and **load order**.
+
+Make sure to [generate a new UUID](https://www.uuidgenerator.net/) for your mod and keep it consistent across compatible versions.   
+
+# Sprites
+
+A list of new sprites that will be injected into the game. Can be used to override existing sprites. 
 
 ## Override original sprite
 
