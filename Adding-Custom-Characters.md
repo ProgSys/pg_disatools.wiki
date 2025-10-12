@@ -52,8 +52,8 @@ The json file is where you declare all the resources and define new characters. 
 | ├── [e](#element) | |  Element |
 | ├── [st](#spell-type) | |  Spell Type|
 | ├── [wt2](#weapon-type) | |  Mirrors other WT, for some reason... |
-| ├── rg| |  Range |
-| ├── [pat](#pattern)| |  Attack pattern (grid pattern) |
+| ├── [rg](#range-and-pattern)| |  Range |
+| ├── [pat](#range-and-pattern)| |  How the skill/magic is cast and it's attack pattern (grid pattern) |
 | ├── up| |  Height |
 | ├── dn| |  Height |
 | ├── [effect](#effects)| |  Array of 5 numbers. What kind of effects will the skill/magic apply. |
@@ -211,10 +211,16 @@ Possible known values are:
 |5 | Buff    |
 |6 | Debuff  |
 
-## Pattern
+## Range and Pattern 
 
-Determines the attack or effect pattern (grid shape) of the skill or magic.
-Refer google spreadsheet for all available options.
+Determines how the spell/skill is cast and pattern (grid shape) of it.
+
+There are two types: 
+* **Range based patterns** - Used for spells. The player can cast it anywhere in range. The range is determined by the 'rg' field. In all the images the range was set to 3.
+* **Positional patterns** - Used mainly for weapons. The skill will be cast from the units position. The player can only choose its orientation. Range has no effect on it.
+
+[Image of all known pattern IDs.](https://www.dropbox.com/scl/fi/z4c9xyrzhv1ordz3a55ft/patterns.png?rlkey=wj1y32n4c0pv7ttr37eyqyux1&e=1&dl=0)
+(Use zoom to have a better look)
 
 ## Effects
 
