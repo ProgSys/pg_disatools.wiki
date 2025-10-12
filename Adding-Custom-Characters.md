@@ -370,13 +370,17 @@ You can define up to 20 special skills the character can use by specifying `skil
 
 You also should define the level when the skill is learned.
 
+By default skills will have no animation.
+
+## Custom Scripts
+
+If you want to add custom animations or general scrips that technically possible too, but a bit more tricky. Mostly as the scripting language is not jet fully understood. Its better if you open a Issue ticket for that.
+
+Be prepared to use a hex editor.
+
 # Savefiles
 
 Save files with custom characters are modified by adding extra information (metadata) at the end. This metadata is used to convert the game's fixed number-based character IDs into more flexible string-based IDs. Since this data is just added to the end of the file, unmodded versions can load the savefile, however they will crash trying to reference the unknown numerical IDs. The Modded version should fallback to a Prinny when it fails to find a character. 
-
-# Custom Scripts
-
-If you want to add custom animations or general scrips that technically possible too, but a bit more tricky. Mostly as the scripting language is not jet fully understood. Its better if you open a Issue ticket for that.
 
 ## Example Json
 
