@@ -57,7 +57,7 @@ The json file is where you declare all the resources and define new characters. 
 | ├── dn| |  Height |
 | ├── effect| |  Array of 5 numbers. Unsure what they do. |
 | └── effectPrams| |  Array of 5 numbers. Unsure what they do. |
-| **characters** |          | List of custom Character definitions      |
+| **characters** |          | List of custom Character definitions. Most fields mirror `CHAR_E.DAT`.     |
 | ├── identifier | Yes      | An unique identifier.      |
 | ├── spriteIdentifier | Yes      | Reference to a defined sprite identifier.      |
 | ├── faceIdentifier | Yes      | Reference to a defined face (portrait) identifier.      |
@@ -100,93 +100,138 @@ If you want to add custom animations or general scrips that technically possible
 
 ```json
 {
-        "id": "c38a0f9c-f1fa-4e09-b620-41dbb0708f9c",
-	"name": "My Amazing Character Mod",
-	"author": "My Name",
-	"description": "Elum Epsum texto maxo",
-	
-	"sprites": [
-		{
-			"identifier" : "gaiaSprite",
-			"file" : "GAIA.sh"
-		}
-	],
-	"faces": [
-		{
-			"identifier" : "gaiaFace",
-			"fileHD" : "GAIAFace.tx2"
-		}
-	],
-	
-	"characters": [
-		{
-			"identifier" : "gaia",
-			"spriteIdentifier": "gaiaSprite",
-			"faceIdentifier": "gaiaFace",
-			"recruitGroupName": "gaia",
-			
-			"name": "Gaia",
-			"title": "Lovebringer",
-			"type": 3,
-			"unknownValue0x3d": 1,
-			"gender": 2,
-			"unknownValue0x40": 3,
-			"paletteIndex": 0,
-			"learnSpeed": 12,
-			"jumpPower": 20,
-			"weaponMasteryBaseStats": [15,15,20,15,10,20,15,0],
-			"stats": {
-				"hp": 10,
-				"sp":10,
-				"attack":10,
-				"defence":10,
-				"intelligence":10,
-				"speed":10,
-				"hit":10,
-				"resistence":10
-			},
-			
-			"immunity":0,  
-			"unknownValue0x58":100, 
-			"unknownValue0x60":20, 
-			"throwingRange":5, 
-			"helpID": 2,
-			"baseStats": {
-				"hp": 16,
-				"sp": 10,
-				"attack":11,
-				"defence":7,
-				"intelligence":10,
-				"speed":12,
-				"hit":11,
-				"resistence":10
-			},
-			"movement": 6, 
-			"movementType": 0, 
-			"experienceScale": 5,
-			"unknownValue0x77": 1,
-			"unknownValue0x79": 10, 
-			"unknownValue0x7b": 10, 
-			"unknownValue0x7d": 10, 
-			"unknownValue0x7f": 0, 
-			"unknownValue0x81": 0, 
-			"unknownValue0x83": 10, 
-			"counter": 1,
-			"skillIds": [1011, 1012],
-			"skillLevels": [10, 12]
-		},
-		{
-			"identifier" : "gaia2",
-			"deriveFrom": "gaia",
-			"spriteIdentifier": "gaiaSprite",
-			"faceIdentifier": "gaiaFace",
-			"recruitGroupName": "gaia",
-			
-			"name": "Gaia 2",
-			"paletteIndex": 1
-		}
-	
-	]
+    "id": "c38a0f9c-f1fa-4e09-b620-41dbb0708f9c",
+    "name": "My Amazing Character Mod",
+    "author": "My Name",
+    "description": "Elum Epsum texto maxo",
+    "sprites": [
+        {
+            "identifier": "gaiaSprite",
+            "file": "GAIA.SH"
+        }
+    ],
+    "faces": [
+        {
+            "identifier": "gaiaFace",
+            "fileSD": "GAIAFace_SD.TX2",
+            "fileHD": "GAIAFace_HD.TX2"
+        }
+    ],
+    "magic": [
+        {
+            "identifier": "gaiaSpell01",
+            "name": "My Spell",
+            "description": "<staff>My special spell.",
+            "level": 0,
+            "pow": 50,
+            "sp": 40,
+            "wt": 0,
+            "e": 0,
+            "st": 3,
+            "wt2": 0,
+            "rg": 0,
+            "pat": 60,
+            "up": 12,
+            "dn": 12,
+            "effect": [
+                1,
+                25,
+                0,
+                0,
+                0
+            ],
+            "effectPrams": [
+                2,
+                5,
+                0,
+                0,
+                0,
+                0
+            ]
+        }
+    ],
+    "characters": [
+        {
+            "identifier": "gaia",
+            "spriteIdentifier": "gaiaSprite",
+            "faceIdentifier": "gaiaFace",
+            "recruitGroupName": "gaia",
+            "name": "Gaia",
+            "title": "Lovebringer",
+            "type": 3,
+            "unknownValue0x3d": 1,
+            "gender": 2,
+            "unknownValue0x40": 3,
+            "paletteIndex": 0,
+            "learnSpeed": 12,
+            "jumpPower": 20,
+            "weaponMasteryBaseStats": [
+                15,
+                15,
+                20,
+                15,
+                10,
+                20,
+                15,
+                0
+            ],
+            "stats": {
+                "hp": 10,
+                "sp": 10,
+                "attack": 10,
+                "defence": 10,
+                "intelligence": 10,
+                "speed": 10,
+                "hit": 10,
+                "resistence": 10
+            },
+            "immunity": 0,
+            "unknownValue0x58": 100,
+            "unknownValue0x60": 20,
+            "throwingRange": 5,
+            "helpID": 2,
+            "baseStats": {
+                "hp": 16,
+                "sp": 10,
+                "attack": 11,
+                "defence": 7,
+                "intelligence": 10,
+                "speed": 12,
+                "hit": 11,
+                "resistence": 10
+            },
+            "movement": 6,
+            "movementType": 0,
+            "experienceScale": 5,
+            "unknownValue0x77": 1,
+            "unknownValue0x79": 10,
+            "unknownValue0x7b": 10,
+            "unknownValue0x7d": 10,
+            "unknownValue0x7f": 0,
+            "unknownValue0x81": 0,
+            "unknownValue0x83": 10,
+            "counter": 1,
+            "skills": [
+                {
+                    "identifier": "Disa::1012",
+                    "level": 10
+                },
+                {
+                    "identifier": "gaiaSpell01",
+                    "level": 20
+                }
+            ]
+        },
+        {
+            "identifier": "gaia2",
+            "deriveFrom": "gaia",
+            "spriteIdentifier": "gaiaSprite",
+            "faceIdentifier": "gaiaFace",
+            "recruitGroupName": "gaia",
+            "name": "Gaia 2",
+            "paletteIndex": 1
+        }
+    ]
 }
 ```
 
