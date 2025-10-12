@@ -28,38 +28,38 @@ The json file is where you declare all the resources and define new characters. 
 
 | Field          | Required | Description                                                     |
 |----------------|----------|-----------------------------------------------------------------|
-| id             | Yes      | A unique UUID                                                   |
+| [id](#mod-id)  | Yes      | A unique UUID                                                   |
 | name           | Yes      | Name of the character mod                                       |
 | author         | Advised  | Name of mod creator                                             |
 | description    | Advised  | Mod description                                                 |
 | previewImage   | Advised  | Filename to png used as thumbnail, located inside "img" folder  |
 | [namesspace](#identifiers)  | | **Must be unique!!!** By default the name of your zip. No special characters or spaces.  |
 | **sprites**    |          | List of custom Sprites definitions                              |
-| ├── identifier | Yes      | An unique identifier. Can be used to [override original sprites](#override-original-sprite). |
+| ├── [identifier](#identifiers) | Yes      | An unique identifier. Can be used to [override original sprites](#override-original-sprite). |
 | └── file       | Yes      | Filename to sprite, located inside "sprites" folder             |
 | **faces**      |          | List of custom portrait definitions                             |
-| ├── identifier | Yes      | An unique identifier. Can be used to [override original sprites](#override-original-sprite).                                                         |
+| ├── [identifier](#identifiers)| Yes      | An unique identifier. Can be used to [override original sprites](#override-original-sprite).                                                         |
 | ├── fileHD     | Yes*     | Filename to tx2, located inside "img" folder                                                                  |
 | └── fileSD     | Yes*     | Filename to tx2, located inside "img" folder                                                                 |
 | **magic**      |          | List of custom magic definitions, values mirror 'MAGIC.DAT'                             |
-| ├── identifier | Yes      | An unique identifier.  |
+| ├── [identifier](#identifiers)| Yes      | An unique identifier.  |
 | ├── name | Yes      | Name for the skill/magic.  Number of characters is limited  |
-| ├── description | Advised  | Description for the skill/magic. Has special parsing to add icons! Number of characters is limited  |
+| ├── [description](#description-field) | Advised  | Description for the skill/magic. Has special parsing to add icons! Number of characters is limited  |
 | ├── level | |  Min. weapon skill level. (Only if learned via weapon) |
 | ├── pow | |  Power-damage is based on this |
 | ├── sp | |  Base cost |
-| ├── wt | |  Weapon Type |
-| ├── e | |  Element |
-| ├── st | |  Spell Type|
-| ├── wt2 | |  Mirrors other WT, for some reason... |
+| ├── [wt](#weapon-type) | |  Weapon Type |
+| ├── [e](#element) | |  Element |
+| ├── [st](#spell-type) | |  Spell Type|
+| ├── [wt2](#weapon-type) | |  Mirrors other WT, for some reason... |
 | ├── rg| |  Range |
-| ├── pat| |  Attack pattern (grid pattern) |
+| ├── [pat](#pattern)| |  Attack pattern (grid pattern) |
 | ├── up| |  Height |
 | ├── dn| |  Height |
-| ├── effect| |  Array of 5 numbers. What kind of effects will the skill/magic apply. |
-| └── effectPrams| |  Array of 5 numbers. Unsure what they do. |
+| ├── [effect](#effects)| |  Array of 5 numbers. What kind of effects will the skill/magic apply. |
+| └── [effectPrams](#effects)| |  Array of 5 numbers. Unsure what they do. |
 | **characters** |          | List of custom Character definitions. Most fields mirror `CHAR_E.DAT`.     |
-| ├── identifier | Yes      | An unique identifier.      |
+| ├── [identifier](#identifiers)| Yes      | An unique identifier.      |
 | ├── spriteIdentifier | Yes      | Reference to a defined sprite identifier.      |
 | ├── faceIdentifier | Yes      | Reference to a defined face (portrait) identifier.      |
 | ├── deriveFrom | | Can be defined to inherit settings from a **previously** defined character. <br>Useful if you just want to change a few stats or color table.     |
@@ -157,6 +157,19 @@ Possible known values are:
 |2 | Wind|
 |3 | Ice |
 |4 | Star|
+
+## Spell Type
+
+Specifies which spell type the skill or magic has.
+
+Possible known values are:
+|Value | Element|
+|------|------|
+|2 | Melee   |
+|3 | Magic   |
+|4 | Heal    |
+|5 | Buff    |
+|6 | Debuff  |
 
 ## Pattern
 
