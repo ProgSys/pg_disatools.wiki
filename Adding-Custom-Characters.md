@@ -64,18 +64,18 @@ The json file is where you declare all the resources and define new characters. 
 | ├── faceIdentifier | Yes      | Reference to a defined face (portrait) identifier.      |
 | ├── deriveFrom | | Can be defined to inherit settings from a **previously** defined character. <br>Useful if you just want to change a few stats or color table.     |
 | ├── [isRecruitable](#recruitment) | | Default true. Defines if character can be recruited in the dark assembly.     |
-| ├──[&nbsp;recruitGroupName](#recruitment)  | | Used to group characters into a row in the dark assembly (variance).<br>Characters with the same Group Name will share same row.      |
+| ├──&nbsp;[recruitGroupName](#recruitment)  | | Used to group characters into a row in the dark assembly (variance).<br>Characters with the same Group Name will share same row.      |
 | ├── name | Yes     | The name of the character. Number of characters is limited      |
 | ├── title | Yes     | The title/class of the character. Number of characters is limited      |
 | ├── [type](#type)                    |   | Purpose of character. Should be 3 in most cases.   |
 | ├── unknownValue0x3d        |   |                  |
 | ├── unknownValue0x3e        |   |                  |
 | ├── [gender](#gender)                   |   | The gender.      |
-| ├── unknownValue0x40        |   | Special count. Dons't need to be set. Use skills for that. |
+| ├── unknownValue0x40        |   | Special count. Doesn't need to be set. Use skills for that. |
 | ├── paletteIndex            |   | Sprite color offset.   |
 | ├── learnSpeed              |   | How quickly specials are learned.                |
 | ├── jumpPower               |   | Jump height.                 |
-| ├──&nbsp;weaponMasteryBaseStats  |   | List of 8 values. With the last one beeing always zero.                |
+| ├──&nbsp;[weaponMasteryBaseStats](#weapon-mastery)  |   | List of 8 values. With the last one being always zero.                |
 | ├── stats                   |   | The Aptitudes the character has                |
 | ├── immunity                |   | Immunity (bitfield)                 |
 | ├── unknownValue0x58        |   |                  |
@@ -83,7 +83,7 @@ The json file is where you declare all the resources and define new characters. 
 | ├── throwingRange           |   | Throwing range                 |
 | ├── helpID                  |   | ID in `CHARHELP.DAT`, or 0.                 |
 | ├── baseStats               |   | Basic stats.                 |
-| ├── experienceScale         |   | Scales much experiance the character needs to level up.                 |
+| ├── experienceScale         |   | Scales much experience the character needs to level up.                 |
 | ├── movement                |   | Movement                 |
 | ├── [movementType](#movement-class)              |   | Movement type (Normal, Fly, Warp)                 |
 | ├── unknownValue0x77        |   |                  |
@@ -101,7 +101,7 @@ The json file is where you declare all the resources and define new characters. 
 | └── `#skillLevels` | | (DEPRECATED) Level requirements when the skills are learned. Max 20.   |
 
 > [!WARNING] 
-> All file names are case sensitive! The name in the json and in zip must be fully identical!
+> All file names are case sensitive! The name in the JSON and in zip must be fully identical!
 
 # Identifiers
 
@@ -254,10 +254,29 @@ You can view the full character table on google spreadsheets as reference here: 
 
 ## Recruitment
 
-Custom characters can be recruited like normal character in a new sub menu inside the **Dark Assembly**, if `isRecruitable` is true. They have a special **Modded Characters** tab.
+Custom characters can be made recruitable, similar to normal characters, by setting `isRecruitable` to true.
+They will then appear in a new “Modded Characters” tab inside the Dark Assembly menu.
+
 Alternatively it is possible to create custom scripts to give the player a new character, like when a map was finished. However that topic is not very researched.
 
-You can also define `recruitGroupName` so characters share the same row in the Dark Assembly.
+You can also define a `recruitGroupName` to group multiple characters together in the same row within the Dark Assembly.
+
+### Recruit via terminal
+
+For testing purposes, you can also add characters directly through the modding tools’ terminal.
+
+1. Run the game in **Windowed Mode**.
+2. Press **F2** to open the terminal window.
+3. Type the following command: `ac:<identifier>,<level>`
+    * The [identifier](#Identifiers) the is the character you defined with the namespace of your mod.
+
+Example: `ac:Test::Gaia,42` (Will add character Gaia with level 42)
+
+> [!WARNING]
+> Characters added this way may not have accurate stats compared to characters leveled normally.
+
+> [!NOTE]
+> You can use the `help` command to list all available commands. **But only use them when you know what you are doing!** 
 
 ## Type                    
 
@@ -270,6 +289,13 @@ Possible known values are:
 | 3 | Usable in-battle| 
 | 4 |  Prinny            | 
 | 6 | Prism Red (Doll)  | 
+
+## Weapon Mastery
+
+The base weapon mastery stats of the character:
+fists, sword, spears, bows, guns, axes, staves, zero
+
+The last value is always zero.
 
 ## Gender
 
