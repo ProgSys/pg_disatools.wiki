@@ -57,7 +57,7 @@ The json file is where you declare all the resources and define new characters. 
 | ├── up| |  Height |
 | ├── dn| |  Height |
 | ├── [effect](#effects)| |  Array of 5 numbers. What kind of effects will the skill/magic apply. |
-| └── [effectPrams](#effects)| |  Array of 5 numbers. Unsure what they do. |
+| └── [effectPrams](#effects)| |  Array of 5 numbers to customize the effects of skill/magic.  |
 | [**characters**](#characters) |          | List of custom Character definitions. Most fields mirror `CHAR_E.DAT`.     |
 | ├── [identifier](#identifiers)| Yes      | An unique identifier.      |
 | ├── spriteIdentifier | Yes      | Reference to a defined sprite identifier.      |
