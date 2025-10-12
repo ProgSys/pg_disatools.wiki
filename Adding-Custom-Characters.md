@@ -372,7 +372,7 @@ You also should define the level when the skill is learned.
 
 By default skills will have no animation.
 
-## Custom Scripts
+### Custom Scripts
 
 If you want to add custom animations or general scrips that technically possible too, but a bit more tricky. Mostly as the scripting language is not jet fully understood. Its better if you open a Issue ticket for that.
 
