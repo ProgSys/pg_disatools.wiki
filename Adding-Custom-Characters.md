@@ -63,19 +63,19 @@ The json file is where you declare all the resources and define new characters. 
 | ├── spriteIdentifier | Yes      | Reference to a defined sprite identifier.      |
 | ├── faceIdentifier | Yes      | Reference to a defined face (portrait) identifier.      |
 | ├── deriveFrom | | Can be defined to inherit settings from a **previously** defined character. <br>Useful if you just want to change a few stats or color table.     |
-| ├── isRecruitable | | Default true. Defines if character can be recruited in the dark assembly.     |
-| ├──&nbsp;recruitGroupName | | Used to group characters into a row in the dark assembly (variance).<br>Characters with the same Group Name will share same row.      |
+| ├── [isRecruitable](#recruitment) | | Default true. Defines if character can be recruited in the dark assembly.     |
+| ├──[&nbsp;recruitGroupName](#recruitment)  | | Used to group characters into a row in the dark assembly (variance).<br>Characters with the same Group Name will share same row.      |
 | ├── name | Yes     | The name of the character. Number of characters is limited      |
 | ├── title | Yes     | The title/class of the character. Number of characters is limited      |
-| ├── type                    |   | Purpose of character. Should be 3 in most cases.   |
+| ├── [type](#type)                    |   | Purpose of character. Should be 3 in most cases.   |
 | ├── unknownValue0x3d        |   |                  |
 | ├── unknownValue0x3e        |   |                  |
-| ├── gender                  |   | The gender.      |
+| ├── [gender](#gender)                   |   | The gender.      |
 | ├── unknownValue0x40        |   | Special count. Dons't need to be set. Use skills for that. |
 | ├── paletteIndex            |   | Sprite color offset.   |
 | ├── learnSpeed              |   | How quickly specials are learned.                |
 | ├── jumpPower               |   | Jump height.                 |
-| ├── weaponMasteryBaseStats  |   | List of 8 values. With the last one beeing always zero.                |
+| ├──&nbsp;weaponMasteryBaseStats  |   | List of 8 values. With the last one beeing always zero.                |
 | ├── stats                   |   | The Aptitudes the character has                |
 | ├── immunity                |   | Immunity (bitfield)                 |
 | ├── unknownValue0x58        |   |                  |
@@ -85,7 +85,7 @@ The json file is where you declare all the resources and define new characters. 
 | ├── baseStats               |   | Basic stats.                 |
 | ├── experienceScale         |   | Scales much experiance the character needs to level up.                 |
 | ├── movement                |   | Movement                 |
-| ├── movementType            |   | Movement type (Normal, Fly, Warp)                 |
+| ├── [movementType](#movement-class)              |   | Movement type (Normal, Fly, Warp)                 |
 | ├── unknownValue0x77        |   |                  |
 | ├── unknownValue0x79        |   |                  |
 | ├── unknownValue0x7b        |   |                  |
@@ -94,12 +94,11 @@ The json file is where you declare all the resources and define new characters. 
 | ├── unknownValue0x81        |   |                  |
 | ├── unknownValue0x83        |   |                  |
 | ├── counter                 |   |  Counter                |
-| ├── **skills** | | List of **special** skills/magic the character can have.    |
+| ├── [**skills**](#skills) | | List of **special** skills/magic the character can have.    |
 | &nbsp;&nbsp;&nbsp;&nbsp;├── [identifier](#identifiers) | Yes | The identifier of the skill/magic. Can be custom one or one present in game.  |
 | &nbsp;&nbsp;&nbsp;&nbsp;└── level | Advised | The level when the skill/magic is learned.  |
 | ├── `#skillIds` | | (DEPRECATED) IDs to special skills that the character can use. Found in `MAGIC.DAT`. Max 20.    |
-| ├── `#skillLevels` | | (DEPRECATED) Level requirements when the skills are learned. Max 20.   |
-| └── ... |      | The other values mirror the data table `CHAR_E.DAT`.      |
+| └── `#skillLevels` | | (DEPRECATED) Level requirements when the skills are learned. Max 20.   |
 
 > [!WARNING] 
 > All file names are case sensitive! The name in the json and in zip must be fully identical!
@@ -251,12 +250,14 @@ A list of new characters that will be injected into the game. It can also be use
 
 The possible values correspond to entries in the `CHAR_E.DAT` table.
 
-You can view the full character table on google spreadsheets as reference here: hhttps://docs.google.com/spreadsheets/d/1OM2WmKw84I-K-2Qc_ZfbPTMB3ztPkOJUSRjiRgSFRS4/edit?gid=1226424495#gid=1226424495
+You can view the full character table on google spreadsheets as reference here: https://docs.google.com/spreadsheets/d/1OM2WmKw84I-K-2Qc_ZfbPTMB3ztPkOJUSRjiRgSFRS4/edit?gid=1226424495#gid=1226424495
 
 ## Recruitment
 
 Custom characters can be recruited like normal character in a new sub menu inside the **Dark Assembly**, if `isRecruitable` is true. They have a special **Modded Characters** tab.
 Alternatively it is possible to create custom scripts to give the player a new character, like when a map was finished. However that topic is not very researched.
+
+You can also define `recruitGroupName` so characters share the same row in the Dark Assembly.
 
 ## Type                    
 
@@ -293,6 +294,12 @@ Possible known values are:
 | 0 | Normal | 
 | 1 | Flying | 
 | 2 | Warping/Teleport | 
+
+## Skills
+
+You can define up to 20 special skills the character can use by specifying `skills` JSON field. It can be one defined in `magics` or a default one from the game. For example `disa::1011` would be Etna's "Prinny Raid" skill. 
+
+You also should define the level when the skill is learned.
 
 # Savefiles
 
