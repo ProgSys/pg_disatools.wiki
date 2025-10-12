@@ -58,7 +58,7 @@ The json file is where you declare all the resources and define new characters. 
 | ├── dn| |  Height |
 | ├── [effect](#effects)| |  Array of 5 numbers. What kind of effects will the skill/magic apply. |
 | └── [effectPrams](#effects)| |  Array of 5 numbers. Unsure what they do. |
-| [**characters**](#characters) |          | List of custom Character definitions. Most fields mirror `CHAR_E.DAT`.     |
+| ## [**characters**](#characters) |          | List of custom Character definitions. Most fields mirror `CHAR_E.DAT`.     |
 | ├── [identifier](#identifiers)| Yes      | An unique identifier.      |
 | ├── spriteIdentifier | Yes      | Reference to a defined sprite identifier.      |
 | ├── faceIdentifier | Yes      | Reference to a defined face (portrait) identifier.      |
@@ -76,13 +76,13 @@ The json file is where you declare all the resources and define new characters. 
 | ├── learnSpeed              |   | How quickly specials are learned.                |
 | ├── jumpPower               |   | Jump height.                 |
 | ├──&nbsp;[weaponMasteryBaseStats](#weapon-mastery)  |   | List of 8 values. With the last one being always zero.                |
-| ├── stats                   |   | The Aptitudes the character has                |
+| ├── [stats](#Stats)          |   | The Aptitudes the character has.                |
 | ├── immunity                |   | Immunity (bitfield)                 |
 | ├── unknownValue0x58        |   |                  |
 | ├── unknownValue0x60        |   |                  |
 | ├── throwingRange           |   | Throwing range                 |
 | ├── helpID                  |   | ID in `CHARHELP.DAT`, or 0.                 |
-| ├── baseStats               |   | Basic stats.                 |
+| ├── [baseStats](#stats)               |   | Base stats of character.                 |
 | ├── experienceScale         |   | Scales much experience the character needs to level up.                 |
 | ├── movement                |   | Movement                 |
 | ├── [movementType](#movement-class)              |   | Movement type (Normal, Fly, Warp)                 |
@@ -333,7 +333,7 @@ When Laharl is level 10, his initial HP (depending on the random number used) wi
 ```c++
   (([0-6] + 47) * 18 * (10 + 1)) / 100 = [93, 95, 97, 99, 100, 102, 104]
 ```
-Afterward, the HP value is scaled with the character’s level, up to a maximum of 400%:
+Afterward, the HP (not the other stats) value is scaled with the character’s level, up to a maximum of 400%:
 ```c++
 unsigned long long scaleHP = level <= 34 ? 3 * (level - 1) : (level + 65);
 scaleHP = min(100 + scaleHP, 400); //max 400%
