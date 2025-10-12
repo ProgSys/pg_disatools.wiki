@@ -366,10 +366,9 @@ Possible known values are:
 
 ## Experience Scale
 
-The game basically computes a look up table at startup of the EXP requirements for all 9999 levels. To determine the final EXP the character needs to level up, the value in that table is then multiplied with Experience Scale defined by the character. 
-
-At startup, the game generates a lookup table containing the EXP requirements for all 9,999 levels.
+At startup, the game basically generates a lookup table containing the EXP requirements for all 9999 levels.
 When determining how much EXP a character needs to level up, the game multiplies the corresponding value from that table by the character’s Experience Scale.
+
 In short the higher the value the more EXP the character needs to level up.
 
 ## Skills
