@@ -297,6 +297,49 @@ fists, sword, spears, bows, guns, axes, staves, zero
 
 The last value is always zero.
 
+## Stats
+
+Specifies the stats of the character via a JSON object:
+
+```json
+{
+	"hp": 10,
+	"sp": 10,
+	"attack": 10,
+	"defence": 10,
+	"intelligence": 10,
+	"speed": 10,
+	"hit": 10,
+	"resistence": 10
+}
+```
+
+### Base stats computation on maps
+
+To give some insight how the game calculates a unit’s stats, let’s look at what happens when a character is loaded into a map.
+
+The processes has two steps first the base stats are computed, then they are further modified in different ways. 
+
+> [!Note]
+> This topic is still partially unresearched.
+
+Each stat (HP, SP, Atk, Def, Int, Spd, Hit, Res) is calculated using the following formula:
+
+```c++
+unsigned int stat = ((semiRandomeNumber % 7 + 47) * baseStat * (level + 1)) / 100
+```
+For example, Laharl’s base HP value from `CHAR_E.DAT` is 18.
+When Laharl is level 10, his initial HP (depending on the random number used) will fall within this range:
+```c++
+  (([0-6] + 47) * 18 * (10 + 1)) / 100 = [93, 95, 97, 99, 100, 102, 104]
+```
+Afterward, the HP value is scaled with the character’s level, up to a maximum of 400%:
+```c++
+unsigned long long scaleHP = level <= 34 ? 3 * (level - 1) : (level + 65);
+scaleHP = min(100 + scaleHP, 400); //max 400%
+HP_out = (HP0 * scaleHP)  / 100;
+```
+
 ## Gender
 
 Specifies the gender. In most cases 11, 12 and 13 should be used.
