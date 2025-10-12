@@ -33,7 +33,7 @@ The json file is where you declare all the resources and define new characters. 
 | author         | Advised  | Name of mod creator                                             |
 | description    | Advised  | Mod description                                                 |
 | previewImage   | Advised  | Filename to png used as thumbnail, located inside "img" folder  |
-| namesspace  | | **Must be unique!!!** By default the name of your zip. No special characters or spaces.  |
+| [namesspace](#identifiers)  | | **Must be unique!!!** By default the name of your zip. No special characters or spaces.  |
 | **sprites**    |          | List of custom Sprites definitions                              |
 | ├── identifier | Yes      | An unique identifier. Can be used to [override original sprites](#override-original-sprite). |
 | └── file       | Yes      | Filename to sprite, located inside "sprites" folder             |
@@ -101,7 +101,9 @@ Make sure to [generate a new UUID](https://www.uuidgenerator.net/) for your mod 
 
 A list of new magic/skills that will be injected into the game. It can also be used to override existing magic or skills.
 
-The possible values correspond to entries in the MAGIC.DAT table.
+The possible values correspond to entries in the `MAGIC.DAT` table.
+
+You can view the full Magic table on google spreadsheets as reference: https://docs.google.com/spreadsheets/d/1OM2WmKw84I-K-2Qc_ZfbPTMB3ztPkOJUSRjiRgSFRS4/edit?gid=90961372#gid=90961372.
 
 ## Description field
 
