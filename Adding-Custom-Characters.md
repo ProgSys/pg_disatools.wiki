@@ -37,9 +37,26 @@ The json file is where you declare all the resources and define new characters. 
 | ├── identifier | Yes      | An unique identifier. Can be used to [override original sprites](#override-original-sprite). |
 | └── file       | Yes      | Filename to sprite, located inside "sprites" folder             |
 | **faces**      |          | List of custom portrait definitions                             |
-| ├── identifier | Yes      | An unique identifier. Can be used to [override original sprites](#override-original-sprite).                                                           |
+| ├── identifier | Yes      | An unique identifier. Can be used to [override original sprites](#override-original-sprite).                                                         |
 | ├── fileHD     | Yes*     | Filename to tx2, located inside "img" folder                                                                  |
 | └── fileSD     | Yes*     | Filename to tx2, located inside "img" folder                                                                 |
+| **magic**      |          | List of custom magic definitions, values mirror 'MAGIC.DAT'                             |
+| ├── identifier | Yes      | An unique identifier.  |
+| ├── name | Yes      | Name for the skill/magic.  Number of characters is limited  |
+| ├── description | Recommended | Description for the skill/magic. Has special parsing to add icons! Number of characters is limited  |
+| ├── level | |  Min. weapon skill level. (Only if learned via weapon) |
+| ├── pow | |  Power-damage is based on this |
+| ├── sp | |  Base cost |
+| ├── wt | |  Weapon Type |
+| ├── e | |  Element |
+| ├── st | |  Spell Type|
+| ├── wt2 | |  Mirrors other WT, for some reason... |
+| ├── rg| |  Range |
+| ├── pat| |  Attack pattern (grid pattern) |
+| ├── up| |  Height |
+| ├── dn| |  Height |
+| ├── effect| |  Array of 5 numbers. Unsure what they do. |
+| └── effectPrams| |  Array of 5 numbers. Unsure what they do. |
 | **characters** |          | List of custom Character definitions      |
 | ├── identifier | Yes      | An unique identifier.      |
 | ├── spriteIdentifier | Yes      | Reference to a defined sprite identifier.      |
@@ -49,8 +66,11 @@ The json file is where you declare all the resources and define new characters. 
 | ├── recruitGroupName | | Used to group characters into a row in the dark assembly (variance).<br>Characters with the same Group Name will share same row.      |
 | ├── name | Yes     | The name of the character. Number of characters is limited      |
 | ├── title | Yes     | The title/class of the character. Number of characters is limited      |
-| ├── skillIds | | IDs to special skills that the character can use. Found in `MAGIC.DAT`. Max 20.    |
-| ├── skillLevels | | Level requirements when the skills are learned. Max 20.   |
+| ├── skills | | List of **special** skills/magic the character can have.    |
+| &nbsp;&nbsp;├── identifier | Yes | The identifier of the skill/magic. Can be custom one or one present in game.  |
+| &nbsp;&nbsp;└── level | Recommended | The level when the skill/magic is learned.  |
+| ├── ```diff #skillIds``` | | (DEPRECATED) IDs to special skills that the character can use. Found in `MAGIC.DAT`. Max 20.    |
+| ├── ```diff #skillLevels``` | | (DEPRECATED) Level requirements when the skills are learned. Max 20.   |
 | └── ... |      | The other values mirror the data table `CHAR_E.DAT`.      |
 
 > [!WARNING] 
