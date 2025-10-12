@@ -28,20 +28,20 @@ The json file is where you declare all the resources and define new characters. 
 
 | Field          | Required | Description                                                     |
 |----------------|----------|-----------------------------------------------------------------|
-| [id](#mod-id)  | Yes      | A unique UUID                                                   |
+| [id](#mod-id)  | Yes      | A unique UUID. Please generate a new one!!!                     |
 | name           | Yes      | Name of the character mod                                       |
 | author         | Advised  | Name of mod creator                                             |
 | description    | Advised  | Mod description                                                 |
 | previewImage   | Advised  | Filename to png used as thumbnail, located inside "img" folder  |
 | [namesspace](#identifiers)  | | **Must be unique!!!** By default the name of your zip. No special characters or spaces.  |
-| **sprites**    |          | List of custom Sprites definitions                              |
+| [**sprites**](#sprites)  |          | List of custom Sprites definitions                              |
 | ├── [identifier](#identifiers) | Yes      | An unique identifier. Can be used to [override original sprites](#override-original-sprite). |
 | └── file       | Yes      | Filename to sprite, located inside "sprites" folder             |
-| **faces**      |          | List of custom portrait definitions                             |
+| [**faces**](#faces)      |          | List of custom portrait definitions                             |
 | ├── [identifier](#identifiers)| Yes      | An unique identifier. Can be used to [override original sprites](#override-original-sprite).                                                         |
 | ├── fileHD     | Yes*     | Filename to tx2, located inside "img" folder                                                                  |
 | └── fileSD     | Yes*     | Filename to tx2, located inside "img" folder                                                                 |
-| **magic**      |          | List of custom magic definitions, values mirror 'MAGIC.DAT'                             |
+| [**magic**](#magic)      |          | List of custom magic definitions, values mirror 'MAGIC.DAT'                             |
 | ├── [identifier](#identifiers)| Yes      | An unique identifier.  |
 | ├── name | Yes      | Name for the skill/magic.  Number of characters is limited  |
 | ├── [description](#description-field) | Advised  | Description for the skill/magic. Has special parsing to add icons! Number of characters is limited  |
@@ -68,7 +68,7 @@ The json file is where you declare all the resources and define new characters. 
 | ├── name | Yes     | The name of the character. Number of characters is limited      |
 | ├── title | Yes     | The title/class of the character. Number of characters is limited      |
 | ├── **skills** | | List of **special** skills/magic the character can have.    |
-| &nbsp;&nbsp;&nbsp;&nbsp;├── identifier | Yes | The identifier of the skill/magic. Can be custom one or one present in game.  |
+| &nbsp;&nbsp;&nbsp;&nbsp;├── [identifier](#identifiers) | Yes | The identifier of the skill/magic. Can be custom one or one present in game.  |
 | &nbsp;&nbsp;&nbsp;&nbsp;└── level | Advised | The level when the skill/magic is learned.  |
 | ├── `#skillIds` | | (DEPRECATED) IDs to special skills that the character can use. Found in `MAGIC.DAT`. Max 20.    |
 | ├── `#skillLevels` | | (DEPRECATED) Level requirements when the skills are learned. Max 20.   |
@@ -96,6 +96,19 @@ Each mod also has a Mod ID, which is a unique UUID.
 This ID is used to track the mod in **save files** and **load order**.
 
 Make sure to [generate a new UUID](https://www.uuidgenerator.net/) for your mod and keep it consistent across compatible versions.   
+
+# Sprites
+
+A list of new sprites that will be injected into the game. Can be used to override existing sprites. 
+
+## Override original sprite
+
+If you just want to override existing sprites, to create an HD mod for example, then you can simply use the numerical game identifier `disa::<id of sprite>`. For example `disa::2210` will override the Prinny sprite. The numerical id can be found inside `ANM` files. 
+The same also works with portraits (faces).
+
+# Faces
+
+The portrait of the character that is be displayed in GUI. The game has two versions, one for SD and HD GUI setting. 
 
 # Magic
 
@@ -204,25 +217,18 @@ Possible known values are:
 |102 | HP Drain             | 
 |104 | Kill self            | 
 
-# Sprites
 
-A list of new sprites that will be injected into the game. Can be used to override existing sprites. 
-
-## Override original sprite
-
-If you just want to override existing sprites, to create an HD mod for example, then you can simply use the numerical game identifier `disa::<id of sprite>`. For example `disa::2210` will override the Prinny sprite. The numerical id can be found inside `ANM` files. 
-The same also works with portraits (faces).
 
 ## Recruitment
 
 Custom characters can be recruited like normal character in a new sub menu inside the Dark Assembly, if `isRecruitable` is true.
 Alternatively it is possible to create custom scripts to give the player a new character, like when a map was finished. However that topic is not very researched.
 
-## Savefiles
+# Savefiles
 
 Save files with custom characters are modified by adding extra information (metadata) at the end. This metadata is used to convert the game's fixed number-based character IDs into more flexible string-based IDs. Since this data is just added to the end of the file, unmodded versions can load the savefile, however they will crash trying to reference the unknown numerical IDs. The Modded version should fallback to a Prinny when it fails to find a character. 
 
-## Custom Scripts
+# Custom Scripts
 
 If you want to add custom animations or general scrips that technically possible too, but a bit more tricky. Mostly as the scripting language is not jet fully understood. Its better if you open a Issue ticket for that.
 
