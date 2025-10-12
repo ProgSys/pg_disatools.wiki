@@ -441,7 +441,6 @@ Save files with custom characters are modified by adding extra information (meta
                 5,
                 0,
                 0,
-                0,
                 0
             ]
         }
