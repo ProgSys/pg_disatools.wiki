@@ -97,6 +97,7 @@ If you want to add custom animations or general scrips that technically possible
 ## Example Json
 
 ### Example new character
+![Zip File Structure](https://github.com/ProgSys/pg_disatools/blob/master/images/Custom%20character/fileStructureOfZip.png)
 
 ```json
 {
