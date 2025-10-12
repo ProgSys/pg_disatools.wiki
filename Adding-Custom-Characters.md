@@ -43,7 +43,7 @@ The json file is where you declare all the resources and define new characters. 
 | **magic**      |          | List of custom magic definitions, values mirror 'MAGIC.DAT'                             |
 | ├── identifier | Yes      | An unique identifier.  |
 | ├── name | Yes      | Name for the skill/magic.  Number of characters is limited  |
-| ├── description | Recommended | Description for the skill/magic. Has special parsing to add icons! Number of characters is limited  |
+| ├── description | Advised  | Description for the skill/magic. Has special parsing to add icons! Number of characters is limited  |
 | ├── level | |  Min. weapon skill level. (Only if learned via weapon) |
 | ├── pow | |  Power-damage is based on this |
 | ├── sp | |  Base cost |
@@ -68,7 +68,7 @@ The json file is where you declare all the resources and define new characters. 
 | ├── title | Yes     | The title/class of the character. Number of characters is limited      |
 | ├── skills | | List of **special** skills/magic the character can have.    |
 | &nbsp;&nbsp;&nbsp;├── identifier | Yes | The identifier of the skill/magic. Can be custom one or one present in game.  |
-| &nbsp;&nbsp;&nbsp;└── level | Recommended | The level when the skill/magic is learned.  |
+| &nbsp;&nbsp;&nbsp;└── level | Advised | The level when the skill/magic is learned.  |
 | ├── `#skillIds` | | (DEPRECATED) IDs to special skills that the character can use. Found in `MAGIC.DAT`. Max 20.    |
 | ├── `#skillLevels` | | (DEPRECATED) Level requirements when the skills are learned. Max 20.   |
 | └── ... |      | The other values mirror the data table `CHAR_E.DAT`.      |
