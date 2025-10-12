@@ -214,7 +214,7 @@ Possible known values are:
 ## Pattern
 
 Determines the attack or effect pattern (grid shape) of the skill or magic.
-Refer to the dedicated pattern list page for all available options.
+Refer google spreadsheet for all available options.
 
 ## Effects
 
