@@ -58,7 +58,7 @@ The json file is where you declare all the resources and define new characters. 
 | ├── dn| |  Height |
 | ├── [effect](#effects)| |  Array of 5 numbers. What kind of effects will the skill/magic apply. |
 | └── [effectPrams](#effects)| |  Array of 5 numbers. Unsure what they do. |
-| **characters** |          | List of custom Character definitions. Most fields mirror `CHAR_E.DAT`.     |
+| [**characters**](#characters) |          | List of custom Character definitions. Most fields mirror `CHAR_E.DAT`.     |
 | ├── [identifier](#identifiers)| Yes      | An unique identifier.      |
 | ├── spriteIdentifier | Yes      | Reference to a defined sprite identifier.      |
 | ├── faceIdentifier | Yes      | Reference to a defined face (portrait) identifier.      |
@@ -67,6 +67,33 @@ The json file is where you declare all the resources and define new characters. 
 | ├──&nbsp;recruitGroupName | | Used to group characters into a row in the dark assembly (variance).<br>Characters with the same Group Name will share same row.      |
 | ├── name | Yes     | The name of the character. Number of characters is limited      |
 | ├── title | Yes     | The title/class of the character. Number of characters is limited      |
+| ├── type                    |   | Purpose of character. Should be 3 in most cases.   |
+| ├── unknownValue0x3d        |   |                  |
+| ├── unknownValue0x3e        |   |                  |
+| ├── gender                  |   | The gender.      |
+| ├── unknownValue0x40        |   | Special count. Dons't need to be set. Use skills for that. |
+| ├── paletteIndex            |   | Sprite color offset.   |
+| ├── learnSpeed              |   | How quickly specials are learned.                |
+| ├── jumpPower               |   | Jump height.                 |
+| ├── weaponMasteryBaseStats  |   | List of 8 values. With the last one beeing always zero.                |
+| ├── stats                   |   | The Aptitudes the character has                |
+| ├── immunity                |   | Immunity (bitfield)                 |
+| ├── unknownValue0x58        |   |                  |
+| ├── unknownValue0x60        |   |                  |
+| ├── throwingRange           |   | Throwing range                 |
+| ├── helpID                  |   | ID in `CHARHELP.DAT`, or 0.                 |
+| ├── baseStats               |   | Basic stats.                 |
+| ├── experienceScale         |   | Scales much experiance the character needs to level up.                 |
+| ├── movement                |   | Movement                 |
+| ├── movementType            |   | Movement type (Normal, Fly, Warp)                 |
+| ├── unknownValue0x77        |   |                  |
+| ├── unknownValue0x79        |   |                  |
+| ├── unknownValue0x7b        |   |                  |
+| ├── unknownValue0x7d        |   |                  |
+| ├── unknownValue0x7f        |   |                  |
+| ├── unknownValue0x81        |   |                  |
+| ├── unknownValue0x83        |   |                  |
+| ├── counter                 |   |  Counter                |
 | ├── **skills** | | List of **special** skills/magic the character can have.    |
 | &nbsp;&nbsp;&nbsp;&nbsp;├── [identifier](#identifiers) | Yes | The identifier of the skill/magic. Can be custom one or one present in game.  |
 | &nbsp;&nbsp;&nbsp;&nbsp;└── level | Advised | The level when the skill/magic is learned.  |
@@ -117,7 +144,7 @@ A list of new magic/skills that will be injected into the game. It can also be u
 
 The possible values correspond to entries in the `MAGIC.DAT` table.
 
-You can view the full Magic table on google spreadsheets as reference: https://docs.google.com/spreadsheets/d/1OM2WmKw84I-K-2Qc_ZfbPTMB3ztPkOJUSRjiRgSFRS4/edit?gid=90961372#gid=90961372.
+You can view the full Magic table on google spreadsheets as reference here: https://docs.google.com/spreadsheets/d/1OM2WmKw84I-K-2Qc_ZfbPTMB3ztPkOJUSRjiRgSFRS4/edit?gid=90961372#gid=90961372.
 
 ## Description field
 
@@ -218,12 +245,54 @@ Possible known values are:
 |102 | HP Drain             | 
 |104 | Kill self            | 
 
+# Characters
 
+A list of new characters that will be injected into the game. It can also be used to override existing characters (not fully tested).
+
+The possible values correspond to entries in the `CHAR_E.DAT` table.
+
+You can view the full character table on google spreadsheets as reference here: hhttps://docs.google.com/spreadsheets/d/1OM2WmKw84I-K-2Qc_ZfbPTMB3ztPkOJUSRjiRgSFRS4/edit?gid=1226424495#gid=1226424495
 
 ## Recruitment
 
-Custom characters can be recruited like normal character in a new sub menu inside the Dark Assembly, if `isRecruitable` is true.
+Custom characters can be recruited like normal character in a new sub menu inside the **Dark Assembly**, if `isRecruitable` is true. They have a special **Modded Characters** tab.
 Alternatively it is possible to create custom scripts to give the player a new character, like when a map was finished. However that topic is not very researched.
+
+## Type                    
+
+Specifies what the character can do or is used for. Should be 3 in most cases.
+
+Possible known values are:
+|Value | Description|
+|----| ----|
+| 0 |Static? (cutscene/geo) | 
+| 3 | Usable in-battle| 
+| 4 |  Prinny            | 
+| 6 | Prism Red (Doll)  | 
+
+## Gender
+
+Specifies the gender. In most cases 11, 12 and 13 should be used.
+
+Possible known values are:
+|Value | Description|
+|----| ----|
+| 1 | Male | 
+| 2 | Female | 
+| 11 | Male (generic) | 
+| 12 | Female (generic)  | 
+| 13 | Other (generic)  | 
+
+## Movement class
+
+Specifies how the character traverses the map. 
+
+Possible known values are:
+|Value | Description|
+|----| ----|
+| 0 | Normal | 
+| 1 | Flying | 
+| 2 | Warping/Teleport | 
 
 # Savefiles
 
