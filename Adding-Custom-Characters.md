@@ -97,8 +97,8 @@ The json file is where you declare all the resources and define new characters. 
 | ├── [**skills**](#skills) | | List of **special** skills/magic the character can have.    |
 | &nbsp;&nbsp;&nbsp;&nbsp;├── [identifier](#identifiers) | Yes | The identifier of the skill/magic. Can be custom one or one present in game.  |
 | &nbsp;&nbsp;&nbsp;&nbsp;└── level | Advised | The level when the skill/magic is learned.  |
-| ├── `#skillIds` | | (DEPRECATED) IDs to special skills that the character can use. Found in `MAGIC.DAT`. Max 20.    |
-| └── `#skillLevels` | | (DEPRECATED) Level requirements when the skills are learned. Max 20.   |
+| ├── --skillIds-- | | (DEPRECATED) IDs to special skills that the character can use. Found in `MAGIC.DAT`. Max 20.    |
+| └── --skillLevels-- | | (DEPRECATED) Level requirements when the skills are learned. Max 20.   |
 
 > [!WARNING] 
 > All file names are case sensitive! The name in the JSON and in zip must be fully identical!
