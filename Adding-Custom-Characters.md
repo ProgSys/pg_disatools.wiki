@@ -83,7 +83,7 @@ The json file is where you declare all the resources and define new characters. 
 | ├── throwingRange           |   | Throwing range                 |
 | ├── helpID                  |   | ID in `CHARHELP.DAT`, or 0.                 |
 | ├── [baseStats](#stats)               |   | Base stats of character.                 |
-| ├── experienceScale         |   | Scales much experience the character needs to level up.                 |
+| ├── [experienceScale](#experience-scale)         |   | Scales how much experience the character needs to level up.                 |
 | ├── movement                |   | Movement                 |
 | ├── [movementType](#movement-class)              |   | Movement type (Normal, Fly, Warp)                 |
 | ├── unknownValue0x77        |   |                  |
@@ -363,6 +363,14 @@ Possible known values are:
 | 0 | Normal | 
 | 1 | Flying | 
 | 2 | Warping/Teleport | 
+
+## Experience Scale
+
+The game basically computes a look up table at startup of the EXP requirements for all 9999 levels. To determine the final EXP the character needs to level up, the value in that table is then multiplied with Experience Scale defined by the character. 
+
+At startup, the game generates a lookup table containing the EXP requirements for all 9,999 levels.
+When determining how much EXP a character needs to level up, the game multiplies the corresponding value from that table by the character’s Experience Scale.
+In short the higher the value the more EXP the character needs to level up.
 
 ## Skills
 
