@@ -109,6 +109,7 @@ The same also works with portraits (faces).
 # Faces
 
 The portrait of the character that is be displayed in GUI. The game has two versions, one for SD and HD GUI setting. 
+Original portrait images can be found in `FACE.DAT` for SD and `NEW_FACE.DAT` for HD, located in `SUBDATA.DAT > START.DAT`
 
 # Magic
 
