@@ -56,7 +56,7 @@ The json file is where you declare all the resources and define new characters. 
 | ├── pat| |  Attack pattern (grid pattern) |
 | ├── up| |  Height |
 | ├── dn| |  Height |
-| ├── effect| |  Array of 5 numbers. Unsure what they do. |
+| ├── effect| |  Array of 5 numbers. What kind of effects will the skill/magic apply. |
 | └── effectPrams| |  Array of 5 numbers. Unsure what they do. |
 | **characters** |          | List of custom Character definitions. Most fields mirror `CHAR_E.DAT`.     |
 | ├── identifier | Yes      | An unique identifier.      |
@@ -96,6 +96,98 @@ Each mod also has a Mod ID, which is a unique UUID.
 This ID is used to track the mod in **save files** and **load order**.
 
 Make sure to [generate a new UUID](https://www.uuidgenerator.net/) for your mod and keep it consistent across compatible versions.   
+
+# Magic
+
+A list of new magic/skills that will be injected into the game. It can also be used to override existing magic or skills.
+
+The possible values correspond to entries in the MAGIC.DAT table.
+
+## Description field
+
+The description is special in a way, as it can contain **icons**. To display an icon, use tags enclosed in angle brackets: `<tag>`. 
+
+Possible tags are:
+|Tag |
+|--- |
+| fist|
+| swort|
+| spear|
+| bow|
+| pistol|
+| axe|
+| staff|
+| special|
+| poison|
+| sleep|
+| paralysis|
+| questionmark|
+| whirl|
+| special2|
+
+## Weapon Type
+
+Specifies which weapon type can use the skill or magic.
+
+Possible known values are:
+| Value | Description |
+|-------|-------------|
+| 0 | None (Not tied any weapon) |
+| 1 | Fist |
+| 2 | Sword |
+| 3 | Spear |
+| 4 | Bow |
+| 5 | Gun |
+| 6 | Axe |
+
+> [!NOTE]
+> The game stores the weapon type twice for some reason. You probably should set both.
+
+## Element
+
+Defines the elemental type of the skill or magic.
+
+Possible known values are:
+|Value | Element|
+|------|------|
+|0 | None|
+|1 | Fire|
+|2 | Wind|
+|3 | Ice |
+|4 | Star|
+
+## Pattern
+
+Determines the attack or effect pattern (grid shape) of the skill or magic.
+Refer to the dedicated pattern list page for all available options.
+
+## Effects
+
+Specifies up to five effects that the skill or magic can apply to its target or user.
+Each effect can be further customized using the Effect param field.
+
+> [!NOTE]
+> Format:
+> `n` = parameter value (for example, stat amount or duration)
+> If not specified, the parameter usually represents the chance to hit (%)
+
+Possible known values are:
+|Value | Effect|
+|----|---- |
+|  1 | Unknown              | 
+|  2 | Unknown              | 
+| 11 | Atk +n%              | 
+| 12 | Def +n%              | 
+| 13 | Res +n%              | 
+| 14 | Int +n%              | 
+| 21 | Poison               | 
+| 22 | Sleep                | 
+| 23 | Paralyze             | 
+| 24 | Amnesia              | 
+| 25 | Deprave              | 
+|101 | Cure ailments (n=?)  | 
+|102 | HP Drain             | 
+|104 | Kill self            | 
 
 # Sprites
 
