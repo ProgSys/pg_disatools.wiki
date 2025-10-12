@@ -218,7 +218,7 @@ Determines how the spell/skill is cast and pattern (grid shape) of it.
 There are two types: 
 * **Range based patterns** - Typically used for spells. The player can cast the spell anywhere within its range, which is defined by the `rg` field.
 In all examples shown, the range is set to 3. Pattern IDs range from 0–9.
-A special case is ID 0, where the range is determined by the character’s stats (not fully confirmed).
+A special case is ID 0, where the range and pattern is determined by the character’s spell level (not fully confirmed).
 * **Positional patterns** - Primarily used for weapon-based skills. The skill is cast from the unit’s current position, and the player can only select its orientation. Range has no effect in this case. Pattern IDs for positional types start from 11.
 
 [Image of all known pattern IDs.](https://www.dropbox.com/scl/fi/z4c9xyrzhv1ordz3a55ft/patterns.png?rlkey=wj1y32n4c0pv7ttr37eyqyux1&e=1&dl=0)
