@@ -67,10 +67,10 @@ The json file is where you declare all the resources and define new characters. 
 | ├── name | Yes     | The name of the character. Number of characters is limited      |
 | ├── title | Yes     | The title/class of the character. Number of characters is limited      |
 | ├── skills | | List of **special** skills/magic the character can have.    |
-| &nbsp;&nbsp;├── identifier | Yes | The identifier of the skill/magic. Can be custom one or one present in game.  |
-| &nbsp;&nbsp;└── level | Recommended | The level when the skill/magic is learned.  |
-| ├── ```diff #skillIds``` | | (DEPRECATED) IDs to special skills that the character can use. Found in `MAGIC.DAT`. Max 20.    |
-| ├── ```diff #skillLevels``` | | (DEPRECATED) Level requirements when the skills are learned. Max 20.   |
+| &nbsp;&nbsp;&nbsp;├── identifier | Yes | The identifier of the skill/magic. Can be custom one or one present in game.  |
+| &nbsp;&nbsp;&nbsp;└── level | Recommended | The level when the skill/magic is learned.  |
+| ├── `#skillIds` | | (DEPRECATED) IDs to special skills that the character can use. Found in `MAGIC.DAT`. Max 20.    |
+| ├── `#skillLevels` | | (DEPRECATED) Level requirements when the skills are learned. Max 20.   |
 | └── ... |      | The other values mirror the data table `CHAR_E.DAT`.      |
 
 > [!WARNING] 
