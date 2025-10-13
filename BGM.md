@@ -13,4 +13,4 @@ struct DisaBGMEntry {
 
 The game sadly doesn't use metatags for looping like [LOOPSTART](https://forums.rpgmakerweb.com/index.php?threads/make-looping-bgm-part-1-ogg-vorbis.10987/), instead the values are also hard coded.
 
-[^1]:My reference.
+[^1]: Reference.
