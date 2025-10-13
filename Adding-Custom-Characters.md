@@ -92,8 +92,8 @@ The json file is where you declare all the resources and define new characters. 
 | ├── unknownValue0x7d        |   |                  |
 | ├── unknownValue0x7f        |   |                  |
 | ├── unknownValue0x81        |   |                  |
-| ├── unknownValue0x83        |   |                  |
-| ├── counter                 |   |  Counter                |
+| ├── [manaCostScale](#mana-cost)           |   | (In development) The mana cost in Dark Assembly. Default 10.                 |
+| ├── counter                 |   | Counter                |
 | ├── [**skills**](#skills) | | List of **special** skills/magic the character can have.    |
 | &nbsp;&nbsp;&nbsp;&nbsp;├── [identifier](#identifiers) | Yes | The identifier of the skill/magic. Can be custom or one present in game.  |
 | &nbsp;&nbsp;&nbsp;&nbsp;└── level | Advised | The level when the skill/magic is learned.  |
@@ -378,6 +378,22 @@ At startup, the game basically generates a lookup table containing the EXP requi
 When determining how much EXP a character needs to level up, the game multiplies the corresponding value from that table by the character’s Experience Scale.
 
 In short the higher the value the more EXP the character needs to level up.
+
+## Mana cost
+
+A unit’s mana cost in the Dark Assembly is calculated using the following formula: `(baseRankCost * manaCostScale) / 10`.
+Because the game uses integer operations, any result **below 10** will round down to 0. So your value should be 10 or above. 
+By default the value is 10.
+
+These are the different rank costs: 
+|Rank| Base Rank Cost|
+|----| ----|
+| Good-for-nothing | 1 | 
+| Incompetent | 10 | 
+| Average | 50  | 
+| Skilled | 200 | 
+| Distinguished | 1000 | 
+| Genius | 5000 | 
 
 ## Skills
 
