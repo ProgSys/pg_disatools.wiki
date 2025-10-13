@@ -385,7 +385,7 @@ A unit’s mana cost in the Dark Assembly is calculated using the following form
 Because the game uses integer operations, any result **below 10** will round down to 0. So your value should be 10 or above. 
 By default the value is 10.
 
-[^1]: As the side note the game has special logic for characters with ID above 1999. They have additional scaling: `manaCost = (pow(internalVal, 2) + manaCost) * 3`
+[^1]: As the side note the game has special logic for characters with ID above 1999. 
 
 These are the different rank costs: 
 |Rank| Base Rank Cost|
