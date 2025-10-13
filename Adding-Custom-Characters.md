@@ -395,7 +395,7 @@ These are the different rank costs:
 | Distinguished | 1000 | 
 | Genius | 5000 | 
 
-> As the side note the game has special logic for characters with ID above 1999. They have additional scaling: `manaCost = (pow(internalVal, 2) + manaCost) * 3`
+> As the side note the game has special logic for characters with ID above 1999 (monsters). They have additional scaling if kill count is smaller 30: `manaCost = (pow(30 - killCount, 2) + manaCost) * 3`
 
 ## Skills
 
