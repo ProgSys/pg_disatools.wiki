@@ -381,7 +381,7 @@ In short the higher the value the more EXP the character needs to level up.
 
 ## Mana cost
 
-A unit’s mana cost in the Dark Assembly is calculated using the following formula: `(baseRankCost * manaCostScale) / 10`.
+A unit’s mana cost in the Dark Assembly is calculated using the following formula: `manaCost = (baseRankCost * manaCostScale) / 10`.
 Because the game uses integer operations, any result **below 10** will round down to 0. So your value should be 10 or above. 
 By default the value is 10.
 
@@ -394,6 +394,8 @@ These are the different rank costs:
 | Skilled | 200 | 
 | Distinguished | 1000 | 
 | Genius | 5000 | 
+
+(As the side note the game has special logic for characters with ID above 1999. They have additional scaling: `manaCost = (pow(internalVal, 2) + manaCost) * 3`)
 
 ## Skills
 
