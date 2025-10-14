@@ -65,14 +65,14 @@ The json file is where you declare all the resources and define new characters. 
 | ├── deriveFrom | | Can be defined to inherit settings from a **previously** defined character. <br>Useful if you just want to change a few stats or color table.     |
 | ├── name | Yes     | The name of the character. Number of characters is limited      |
 | ├── title | Yes     | The title/class of the character. Number of characters is limited      |
-| ├── [recruitmentType](#recruitment) | | Default Normal. Defines if and how the character can be recruited in the Dark Assembly and cost calculation.     |
+| ├── [recruitmentType](#recruitment) | | Defines if and how the character can be recruited in the Dark Assembly and cost calculation. Default NORMAL.     |
 | ├──&nbsp;[recruitGroupName](#recruitment)  | | Used to group characters into a row in the dark assembly (variance).<br>Characters with the same Group Name will share same row.      |
 | ├── [manaCostScale](#mana-cost)           |   | The mana cost scaling in the Dark Assembly. Default 10.                 |
 | ├── [type](#type)                    |   | Purpose of character. Should be 3 in most cases.   |
 | ├── unknownValue0x3d        |   |                  |
 | ├── unknownValue0x3e        |   |                  |
 | ├── [gender](#gender)                   |   | The gender.      |
-| ├── unknownValue0x40        |   | Special count. Doesn't need to be set. Use skills for that. |
+| ├── _numberOfSkills_        |   | Special count. Doesn't need to be set. Use skills for that. |
 | ├── paletteIndex            |   | Sprite color offset.   |
 | ├── learnSpeed              |   | How quickly specials are learned.                |
 | ├── jumpPower               |   | Jump height.                 |
