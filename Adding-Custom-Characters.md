@@ -285,8 +285,8 @@ Because the game uses integer operations, any result **below 10** will round dow
 By default, `manaCostScale` is set to 10.
 
 These are the different rank costs: 
-|Rank| Base Rank Cost (Scale 10) | Scale 20 | Scale 50 |
-|----| ----|
+|Rank | Base Rank Cost (Scale 10) | Scale 20 | Scale 50 |
+|----| ----|----|----|
 | Good-for-nothing | 1 | 2 | 5 |
 | Incompetent | 10 | 20 | 50 |
 | Average | 50  | 100 | 250 |
