@@ -489,10 +489,14 @@ Save files with custom characters are modified by adding extra information (meta
             "identifier": "gaia",
             "spriteIdentifier": "gaiaSprite",
             "faceIdentifier": "gaiaFace",
-            "recruitGroupName": "gaia",
             "name": "Gaia",
             "title": "Lovebringer",
             "type": 3,
+
+            "recruitmentType": "NORMAL",
+            "recruitGroupName": "gaia",
+            "manaCostScale": 10,
+
             "unknownValue0x3d": 1,
             "gender": 2,
             "unknownValue0x40": 3,
@@ -543,7 +547,6 @@ Save files with custom characters are modified by adding extra information (meta
             "unknownValue0x7d": 10,
             "unknownValue0x7f": 0,
             "unknownValue0x81": 0,
-            "unknownValue0x83": 10,
             "counter": 1,
             "skills": [
                 {
@@ -561,9 +564,12 @@ Save files with custom characters are modified by adding extra information (meta
             "deriveFrom": "gaia",
             "spriteIdentifier": "gaiaSprite",
             "faceIdentifier": "gaiaFace",
-            "recruitGroupName": "gaia",
             "name": "Gaia 2",
-            "paletteIndex": 1
+            "paletteIndex": 1,
+
+            "recruitmentType": "DEFETED",
+            "recruitGroupName": "gaia",
+            "manaCostScale": 10
         }
     ]
 }
