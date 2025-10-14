@@ -285,14 +285,14 @@ Because the game uses integer operations, any result **below 10** will round dow
 By default, `manaCostScale` is set to 10.
 
 These are the different rank costs: 
-|Rank| Base Rank Cost|
+|Rank| Base Rank Cost (Scale 10) | Scale 20 | Scale 50 |
 |----| ----|
-| Good-for-nothing | 1 | 
-| Incompetent | 10 | 
-| Average | 50  | 
-| Skilled | 200 | 
-| Distinguished | 1000 | 
-| Genius | 5000 | 
+| Good-for-nothing | 1 | 2 | 5 |
+| Incompetent | 10 | 20 | 50 |
+| Average | 50  | 100 | 250 |
+| Skilled | 200 | 400| 1000 |
+| Distinguished | 1000 | 2000 | 5000 |
+| Genius | 5000 | 10000| 25000|
 
 ### Additional Scaling for Monsters
 
