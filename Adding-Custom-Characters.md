@@ -63,10 +63,11 @@ The json file is where you declare all the resources and define new characters. 
 | ├── spriteIdentifier | Yes      | Reference to a defined sprite identifier.      |
 | ├── faceIdentifier | Yes      | Reference to a defined face (portrait) identifier.      |
 | ├── deriveFrom | | Can be defined to inherit settings from a **previously** defined character. <br>Useful if you just want to change a few stats or color table.     |
-| ├── [isRecruitable](#recruitment) | | Default true. Defines if character can be recruited in the dark assembly.     |
-| ├──&nbsp;[recruitGroupName](#recruitment)  | | Used to group characters into a row in the dark assembly (variance).<br>Characters with the same Group Name will share same row.      |
 | ├── name | Yes     | The name of the character. Number of characters is limited      |
 | ├── title | Yes     | The title/class of the character. Number of characters is limited      |
+| ├── [recruitmentType](#recruitment) | | Default Normal. Defines if and how the character can be recruited in the Dark Assembly and cost calculation.     |
+| ├──&nbsp;[recruitGroupName](#recruitment)  | | Used to group characters into a row in the dark assembly (variance).<br>Characters with the same Group Name will share same row.      |
+| ├── [manaCostScale](#mana-cost)           |   | The mana cost scaling in the Dark Assembly. Default 10.                 |
 | ├── [type](#type)                    |   | Purpose of character. Should be 3 in most cases.   |
 | ├── unknownValue0x3d        |   |                  |
 | ├── unknownValue0x3e        |   |                  |
@@ -92,7 +93,6 @@ The json file is where you declare all the resources and define new characters. 
 | ├── unknownValue0x7d        |   |                  |
 | ├── unknownValue0x7f        |   |                  |
 | ├── unknownValue0x81        |   |                  |
-| ├── [manaCostScale](#mana-cost)           |   | (In development) The mana cost in Dark Assembly. Default 10.                 |
 | ├── counter                 |   | Counter                |
 | ├── [**skills**](#skills) | | List of **special** skills/magic the character can have.    |
 | &nbsp;&nbsp;&nbsp;&nbsp;├── [identifier](#identifiers) | Yes | The identifier of the skill/magic. Can be custom or one present in game.  |
@@ -262,12 +262,43 @@ You can view the full character table on google spreadsheets as reference here: 
 
 ## Recruitment
 
-Custom characters can be made recruitable, similar to normal characters, by setting `isRecruitable` to true.
-They will then appear in a new “Modded Characters” tab inside the Dark Assembly menu.
+Custom characters can be made recruitable, similar to normal characters, by setting the `recruitmentType` field to one of four available options.
+Once configured, these characters will appear under a new **“Modded Characters”** tab in the **Dark Assembly** menu.
 
-Alternatively it is possible to create custom scripts to give the player a new character, like when a map was finished. However that topic is not very researched.
+| Option | Description |
+|----------------|----------------------------------------|
+| NONE | Cannot be recruited through the Dark Assembly. Recruitment is only possible via custom scripts.|
+| NORMAL | Can be recruited like a standard humanoid unit. [`manaCostScale`](#mana-cost) can be used to scale the price. |
+| DEFEATED | Functions like **NORMAL**, but the unit must first be killed at least once before recruitment becomes available. |
+| MONSTER | Similar to DEFEATED, but the recruitment cost also scales based on how many times the unit has been killed. See [Mana Cost](#Additional-Scaling-for-Monsters) for details. |
+
+The **DEFEATED** and **MONSTER** options are especially useful when your custom units appear in your own maps.
+
+Regardless of this setting is always possible to create a custom script to give the player a new character, like when a map was finished. However that topic is not very researched.
 
 You can also define a `recruitGroupName` to group multiple characters together in the same row within the Dark Assembly.
+
+### Mana cost
+
+A unit’s mana cost in the Dark Assembly is calculated using the following formula: `manaCost = (baseRankCost * manaCostScale) / 10`.
+Because the game uses integer operations, any result **below 10** will round down to 0. So your value should be 10 or above. 
+By default, `manaCostScale` is set to 10.
+
+These are the different rank costs: 
+|Rank| Base Rank Cost|
+|----| ----|
+| Good-for-nothing | 1 | 
+| Incompetent | 10 | 
+| Average | 50  | 
+| Skilled | 200 | 
+| Distinguished | 1000 | 
+| Genius | 5000 | 
+
+### Additional Scaling for Monsters
+
+Monster-type units (characters with IDs above 1999) have an extra scaling factor based on how often they’ve been killed.
+If their **kill count** is less than 30, the mana cost is further modified as follows:
+`manaCost = (pow(30 - killCount, 2) + manaCost) * 3`
 
 ### Recruit via terminal
 
@@ -378,24 +409,6 @@ At startup, the game basically generates a lookup table containing the EXP requi
 When determining how much EXP a character needs to level up, the game multiplies the corresponding value from that table by the character’s Experience Scale.
 
 In short the higher the value the more EXP the character needs to level up.
-
-## Mana cost
-
-A unit’s mana cost in the Dark Assembly is calculated using the following formula: `manaCost = (baseRankCost * manaCostScale) / 10`.
-Because the game uses integer operations, any result **below 10** will round down to 0. So your value should be 10 or above. 
-By default the value is 10.
-
-These are the different rank costs: 
-|Rank| Base Rank Cost|
-|----| ----|
-| Good-for-nothing | 1 | 
-| Incompetent | 10 | 
-| Average | 50  | 
-| Skilled | 200 | 
-| Distinguished | 1000 | 
-| Genius | 5000 | 
-
-> As the side note the game has special logic for characters with ID above 1999 (monsters). They have additional scaling if kill count is smaller 30: `manaCost = (pow(30 - killCount, 2) + manaCost) * 3`
 
 ## Skills
 
