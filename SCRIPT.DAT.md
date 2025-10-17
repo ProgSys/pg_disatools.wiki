@@ -84,7 +84,7 @@ Each command consists of a `op code` (byte) followed by char that indicates the 
 | fx6a               | 6A        | |||
 | fx6b               | 6B        | |||
 | SetActor           | 6D        | Slot, Sprite ID, Level, Allegiance                                                                   | 1, 2, 2, 1 byte              | [Spawn character.](#SetActor)   |
-| fx6e               | 6E        | |||
+| fx6e               | 6E        | Slot, ?|||
 | fx6f               | 6F, CC    | |||
 | fx70               | 70        | |||
 | fx71               | 71, CD    | |||
@@ -93,7 +93,7 @@ Each command consists of a `op code` (byte) followed by char that indicates the 
 | fx74               | 74, CF    | |||
 | fx77               | 77        | |||
 | fx78               | 78        | |||
-| fx79               | 79        | |||
+| fx79               | 79        | Slot, ? |||
 | SetMultRGBA        | 7A        | Slot, R, G, B, A, Duration                                                                           | 2, 2, 2, 2, 2, 2 byte        | [Set character color.](#SetMultRGBA)   |
 | fx7b               | 7B        | |||
 | fx82               | 82        | |||
