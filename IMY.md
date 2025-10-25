@@ -34,7 +34,7 @@ There are in total 3 possible instructions (cases) based on a read *info byte*:
      * else
           * **Case 2:** copy one short from the data by looking back *n* shorts
 * else
-      * **Case 3:** Copy at least one short from data and move the data pointer the read amount
+     * **Case 3:** Copy at least one short from data and move the data pointer the read amount
 
 Note that the data pointer, witch is initialized with `end of header + number of info bytes`, is only moved in **case 3**.
 
