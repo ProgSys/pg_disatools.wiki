@@ -28,8 +28,8 @@ To decompress the file you need to read every *info byte* one by one. Each is en
 
 ### Instructions
 There are in total 3 possible instructions (cases) based on a read *info byte*:
-* if (*info byte* & 0xF0), is it bigger or equal 16
-     * if ( (*info byte* & 0x80) && (*info byte* & 0x40) ), is it bigger or equal 192
+* if `(*info byte* & 0xF0)`, is it bigger or equal 16
+     * if `((*info byte* & 0x80) && (*info byte* & 0x40) )`, is it bigger or equal 192
           * **Case 1:** copy at least one short from the already uncompressed data by looking back *n* shorts
      * else
           * **Case 2:** copy one short from the data by looking back *n* shorts
