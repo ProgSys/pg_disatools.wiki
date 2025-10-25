@@ -7,7 +7,7 @@ A IMY file has three parts: the header, info bytes and the data.
 | Type        | Size   | Description                          |
 |-------------|--------|--------------------------------------|
 | **String**  | 4 byte | always IMY (0x00594D49)              |
-| **Unknown** | 2 byte |                                      |
+| **uShort**  | 2 byte | offset to compressed data            |
 | **Unknown** | 2 byte |                                      |
 | **uShort**  | 2 byte | offset, used to create look up table |
 | **uChar**   | 1 byte | compression Type                     |
@@ -20,14 +20,14 @@ A IMY file has three parts: the header, info bytes and the data.
 | **Unknown** | 4 byte | always 0                             |
 | **uShort**  | 2 byte | number of info bytes                 |
 
-Curretly only compression type 8 is known.
+Currently only compression type 8 is known.
 
 ## Decompression
 
-To decompress the file you read every *info byte* one by one. Every *info byte* codes a instruction witch needs to be performed on the stored data or the already compressed data. 
+To decompress the file you need to read every *info byte* one by one. Each is encoding an instruction that needs to be executed either on the stored compressed data or the decompressed data.
 
-### Cases
-There are in total 3 cases/instruction based on a read *info byte*:
+### Instructions
+There are in total 3 possible instructions (cases) based on a read *info byte*:
 * if (*info byte* & 0xF0), is it bigger or equal 16
  * if ( (*info byte* & 0x80) && (*info byte* & 0x40) ), is it bigger or equal 192
      * **Case 1:** copy at least one short from the already uncompressed data by looking back *n* shorts
@@ -41,7 +41,7 @@ Note that the data pointer, witch is initialized with `end of header + number of
 ### Information hold in *info byte*
 **Case 1:** 
  * The *info byte* holds two informations:
-  * Amout of shorts to copy
+  * Amount of shorts to copy
       * ![shortstocopy](https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/IMY/IMY-Case1-shortstocopy.jpg)  = `shorts_to_copy = (*info byte* & 0x0F) + 1;`
   * The index for the look up table, witch hold the number of shorts you need to look back
       *  ![indexbits](https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/IMY/IMY-Case1-indexbits.jpg) = `index = (*info byte* & 0x30) >> 4;`
@@ -55,11 +55,11 @@ Note that the data pointer, witch is initialized with `end of header + number of
 | 3     | offset - 2           |
 
 **Case 2:**
- * The *info byte* just holds the amout of shorts you need to look back to copy the one short:
+ * The *info byte* just holds the amount of shorts you need to look back to copy the one short:
    * ![lookback](https://dl.dropboxusercontent.com/u/33065226/disgaea/wiki/IMY/IMY-Case2-lookback.jpg) = `lookback_bytes = (*info byte*- 16)*2 + 2`
 
 **Case 3:**
- * The *info byte* just holds the amout of shorts you need to copy:
+ * The *info byte* just holds the amount of shorts you need to copy:
    * `copy_bytes = (*info byte*+1)*2`
 
 ### Implementation 
