@@ -18,13 +18,22 @@ A IMY file has three parts: the header, info bytes and the data.
 | **Unknown** | 4 byte | always 0                             |
 | **Unknown** | 4 byte | always 0                             |
 | **Unknown** | 4 byte | always 0                             |
-| **uShort**  | 2 byte | number of info bytes                 |
 
-Currently only compression type 8 is known.
+
+# Type 0
+
+Used to compress RGBA image files, like fonts.
+
+TODO
+
+
+# Type 8
+
+File has two parts a list of inscriptions (*info bytes*) and the compressed data.
 
 ## Decompression
 
-To decompress the file you need to read every *info byte* one by one. Each is encoding an instruction that needs to be executed either on the stored compressed data or the decompressed data.
+To decompress the file you need to read every *info byte* one by one. Each is encoding an instruction that needs to be executed either on the stored compressed data or the decompressed data stream.
 
 ### Instructions
 There are in total 3 possible instructions (cases) based on a read *info byte*:
