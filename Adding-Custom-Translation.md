@@ -28,7 +28,7 @@ To create a new character you need to create a .zip file inside `mod\CustomChara
 | translation    | Folder with your translated .csv files (utf8 encoded)    |
 
 > [!NOTE]
-> Yes its a bit strange but it must be located in 'CustomCharacters' folder. Its the folder for all general mods.
+> Yes its a bit strange but it must be located in `CustomCharacters` folder. Its the folder for all general mods.
 
 The 'mod.json' file defines all resources and references to your translation CSV files. You can find a full [example](#example-json) below.
 
@@ -45,21 +45,21 @@ You can have more then once CSV file for organizational purposes.
 
 ## Getting started
 
-To generate the base translation file (containing all story-related strings), run the 'translationBase' ('tb') command from [the F2 terminal](https://github.com/ProgSys/pg_disatools/wiki/Open-Terminal).
+To generate the base translation file (containing all story-related strings), run the `translationBase` (`tb`) command from [the F2 terminal](https://github.com/ProgSys/pg_disatools/wiki/Open-Terminal).
 This will output a .csv file to the mod/CustomTranslation folder.
 
 > [!WARNING]
 > Ensure the 'mod/CustomTranslation' folder exists before running the command, otherwise, **the file cannot be written.**
 
-Note that the base file will not include every string. To capture additional text, you can record on-screen strings using the 'translationRecord' ('tr') command.
-Type 'tr' to start recording, and type 'tr' again to stop and save the results.
+Note that the base file will not include every string. To capture additional text, you can record on-screen strings using the `translationRecord` (`tr`) command.
+Type `tr` to start recording, and type `tr` again to stop and save the results.
 
 > [!NOTE]
 > The recording will include all visible strings, including **non-translatable** elements like numbers.
 
 ## CSV file 
 
-Translation files must be **UTF-8 encoded** CSVs, using a semicolon (';') as a separator and containing four columns:
+Translation files must be **UTF-8 encoded** CSVs, using a semicolon (`;`) as a separator and containing four columns:
 * **Hash**: Used to identifly the string for replacement
 * **Translated string**: The string that will be displayed instead of the original
 * **Original string**: The original string, but not all characters may be present
