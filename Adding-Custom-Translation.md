@@ -24,6 +24,9 @@ To create a new character you need to create a .zip file inside `mod\CustomChara
 | mod.json       | Declares your mod                                        |
 | translation    | Folder with your translated .csv files (utf8 encoded)    |
 
+> [!NOTE]
+> Yes its a bit strange but it must be located in 'CustomCharacters' folder. Its the folder for all general mods.
+
 The 'mod.json' file defines all resources and references to your translation CSV files. You can find a full [example](#example-json) below.
 
 | Field          | Required | Description                                                     |
