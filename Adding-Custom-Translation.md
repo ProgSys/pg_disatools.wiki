@@ -1,4 +1,4 @@
-Prerelease: https://www.dropbox.com/scl/fi/uipzx2w36hg75eqaj5bfs/Disgaea-Tools-v1.0.9-alpha-prerelese.zip?rlkey=yyy0wuqfz3lmsyex039sx7amv&dl=0
+# Prerelease: https://www.dropbox.com/scl/fi/uipzx2w36hg75eqaj5bfs/Disgaea-Tools-v1.0.9-alpha-prerelese.zip?rlkey=yyy0wuqfz3lmsyex039sx7amv&dl=0
 
 It is possible to create a mod that translates the game strings into a different language, [see example blow](#example-json).
 
@@ -37,7 +37,7 @@ The 'mod.json' file defines all resources and references to your translation CSV
 
 ## Getting started
 
-To generate the base translation file (containing all story-related strings), run the 'translationBase' ('tb') command from the F2 terminal.
+To generate the base translation file (containing all story-related strings), run the 'translationBase' ('tb') command from [the F2 terminal](https://github.com/ProgSys/pg_disatools/wiki/Open-Terminal).
 This will output a .csv file to the mod/CustomTranslation folder.
 
 > [!WARNING]
