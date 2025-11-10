@@ -28,7 +28,7 @@ The 'mod.json' file defines all resources and references to your translation CSV
 
 | Field          | Required | Description                                                     |
 |----------------|----------|-----------------------------------------------------------------|
-| id             | Yes      | A unique UUID. Please generate a new one!!!                     |
+| [id](https://github.com/ProgSys/pg_disatools/wiki/Adding-Custom-Characters#mod-id)             | Yes      | A unique UUID. Please generate a new one!!!                     |
 | name           | Yes      | Name of the character mod                                       |
 | author         | Advised  | Name of mod creator                                             |
 | description    | Advised  | Mod description                                                 |
