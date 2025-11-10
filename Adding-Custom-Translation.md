@@ -2,6 +2,9 @@
 
 It is possible to create a mod that translates the game strings into a different language, [see example blow](#example-json).
 
+> [!WARNING]
+> The game new UI does support a wide range of UTF-8 characters, **but** not realy a good position for all of them.
+
 ## Requirements
 
 * If you are missing Dll's then you might need to also install [Microsoft Visual C++ Redistributable 2022](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170) (Many games install it in the background so you may have it already)
