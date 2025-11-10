@@ -7,4 +7,4 @@ To open it do these steps:
 > [!NOTE]
 > You can use the `help` command to list all available commands. **But only use them when you know what you are doing!** 
 
-Each command has a long form and a short form. For example instead of typing 'printCharacters' you can type 'pc'.
+Each command has a long form and a short form. For example instead of typing `printCharacters` you can just type `pc`.
