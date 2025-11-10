@@ -38,6 +38,8 @@ The 'mod.json' file defines all resources and references to your translation CSV
 | previewImage   | Advised  | Filename to png used as thumbnail, located inside "img" folder  |
 | [translations](#CSV-file)   |          | A list of CSV filenames located inside the "translation" folder  |
 
+You can have more then once CSV file for organizational purposes. 
+
 ## Getting started
 
 To generate the base translation file (containing all story-related strings), run the 'translationBase' ('tb') command from [the F2 terminal](https://github.com/ProgSys/pg_disatools/wiki/Open-Terminal).
