@@ -28,12 +28,12 @@ The 'mod.json' file defines all resources and references to your translation CSV
 
 | Field          | Required | Description                                                     |
 |----------------|----------|-----------------------------------------------------------------|
-| [id](#mod-id)  | Yes      | A unique UUID. Please generate a new one!!!                     |
+| id             | Yes      | A unique UUID. Please generate a new one!!!                     |
 | name           | Yes      | Name of the character mod                                       |
 | author         | Advised  | Name of mod creator                                             |
 | description    | Advised  | Mod description                                                 |
 | previewImage   | Advised  | Filename to png used as thumbnail, located inside "img" folder  |
-| translations   |          | A list of CSV filenames located inside the "translation" folder  |
+| [translations](#CSV-file)   |          | A list of CSV filenames located inside the "translation" folder  |
 
 ## Getting started
 
