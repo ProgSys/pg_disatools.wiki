@@ -52,10 +52,10 @@ Type 'tr' to start recording, and type 'tr' again to stop and save the results.
 ## CSV file 
 
 Translation files must be **UTF-8 encoded** CSVs, using a semicolon (';') as a separator and containing four columns:
-* hash: Used to identifly the string for replacement
-* translated string: The string that will be displayed instead of the original
-* original string: The original string, but not all characters may be present
-* origin description: Short description from where the string originates from
+* **Hash**: Used to identifly the string for replacement
+* **Translated string**: The string that will be displayed instead of the original
+* **Original string**: The original string, but not all characters may be present
+* **Origin description**: Short description from where the string originates from
 
 **Example:**
 ```csv
