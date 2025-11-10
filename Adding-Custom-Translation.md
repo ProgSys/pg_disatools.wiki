@@ -10,21 +10,21 @@ It is possible to create a mod that translates the game strings into a different
 
 ## How it works
 
-The translation works by intersecting the function that draws the text and replacing its text argument with a translated string. This makes it possible to replace every string in game.
+The translation system works by intercepting the function responsible for rendering text and replacing its text argument with a translated string. This allows every in-game string to be replaced dynamically.
 
 > [!WARNING]
-> Currently only the **new** UI can be replaced as its the only one that support utf8.
+> Currently only the **new** UI can be replaced as its the only one that support UTF-8.
 
-## Adding a translation
+## Adding a Translation
 
-To create a new character you need to create a .zip file inside `mod\CustomCharacters` with the following file structure.
+To create a new character you need to create a .zip file inside `mod\CustomCharacters` with the following file structure:
 
 | Name           | Description                                              |
 |----------------|----------------------------------------------------------|
 | mod.json       | Declares your mod                                        |
 | translation    | Folder with your translated .csv files (utf8 encoded)    |
 
-The json file is where you declare all the resources and the used csv files. You can find a full [example](#example-json) below.
+The 'mod.json' file defines all resources and references to your translation CSV files. You can find a full [example](#example-json) below.
 
 | Field          | Required | Description                                                     |
 |----------------|----------|-----------------------------------------------------------------|
@@ -33,23 +33,25 @@ The json file is where you declare all the resources and the used csv files. You
 | author         | Advised  | Name of mod creator                                             |
 | description    | Advised  | Mod description                                                 |
 | previewImage   | Advised  | Filename to png used as thumbnail, located inside "img" folder  |
-| translations   |          | List of filenames to csv files, located inside "translation" folder  |
+| translations   |          | A list of CSV filenames located inside the "translation" folder  |
 
 ## Getting started
 
-To get the basic translation file containing all story related strings you can run 'translationBase (tb)' command inside the F2 terminal. This will write a csv file to 'mod/CustomTranslation' folder.
+To generate the base translation file (containing all story-related strings), run the 'translationBase' ('tb') command from the F2 terminal.
+This will output a .csv file to the mod/CustomTranslation folder.
 
 > [!WARNING]
-> Make sure the 'mod/CustomTranslation' folder exists otherwise it will fail to write the file.
+> Ensure the 'mod/CustomTranslation' folder exists before running the command, otherwise, **the file cannot be written.**
 
-This base file will not contain all strings. To get more you can record strings present on screen via the 'translationRecord (tr)' command. Type 'tr' to start the recording and then again 'tr' to end the recording and to write the record to file.
+Note that the base file will not include every string. To capture additional text, you can record on-screen strings using the 'translationRecord' ('tr') command.
+Type 'tr' to start recording, and type 'tr' again to stop and save the results.
 
 > [!NOTE]
-> This will contain all strings on screen. Including strings that don't need to be translated like numbers. 
+> The recording will include all visible strings, including **non-translatable** elements like numbers.
 
 ## CSV file 
 
-Is a utf8 encoded csv file separated by a ';' with 4 columns:
+Translation files must be **UTF-8 encoded** CSVs, using a semicolon (';') as a separator and containing four columns:
 * hash: Used to identifly the string for replacement
 * translated string: The string that will be displayed instead of the original
 * original string: The original string, but not all characters may be present
