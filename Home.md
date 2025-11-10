@@ -33,6 +33,8 @@ Welcome to the pg_disatools wiki!
    * [Map-Editor](Map-Editor) 
 * Custom Characters:
    * [Adding a custom character](Adding-Custom-Characters)
+* Translation:
+   * [Adding a custom translation](Adding-Custom-Translation)
 * Some random stuff
    * [Issue about adding a new class](https://github.com/ProgSys/pg_disatools/issues/8)
    * [Out of memory game crash](Change-the-amount-of-memory-the-game-should-allocate-when-loading-game-data) 
