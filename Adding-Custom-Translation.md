@@ -1,0 +1,80 @@
+Prerelease: https://www.dropbox.com/scl/fi/uipzx2w36hg75eqaj5bfs/Disgaea-Tools-v1.0.9-alpha-prerelese.zip?rlkey=yyy0wuqfz3lmsyex039sx7amv&dl=0
+
+It is possible to create a mod that translates the game strings into a different language, [see example blow](#example-json).
+
+## Requirements
+
+* If you are missing Dll's then you might need to also install [Microsoft Visual C++ Redistributable 2022](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170) (Many games install it in the background so you may have it already)
+    * You need both X64 and X86 of the 2015–2022 Version
+* Run Mod Manager or Map Editor setup at least once
+
+## How it works
+
+The translation works by intersecting the function that draws the text and replacing its text argument with a translated string. This makes it possible to replace every string in game.
+
+> [!WARNING]
+> Currently only the **new** UI can be replaced as its the only one that support utf8.
+
+## Adding a translation
+
+To create a new character you need to create a .zip file inside `mod\CustomCharacters` with the following file structure.
+
+| Name           | Description                                              |
+|----------------|----------------------------------------------------------|
+| mod.json       | Declares your mod                                        |
+| translation    | Folder with your translated .csv files (utf8 encoded)    |
+
+The json file is where you declare all the resources and the used csv files. You can find a full [example](#example-json) below.
+
+| Field          | Required | Description                                                     |
+|----------------|----------|-----------------------------------------------------------------|
+| [id](#mod-id)  | Yes      | A unique UUID. Please generate a new one!!!                     |
+| name           | Yes      | Name of the character mod                                       |
+| author         | Advised  | Name of mod creator                                             |
+| description    | Advised  | Mod description                                                 |
+| previewImage   | Advised  | Filename to png used as thumbnail, located inside "img" folder  |
+| translations   |          | List of filenames to csv files, located inside "translation" folder  |
+
+## Getting started
+
+To get the basic translation file containing all story related strings you can run 'translationBase (tb)' command inside the F2 terminal. This will write a csv file to 'mod/CustomTranslation' folder.
+
+> [!WARNING]
+> Make sure the 'mod/CustomTranslation' folder exists otherwise it will fail to write the file.
+
+This base file will not contain all strings. To get more you can record strings present on screen via the 'translationRecord (tr)' command. Type 'tr' to start the recording and then again 'tr' to end the recording and to write the record to file.
+
+> [!NOTE]
+> This will contain all strings on screen. Including strings that don't need to be translated like numbers. 
+
+## CSV file 
+
+Is a utf8 encoded csv file separated by a ';' with 4 columns:
+* hash: Used to identifly the string for replacement
+* translated string: The string that will be displayed instead of the original
+* original string: The original string, but not all characters may be present
+* origin description: Short description from where the string originates from
+
+**Example:**
+```csv
+39a7768ec09c7bf1d2197d8296678dee;Iniciar;Start;Main menu;
+5e422c271d6d1e950e5b6b0f4bd57b97;Continuar;Continue;Main menu;
+52e0c986db07c4936675a2f80915afe7;Configurações;Settings;Main menu;
+aec95bec8bf6db33d94d93e0c1cb2ab8;Sair;Exit;Main menu;
+36e4b51ee89dcf11cddc26ee909a231b;Por favor, selecione para onde você gostaria de ir.;Please select where you would like to go.;Talk Script 41 (2002011, 0, 0); 
+b5879f0d9d530c90a9e136fe52788d77;Uau.;Wow.;Talk Script 1244 (105, 0, 0); 
+219a7bdff52161cfaa22e07be929b19b;Este é um lugar bem bonito.;This is a pretty nice place.;Talk Script 1244 (105, 0, 0); 
+```
+
+
+## Example Json
+
+```json
+{
+    "id": "c3e4a803-26d5-4050-9e6e-8f4f8fc9f2b2",
+    "name": "Translation Mod",
+    "author": "My Name",
+    "description": "Elum Epsum texto maxo",
+    "translations": ["translation.csv"]
+}
+```
