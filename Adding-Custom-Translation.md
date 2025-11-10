@@ -49,7 +49,7 @@ To generate the base translation file (containing all story-related strings), ru
 This will output a .csv file to the `mod/CustomTranslation` folder.
 
 > [!WARNING]
-> Ensure the 'mod/CustomTranslation' folder exists before running the command, otherwise, **the file cannot be written.**
+> Ensure the `mod/CustomTranslation` folder exists before running the command, otherwise, **the file cannot be written.**
 
 Note that the base file will not include every string. To capture additional text, you can record on-screen strings using the `translationRecord` (`tr`) command.
 Type `tr` to start recording, and type `tr` again to stop and save the results.
