@@ -46,7 +46,7 @@ You can have more then once CSV file for organizational purposes.
 ## Getting started
 
 To generate the base translation file (containing all story-related strings), run the `translationBase` (`tb`) command from [the F2 terminal](https://github.com/ProgSys/pg_disatools/wiki/Open-Terminal).
-This will output a .csv file to the mod/CustomTranslation folder.
+This will output a .csv file to the `mod/CustomTranslation` folder.
 
 > [!WARNING]
 > Ensure the 'mod/CustomTranslation' folder exists before running the command, otherwise, **the file cannot be written.**
