@@ -50,3 +50,6 @@ Welcome to the pg_disatools wiki!
 * Save file: 
   - https://github.com/Xkeeper0/disgaea-pc-tools 
   - https://zenhax.com/viewtopic.php%40t%3D4698.html
+* Translation: 
+  - https://github.com/Darkmet98/Pleinair
+  - https://steamcommunity.com/sharedfiles/filedetails/?id=2281932521
