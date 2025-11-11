@@ -5,6 +5,8 @@ It is possible to create a mod that translates the game strings into a different
 > [!WARNING]
 > The game new UI does support a wide range of UTF-8 characters, **but** not realy a good position for all of them.
 
+![alt](https://images.steamusercontent.com/ugc/16367066480677695350/87717D359D957924E7AAEAB24AC49179E8610749/?imw=5000&imh=5000&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=false)
+
 ## Requirements
 
 * If you are missing Dll's then you might need to also install [Microsoft Visual C++ Redistributable 2022](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170) (Many games install it in the background so you may have it already)
