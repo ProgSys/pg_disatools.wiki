@@ -109,7 +109,7 @@ struct DisaRenderObjectManager {
     uint32_t m_renderBlockIndex; // 0x76040 - 0 or 1
     float m_depthOffset;        // 0x76044
     float m_field0x76048;       // 0x76048
-    bool m_skipGlSetup;         // 0x7604c - When bulk rendered its is set to true as open gl setup is done for them all beforhand
+    bool m_skipGlSetup;         // 0x7604c - When bulk rendered its is set to true as openGL setup is done beforehand
     bool m_field0x7604d;        // 0x7604d
     bool m_field0x7604e;        // 0x7604e
     bool m_field0x7604f;        // 0x7604f
