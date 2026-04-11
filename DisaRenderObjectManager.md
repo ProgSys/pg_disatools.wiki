@@ -55,7 +55,7 @@ struct DisaRenderObjectTexParameter {
 struct DisaRenderObjectSettings {
     uint16_t stencilRef : 8;  // 0x00 [0–7]   - Stencil reference value
     uint16_t stencilMode : 3; // 0x00 [8–10]  - Stencil operation mode
-    uint16_t projIndex : 1;   // 0x00 [11]    - Projection selector
+    uint16_t projIndex : 1;   // 0x00 [11]    - Projection selector (for UI?)
     uint16_t blendMode : 4;   // 0x00 [12–15] - Blending mode
 };
 
