@@ -1,6 +1,6 @@
 DisaRenderObjectManager collects and manages a fixed-size pool of renderable objects (DisaRenderObject). Each object describes all data required for a single draw call, including geometry, textures, transforms, and render state.
 
-The function `FUN_00426770` will render the objects present in `m_renderObjectList` filtered by given flags. This is used to render the different layers in order, ui, characters, map geometry, etc.
+The function `FUN_00426770` will render the objects present in `m_renderObjectList` filtered by given flags. This is used to render the different layers in order: ui, characters, map geometry, etc.
 
 ```c++
 #pragma once
