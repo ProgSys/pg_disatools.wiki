@@ -1,6 +1,6 @@
 DisaRenderObjectManager collects and manages a fixed-size pool of renderable objects (DisaRenderObject). Each object describes all data required for a single draw call, including geometry, textures, transforms, and render state.
 
-```
+```c++
 #pragma once
 #include <glm/glm.hpp>
 #include <ranges>
