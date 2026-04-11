@@ -120,16 +120,16 @@ struct DisaRenderObjectManager {
     uint32_t m_field0x760e0;    // 0x760e0
 
     /**
+    * @brief Singleton accessor.
+    * @return Instance located at 0x005BB02C
+    */
+    static DisaRenderObjectManager* get();
+    /**
     * @brief Returns the active render object list as a range.
     */
     inline auto getRenderObjectList() {
         return std::ranges::subrange(m_renderObjectList.begin(), std::next(m_renderObjectList.begin(), m_renderObjectListSize));
     }
-    /**
-    * @brief Singleton accessor.
-    * @return Instance located at 0x005BB02C
-    */
-    static DisaRenderObjectManager* get();
     /**
     * @brief Will add a new render object that used VertexBasic as its mesh type
     * Original function: FUN_00425df0
