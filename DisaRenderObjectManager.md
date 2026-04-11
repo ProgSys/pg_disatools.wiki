@@ -133,9 +133,8 @@ struct DisaRenderObjectManager {
     /**
     * @brief Will add a new render object that used VertexBasic as its mesh type
     * Original function: FUN_00425df0
-    * @param customData If set to true then the mesh data will directly be send to renderer wihtout checking if it needs to be moved into game buffer 
     */
     void submitVertexBasic(float param_1, int* textureDataPtr, void* geometryData, int triangleCount, short sizeUniforms, int param_6, glm::mat4* modelMatrix, bool isPerspective, bool depthMaskEnabled,
-        float poligonOffset, int stencilMode, unsigned char stencilRef, bool param_13, bool customData);
+        float poligonOffset, int stencilMode, unsigned char stencilRef, bool param_13);
 };
 ```
