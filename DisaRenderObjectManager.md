@@ -65,16 +65,16 @@ struct DisaRenderObjectSettings {
 */
 struct DisaRenderObject {
     uint32_t m_type;            // 0x00
-    float m_depth;              // 0x04 sortorder or type? 
+    float m_depth;              // 0x04 - sortorder or type? 
     float m_field0x8;           // 0x08
     DisaRenderObjectSettings m_renderSettingsBitMask; // 0x0c - Packed render state
     uint16_t m_uniformSize;     // 0x0e
-    int32_t m_field0x10;        // 0x10 vertexCount
-    int32_t* m_field0x14;       // 0x14 texture
-    DisaRenderObjectTexParameter m_textureInfo; // 0x18 texture
-    float* m_meshData;          // 0x1c data to a list of VertexSolidColor, VertexBasic or VertexWithNormal
-    glm::mat4* m_modelMatrix;   // 0x20 modelMatrix?
-    glm::mat4* m_projectionMatrix; // 0x24 optional custom projection matrix (is mostly null)
+    int32_t m_field0x10;        // 0x10 - vertexCount
+    int32_t* m_field0x14;       // 0x14 - texture
+    DisaRenderObjectTexParameter m_textureInfo; // 0x18 - texture
+    float* m_meshData;          // 0x1c - data to a list of VertexSolidColor, VertexBasic or VertexWithNormal
+    glm::mat4* m_modelMatrix;   // 0x20 - modelMatrix?
+    glm::mat4* m_projectionMatrix; // 0x24 - optional custom projection matrix (is mostly null)
     bool m_isPerspective;       // 0x28 - True: 3D, False: UI (orthographic)
     bool m_field0x29;           // 0x29
     bool m_depthTestEnabled;    // 0x2a - Depth test enable
@@ -97,7 +97,7 @@ struct DisaRenderObjectManager {
     glm::vec3* m_center;        // 0x04 - camera center
     glm::vec3* m_field0x8;      // 0x08
     glm::vec3* m_field0xc;      // 0x0c
-    glm::vec3 m_lookDir;        // 0x10 - Camera forward direction
+    glm::vec3 m_lookDir;        // 0x10 - camera forward direction
     uint32_t m_field0x14;       // 0x14
     uint32_t m_prevRenderObjectListSize; // 0x18 - stores the last m_renderObjectListSize
     std::array<DisaRenderObject, 4096> m_renderObjects; //0x24 - Two blocks each max 2048 items, split at middle
@@ -133,7 +133,7 @@ struct DisaRenderObjectManager {
         return std::ranges::subrange(m_renderObjectList.begin(), std::next(m_renderObjectList.begin(), m_renderObjectListSize));
     }
     /**
-    * @brief Will add a new render object that used VertexBasic as its mesh type
+    * @brief Will add a new render object that uses VertexBasic as its mesh type
     * Original function: FUN_00425df0
     */
     void submitVertexBasic(float param_1, int* textureDataPtr, void* geometryData, int triangleCount, short sizeUniforms, int param_6, glm::mat4* modelMatrix, bool isPerspective, bool depthMaskEnabled,
