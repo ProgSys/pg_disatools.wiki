@@ -3,7 +3,7 @@
 It is possible to create a mod that translates the game strings into a different language, [see example blow](#example-json).
 
 > [!WARNING]
-> The game new UI does support a wide range of UTF-8 characters, **but** not realy a good position for all of them.
+> This feature is still in testing.
 
 ![alt](https://images.steamusercontent.com/ugc/16367066480677695350/87717D359D957924E7AAEAB24AC49179E8610749/?imw=5000&imh=5000&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=false)
 
@@ -28,6 +28,7 @@ To create a new character you need to create a .zip file inside `mod\CustomChara
 |----------------|----------------------------------------------------------|
 | mod.json       | Declares your mod                                        |
 | translation    | Folder with your translated .csv files (utf8 encoded)    |
+| fonts          | Folder with your custom font                             |
 
 > [!NOTE]
 > Yes its a bit strange but it must be located in `CustomCharacters` folder. Its the folder for all general mods.
@@ -42,6 +43,11 @@ The 'mod.json' file defines all resources and references to your translation CSV
 | description    | Advised  | Mod description                                                 |
 | previewImage   | Advised  | Filename to png used as thumbnail, located inside "img" folder  |
 | [translations](#CSV-file)   |          | A list of CSV filenames located inside the "translation" folder  |
+| font           | Optional | Filename of a custom font located in 'fonts' folder  |
+| fontOffsetX    | Optional | Global x offset of your custom font |
+| fontOffsetY    | Optional | Global y offset of your custom font |
+| fontScaleX     | Optional | Global x scale of your custom font |
+| fontScaleY     | Optional | Global y scale of your custom font |
 
 You can have more then once CSV file for organizational purposes. 
 
@@ -58,6 +64,51 @@ Type `tr` to start recording, and type `tr` again to stop and save the results.
 
 > [!NOTE]
 > The recording will include all visible strings, including **non-translatable** elements like numbers.
+Font
+
+While the default game font support many characters, they are often placed incorrectly. And some characters might be missing entirely. To fixed this you can define a custom font to be loaded and used instead.
+Place your font file in the 'fonts' folder to make it available to the game.
+
+You can further fine-tune its appearance by adjusting the following settings:
+'fontOffsetX', 'fontOffsetY', 'fontScaleX', and 'fontScaleY'.
+Please note game icons are not scaled.
+
+If your translation includes special characters, be sure to add them to the hash entry with the value 0 (see the CSV file). Otherwise, they may not appear immediately or may only display after restarting the game.
+
+> [!WARNING]
+> In some cases, the font cache may become corrupted. If this happens, close the game and delete the cache files located in 'resources/cache'.
+
+## Icons
+
+Some utf-8 characters are reserved for special icons:
+
+| Character | UTF-8 bytes | Description 
+| --------- | ----------: | ----------------------: 
+| `□`       |  `E2 96 A1` | Controller square mapping
+| `△`       |  `E2 96 B3` | Controller triangle mapping
+| `×`       |     `C3 97` | Controller x mapping
+| `○`       |  `E2 97 8B` | Controller circle mapping
+| `L1`      |  `...`      | Controller L1 mapping
+| `R1`      |  `...`      | Controller R1 mapping
+| `①`       |  `E2 91 A0` |
+| `②`       |  `E2 91 A1` |
+| `③`       |  `E2 91 A2` |
+| `④`       |  `E2 91 A3` |
+| `⑤`       |  `E2 91 A4` |
+| `⑥`       |  `E2 91 A5` |
+| `⑦`       |  `E2 91 A6` |
+| `⑧`       |  `E2 91 A7` |
+| `⑨`       |  `E2 91 A8` |
+| `⑩`       |  `E2 91 A9` |
+| `⑪`       |  `E2 91 AA` |
+| `⑫`       |  `E2 91 AB` |
+| `⑭`       |  `E2 91 AD` |
+| `⑮`       |  `E2 91 AE` |
+| `⑯`       |  `E2 91 AF` |
+| `⑰`       |  `E2 91 B0` |
+| `⑱`       |  `E2 91 B1` |
+| `⑲`       |  `E2 91 B2` |
+| `⑳`       |  `E2 91 B3` |
 
 ## CSV file 
 
@@ -67,8 +118,11 @@ Translation files must be **UTF-8 encoded** CSVs, using a semicolon (`;`) as a s
 * **Original string**: The original string, but not all characters may be present
 * **Origin description**: Short description from where the string originates from
 
+The entry with the hash value '0' is reserved for preloading special characters. If your translated text includes any special characters, **please make sure to add them there**. Otherwise, they may not appear immediately or could require restarting the game to display correctly.
+
 **Example:**
 ```csv
+0;çõêäö;Character cache;Add your special characters here;
 39a7768ec09c7bf1d2197d8296678dee;Iniciar;Start;Main menu;
 5e422c271d6d1e950e5b6b0f4bd57b97;Continuar;Continue;Main menu;
 52e0c986db07c4936675a2f80915afe7;Configurações;Settings;Main menu;
