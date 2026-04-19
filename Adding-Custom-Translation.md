@@ -124,10 +124,12 @@ The controller icons dynamically switch depending on used input. `L1` and `L2` a
 ## CSV file 
 
 Translation files must be **UTF-8 encoded** CSVs, using a semicolon (`;`) as a separator and containing four columns:
-* **Hash**: Used to identifly the string for replacement
-* **Translated string**: The string that will be displayed instead of the original
-* **Original string**: The original string, but not all characters may be present
-* **Origin description**: Short description from where the string originates from
+* **Hash**: **Mandatory.** Used to identifly the string for replacement
+* **Translated string**: **Mandatory.** The string that will be displayed instead of the original
+* **Original string**: Optinal. The original string, but not all characters may be present
+* **Origin description**: Optinal. Short description from where the string originates from
+
+The first two columns must be present (hash and translated string), everything else can be removed.
 
 The entry with the hash value `0` is reserved for preloading special characters. If your translated text includes any special characters, **please make sure to add them there**. Otherwise, they may not appear immediately or could require restarting the game to display correctly.
 
