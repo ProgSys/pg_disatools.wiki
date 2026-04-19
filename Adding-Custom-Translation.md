@@ -64,7 +64,8 @@ Type `tr` to start recording, and type `tr` again to stop and save the results.
 
 > [!NOTE]
 > The recording will include all visible strings, including **non-translatable** elements like numbers.
-Font
+
+## Font
 
 While the default game font support many characters, they are often placed incorrectly. And some characters might be missing entirely. To fixed this you can define a custom font to be loaded and used instead.
 Place your font file in the 'fonts' folder to make it available to the game.
