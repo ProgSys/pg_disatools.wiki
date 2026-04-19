@@ -1,4 +1,4 @@
-# Prerelease: https://www.dropbox.com/scl/fi/uipzx2w36hg75eqaj5bfs/Disgaea-Tools-v1.0.9-alpha-prerelese.zip?rlkey=yyy0wuqfz3lmsyex039sx7amv&dl=0
+# Prerelease: SOON
 
 It is possible to create a mod that translates the game strings into a different language, [see example blow](#example-json).
 
