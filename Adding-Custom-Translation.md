@@ -48,6 +48,8 @@ The 'mod.json' file defines all resources and references to your translation CSV
 | fontOffsetY    | Optional | Global y offset of your custom font |
 | fontScaleX     | Optional | Global x scale of your custom font |
 | fontScaleY     | Optional | Global y scale of your custom font |
+| [iconOffsetX](#Icons)    | Optional | Global x offset of icons in custom font |
+| [iconOffsetY](#Icons)    | Optional | Global y offset of icons in custom font |
 
 You can have more then once CSV file for organizational purposes. 
 
@@ -82,6 +84,8 @@ If your translation includes special characters, be sure to add them to the hash
 ## Icons
 
 Some utf-8 characters are reserved for special icons:
+
+You can fine tune the location of the icons when a custom font is used via `iconOffsetX` and `iconOffsetY`. Most likely you only need to adjust `iconOffsetY` by entering a negative value to move the icons upwards, so they are centered with the text. 
 
 | Character | UTF-8 bytes | Description 
 | --------- | ----------: | ----------------------: 
