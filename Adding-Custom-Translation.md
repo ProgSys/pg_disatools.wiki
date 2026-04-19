@@ -91,25 +91,27 @@ Some utf-8 characters are reserved for special icons:
 | `○`       |  `E2 97 8B` | Controller circle mapping
 | `L1`      |  `...`      | Controller L1 mapping
 | `R1`      |  `...`      | Controller R1 mapping
-| `①`       |  `E2 91 A0` |
-| `②`       |  `E2 91 A1` |
-| `③`       |  `E2 91 A2` |
-| `④`       |  `E2 91 A3` |
-| `⑤`       |  `E2 91 A4` |
-| `⑥`       |  `E2 91 A5` |
-| `⑦`       |  `E2 91 A6` |
-| `⑧`       |  `E2 91 A7` |
-| `⑨`       |  `E2 91 A8` |
-| `⑩`       |  `E2 91 A9` |
-| `⑪`       |  `E2 91 AA` |
-| `⑫`       |  `E2 91 AB` |
-| `⑭`       |  `E2 91 AD` |
-| `⑮`       |  `E2 91 AE` |
-| `⑯`       |  `E2 91 AF` |
-| `⑰`       |  `E2 91 B0` |
-| `⑱`       |  `E2 91 B1` |
-| `⑲`       |  `E2 91 B2` |
-| `⑳`       |  `E2 91 B3` |
+| `①`       |  `E2 91 A0` | Fist
+| `②`       |  `E2 91 A1` | Sword
+| `③`       |  `E2 91 A2` | Spear
+| `④`       |  `E2 91 A3` | Bow
+| `⑤`       |  `E2 91 A4` | Pistol
+| `⑥`       |  `E2 91 A5` | Axe
+| `⑦`       |  `E2 91 A6` | Staff
+| `⑧`       |  `E2 91 A7` | Sword/Staff special
+| `⑨`       |  `E2 91 A8` | Poison
+| `⑩`       |  `E2 91 A9` | Parallelized (zzz)
+| `⑪`       |  `E2 91 AA` | Red question mark
+| `⑫`       |  `E2 91 AB` | Green swirl
+| `⑭`       |  `E2 91 AD` | Gray/Lightgreen Geo Panel
+| `⑮`       |  `E2 91 AE` | Red Geo Panel
+| `⑯`       |  `E2 91 AF` | Green Geo Panel
+| `⑰`       |  `E2 91 B0` | Blue Geo Panel
+| `⑱`       |  `E2 91 B1` | Yellow Geo Panel
+| `⑲`       |  `E2 91 B2` | Magenta Geo Panel
+| `⑳`       |  `E2 91 B3` | Cyan Geo Panel
+
+The controller icons dynamically switch depending on used input.
 
 ## CSV file 
 
