@@ -68,16 +68,16 @@ Type `tr` to start recording, and type `tr` again to stop and save the results.
 ## Font
 
 While the default game font support many characters, they are often placed incorrectly. And some characters might be missing entirely. To fixed this you can define a custom font to be loaded and used instead.
-Place your font file in the 'fonts' folder to make it available to the game.
+Place your font file in the `fonts` folder to make it available to the game.
 
 You can further fine-tune its appearance by adjusting the following settings:
-'fontOffsetX', 'fontOffsetY', 'fontScaleX', and 'fontScaleY'.
+`fontOffsetX`, `fontOffsetY`, `fontScaleX`, and `fontScaleY`.
 Please note game icons are not scaled.
 
-If your translation includes special characters, be sure to add them to the hash entry with the value 0 (see the CSV file). Otherwise, they may not appear immediately or may only display after restarting the game.
+If your translation includes special characters, be sure to add them to the hash entry with the value `0` (see the CSV file). Otherwise, they may not appear immediately or may only display after restarting the game.
 
 > [!WARNING]
-> In some cases, the font cache may become corrupted. If this happens, close the game and delete the cache files located in 'resources/cache'.
+> In some cases, the font cache may become corrupted. If this happens, close the game and delete the cache files located in `resources/cache`.
 
 ## Icons
 
@@ -119,7 +119,7 @@ Translation files must be **UTF-8 encoded** CSVs, using a semicolon (`;`) as a s
 * **Original string**: The original string, but not all characters may be present
 * **Origin description**: Short description from where the string originates from
 
-The entry with the hash value '0' is reserved for preloading special characters. If your translated text includes any special characters, **please make sure to add them there**. Otherwise, they may not appear immediately or could require restarting the game to display correctly.
+The entry with the hash value `0` is reserved for preloading special characters. If your translated text includes any special characters, **please make sure to add them there**. Otherwise, they may not appear immediately or could require restarting the game to display correctly.
 
 **Example:**
 ```csv
