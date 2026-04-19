@@ -89,8 +89,8 @@ Some utf-8 characters are reserved for special icons:
 | `△`       |  `E2 96 B3` | Controller triangle mapping
 | `×`       |     `C3 97` | Controller x mapping
 | `○`       |  `E2 97 8B` | Controller circle mapping
-| `L1`      |  `...`      | Controller L1 mapping
-| `R1`      |  `...`      | Controller R1 mapping
+| `L1`      |  `2 chars`  | Controller L1 mapping
+| `R1`      |  `2 chars`  | Controller R1 mapping
 | `①`       |  `E2 91 A0` | Fist
 | `②`       |  `E2 91 A1` | Sword
 | `③`       |  `E2 91 A2` | Spear
