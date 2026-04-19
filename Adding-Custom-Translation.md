@@ -111,7 +111,7 @@ Some utf-8 characters are reserved for special icons:
 | `⑲`       |  `E2 91 B2` | Magenta Geo Panel
 | `⑳`       |  `E2 91 B3` | Cyan Geo Panel
 
-The controller icons dynamically switch depending on used input. 'L1' and 'L2' are two characters.
+The controller icons dynamically switch depending on used input. `L1` and `L2` are two characters.
 
 ## CSV file 
 
