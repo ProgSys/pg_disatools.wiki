@@ -43,7 +43,7 @@ The 'mod.json' file defines all resources and references to your translation CSV
 | description    | Advised  | Mod description                                                 |
 | previewImage   | Advised  | Filename to png used as thumbnail, located inside "img" folder  |
 | [translations](#CSV-file)   |          | A list of CSV filenames located inside the "translation" folder  |
-| font           | Optional | Filename of a custom font located in 'fonts' folder  |
+| [font](#Font)           | Optional | Filename of a custom font located in 'fonts' folder  |
 | fontOffsetX    | Optional | Global x offset of your custom font |
 | fontOffsetY    | Optional | Global y offset of your custom font |
 | fontScaleX     | Optional | Global x scale of your custom font |
