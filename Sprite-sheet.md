@@ -84,11 +84,11 @@ For each Keyframe:
 
 | Type       | Size   | Description                                                       |
 |------------|--------|-------------------------------------------------------------------|
-| **uShort** | 4 byte | Layer index                                                       |
-| **uChar**  | 2 byte | Delay (ns?, s?)                                                   |
-| **uChar**  | 2 byte | Type: 1 - Start, 0 - Continue, 2 - End (End keyframe is not displayed?), 3 - effect marker? |
-| **uShort** | 4 byte | ingame x offset? (mostly 0)                                                 |
-| **uShort** | 4 byte | ingame y offset? (mostly 0)                                                 |
+| **uShort** | 2 byte | Layer index                                                       |
+| **uChar**  | 1 byte | Duration                                                          |
+| **uChar**  | 1 byte | Type: 1 - Start, 0 - Continue, 2 - End (End keyframe is not displayed?), 3 - effect marker? |
+| **uShort** | 2 byte | ingame x offset? (mostly 0)                                                 |
+| **uShort** | 2 byte | ingame y offset? (mostly 0)                                                 |
 
 
 
