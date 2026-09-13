@@ -78,7 +78,7 @@ Each command consists of a `op code` (byte) followed by char that indicates the 
 | fx64               | 64        | |||
 | SetActorPos        | 65        | Slot, Parent, X, Y, Z, Duration, Unknown                                                             | 2, 2, 2, 2, 2, 2, 1 byte     | [Set/Animate character position.](#SetActorPos)   |
 | fx66               | 66        | |||
-| SetActorAnimationSet | 67        | Slot, Animation Set ID, Facing override                                                                  | 1, 2, 2 byte                 | [Set character animation.](#SetActorAnimation)   |
+| SetActorAnimationSet | 67        | Slot, Animation Set ID, Facing override                                                                  | 1, 2, 2 byte                 | [Set character animation set.](#SetActorAnimationSet)   |
 | fx68               | 68        | |||
 | fx69               | 69        | |||
 | fx6a               | 6A        | |||
