@@ -86,11 +86,27 @@ For each Keyframe:
 |------------|--------|-------------------------------------------------------------------|
 | **uShort** | 2 byte | Layer index                                                       |
 | **uChar**  | 1 byte | Duration                                                          |
-| **uChar**  | 1 byte | Type: 1 - Start, 0 - Continue, 2 - End (End keyframe is not displayed?), 3 - effect marker? |
-| **uShort** | 2 byte | ingame x offset? (mostly 0)                                                 |
-| **uShort** | 2 byte | ingame y offset? (mostly 0)                                                 |
+| **uChar**  | 1 byte | Keyframe marker                                                   |
+| **uShort** | 2 byte | ingame x offset? (mostly 0)                                       |
+| **uShort** | 2 byte | ingame y offset? (mostly 0)                                       |
+
+### Keyframe marker  
+
+Is an enum that defines playback logic. So animation can auto pause or loop around a range.
+
+| Enum Name      | Value   | Description                                                       |
+|----------------|---------|-------------------------------------------------------------------|
+| **Empty**      | 0       | No behavior defined                                               |
+| **LoopStart**  | 1       | marks the beginning of the loop                                   |
+| **LoopEnd**    | 2       | marks the end of the loop, will auto jump to `LoopStart`          |
+| **AutoPause**  | 3       | Will auto pause, must be resumed by a script                      |
+
+The format uses a trick to combine markers. Lets say you want to `AutoPause` on very first frame, but also mark it as `LoopStart`. 
+Then a keyframe will be added with 0 duration:
+> [1:`Empty`] [0:`AutoPause`] [10:`LoopStart`]
 
 
+### Example
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Sprite%20sheet/blink_animation_preview.gif"/>
