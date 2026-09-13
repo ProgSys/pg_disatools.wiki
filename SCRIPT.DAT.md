@@ -78,18 +78,18 @@ Each command consists of a `op code` (byte) followed by char that indicates the 
 | fx64               | 64        | |||
 | SetActorPos        | 65        | Slot, Parent, X, Y, Z, Duration, Unknown                                                             | 2, 2, 2, 2, 2, 2, 1 byte     | [Set/Animate character position.](#SetActorPos)   |
 | fx66               | 66        | |||
-| SetActorAnimation  | 67        | Slot, Animation ID, Facing override                                                                  | 1, 2, 2 byte                 | [Set character animation.](#SetActorAnimation)   |
+| SetActorAnimationSet | 67        | Slot, Animation Set ID, Facing override                                                                  | 1, 2, 2 byte                 | [Set character animation.](#SetActorAnimation)   |
 | fx68               | 68        | |||
 | fx69               | 69        | |||
 | fx6a               | 6A        | |||
-| fx6b               | 6B        | |||
+| SetAnimationMode   | 6B        | Slot, Mode | 2, 1 byte |[Modefies animation set (combat, non combat).](#SetAnimationMode)|
 | SetActor           | 6D        | Slot, Sprite ID, Level, Allegiance                                                                   | 1, 2, 2, 1 byte              | [Spawn character.](#SetActor)   |
 | fx6e               | 6E        | Slot, ?|||
 | fx6f               | 6F, CC    | |||
 | fx70               | 70        | |||
 | fx71               | 71, CD    | |||
 | fx72               | 72, CE    | |||
-| RotateActor        | 73        | Slot, Duration, Rotation                                                                             | 1, 2, 2 byte                 | [Rotate character.](#RotateActor)   |
+| setActorRotation  | 73        | Slot, Duration, Rotation                                                                             | 1, 2, 2 byte                 | [Rotate character.](#RotateActor)   |
 | fx74               | 74, CF    | |||
 | fx77               | 77        | |||
 | fx78               | 78        | |||
@@ -324,25 +324,84 @@ Parent Slot index `0x0000` corresponds to the first character on the map, while 
 
 Coordinates are in OpenGL, thus Y defines the height. Every 120 units is equal to one tile. If the height (Y) is set, the character will fall until it hits the ground.
 
-If a duration is specified, the character will move to the new coordinates over the given time period. However, no animation will be played during this movement. To animate the character (e.g., walking), use the `SetActorAnimation` command.
+If a duration is specified, the character will move to the new coordinates over the given time period. However, no animation will be played during this movement. To animate the character (e.g., walking), use the `SetActorAnimationSet` command.
 
-## RotateActor
+## setActorRotation
 
 * *Op Code:* 73
 * *Construction:* 73 05 00 11 11 RR RR
 * *Arguments:* Slot, Duration, Rotation (Degree)
 
-Will rotate actor around Y axis over a given duration. Note the rotation is cumulative, means the rotation is not be set, but added to the existing value.
-Sprites will "somewhat" snap to the nearest 90° angle.
+Will rotate actor at slot around Y axis over a given duration. 
 
-## SetActorAnimation
+It supports three different modes decided by `duration` alone:
+| Duration | Mode | What happens |
+|----------|------|--------------|
+| `0` | **set** | Instantly sets the actors roatation |
+| `1` - `9999` | **rotateBy** | `rotation` is added over `duration` ticks, `rotation / duration` per tick |
+| `10000` and up | **rotateTo** | Turns to `rotation` over `duration - 10000` ticks |
+
+`rotateTo` runs straight from the angle the actor has at to the target. So not the shortest *angle* path. (`-90` to `180` will move over `0` and `90`)
+It does not pick the shorter way round, it takes the way the two numbers say.
+
+Sprites will "somewhat" snap to the nearest 90° angle and play a different sprite animation depending on `AnimationSet`.
+
+## SetActorAnimationSet
 
 * *Op Code:* 67 
 * *Construction:* 67 05 00 11 11 RR RR
-* *Arguments:* Slot, Animation ID, Facing override  
+* *Arguments:* Slot, Animation Set ID, Facing override  
 
-Sets the animation of an actor in the specified slot. I am not sure jet how the animation ids are defined, but for example ID 0 is 'idle' while 1 is 'walking'.
-With `Facing override` (0-3) you can specify the exact facing of the animation, if the animation supports that, regardless of the actor rotation.
+Sets the animation set of an actor in the specified slot. The `Set ID` is the id of the animation set (like `idle` or `walking`), while `facing override` sets the rotation of the actor. 
+
+[Animation mode](#SetAnimationMode) is set back to `Combat` as a side effect, which is why most
+cutscenes use is always followed by `SetAnimationMode(2)`. 
+
+Slot *202* animates every unit of the target group. Used for skills.
+
+### Set ID
+
+Here is a list of known animation set ids.
+
+| Code | Name | Combat base | Cutscene base | Info |
+|------|------|-------------|---------------|------|
+| 0 | IdleStanding | 1000 | 0 | |
+| 1 | Walking | 1010 | 10 | |
+| 2 | FastWalking | 1020 | 20 | In combat this is the frozen frame of an attack in mid air instead |
+| 3 | Jump | 1030 | 1030 | |
+| 4 | PunchAttack | 1500 | 1500 | The only set the actor's rank shifts, see below |
+| 5 | Hurt | 1060 | 1060 | |
+| 6 | VictoryPose | 1070 | 1070 | |
+| 7 | Skill | 1080 | 1080 | Monster only, many sprites do not have it |
+| 8 | Throw | 1090 | 1090 | |
+| 9 | VictoryJump | 1050 | 1050 | Usually continues with VictoryPose |
+| 10 | PunchFreezeFrame | 1610 | 1610 | Monster only |
+| 11 | SkillAlt | 1620 | 1620 | Monster only, many sprites do not have it |
+
+### Facing override 
+
+With `Facing override` (0-3) you can specify the exact facing of the actor, similar to `setActorRotation`. If the value is equal `10` then keeps the facing the actor currently has.
+> **Unconfirmed**. The turn is not instant. Unlike `setActorRotation`, what can set the value directly, this only sets the `target` rotation.
+
+## SetAnimationMode   
+
+* *Op Code:* 6B
+* *Construction:* 6B 03 00 00 11
+* *Arguments:* Slot, Mode
+
+Further refines what animation is selected from the [animation set](#SetActorAnimationSet). It picks which of the two base tables is read. 
+
+| Mode | Value | Description |
+|------|-----------|------------|
+| None | 0 | The sheet a pose named, the angle and the camera have no say |
+| Combat | 1 | Will use cutscene table  |
+| Cutscene | 2 | Will use cutscene table  |
+
+[SetActorAnimationSet](#SetActorAnimationSet) sets the mode to `1` and
+[SetActorPose](#SetActorPose) and [SetActorPoseDir](#SetActorPoseDir) set it to `0`, so the mode has
+to be written again every time one of those runs.
+
+Nearly every script uses `Cutscene`.
 
 ## SetMultRGBA
 
