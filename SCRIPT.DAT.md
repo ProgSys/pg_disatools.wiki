@@ -55,7 +55,7 @@ Each command consists of a `op code` (byte) followed by char that indicates the 
 | fx2a               | 2A        | |||
 | fx2b               | 2B        | |||
 | SetCameraPos       | 2C        | Parent, X, Y, Z, Duration                                                                            | 2, 2, 2, 2, 2 byte           | [Set/Animate camera look at position.](#SetCameraPos)   |
-| fx2d               | 2D        | |||
+| SetActorGravity    | 2D        | Slot, Gravity  |2, 2 byte | [How fast an actor falls.](#SetActorGravity) |
 | SetCameraRotation  | 2E        | |||
 | fx32               | 32        | |||
 | fx33               | 33        | |||
@@ -452,6 +452,17 @@ Not fully understood. Allows you to control who the camera (look at point) shoul
 Modifies the position the camera look at point (focus at point). The position is relative to the given parent, so basically it functions the same as [SetActorPos](#SetActorPos) but just for the camera.
 
 ![MapCameraExplanation](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Explanations/MapCameraExplanation.png)
+
+## SetActorGravity
+
+* *Op Code:* 2D
+* *Construction:* 2D 04 65 00 00 00
+* *Arguments:* Slot, Gravity
+
+Charactrers actually fall to the ground when for example [SetActorPos](#SetActorPos) sets them above the floor.
+The value is a percentage, with 0 letting the actor float. A negative value restores the engine internal default of about `0.163`.
+
+Slot 202 applies it to every unit of the target group.
 
 ## SetCameraZoom
 
