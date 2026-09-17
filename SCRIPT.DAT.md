@@ -42,7 +42,7 @@ Each command consists of a `op code` (byte) followed by char that indicates the 
 | fx0e               | 0E        | |||
 | LoadTalkScript     | 11        | scriptId, dungeonId, unknownFlag                                                                     | 3, 2, 2 byte                 | Loads talk script into memory                                                                                                                                                                           |
 | RunScript          | 12        | Script ID                                                                                            | 3 byte                       | [Execute another script.](#RunScript)   |
-| fx15               | 15        | |||
+| SetDungeon         | 15        | Dungeon ID |2 byte |[Will load the map with the given id.](#SetDungeon)|
 | fx16               | 16        | |||
 | fx17               | 17        | |||
 | fx18               | 18        | |||
@@ -421,6 +421,14 @@ For Example, if green is set to 0 then the sprite will loose all green color:
 * *Arguments:* Script ID
 
 Run another script from SCRIPT.DAT. The script ID is the one defined in the [header](#Header).
+
+## SetDungeon
+
+* *Op Code:* 15
+* *Construction:* 15 02 FF FF
+* *Arguments:* Dungeon ID
+
+Loads map with given id. The map is addressed as `id / 100` and `id % 100`, but in effect its the same id found in the file names.
 
 ## SetCameraMode
 
