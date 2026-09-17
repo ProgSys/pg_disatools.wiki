@@ -324,7 +324,7 @@ Parent Slot index `0x0000` corresponds to the first character on the map, while 
 
 Coordinates are in OpenGL, thus Y defines the height. Every 120 units is equal to one tile. If the height (Y) is set, the character will fall until it hits the ground.
 
-If a duration is specified, the character will move to the new coordinates over the given time period. However, no animation will be played during this movement. To animate the character (e.g., walking), use the `SetActorAnimationSet` command.
+If a duration is specified, the character will move to the new coordinates over the given time period. The `walking`animation set (see `SetActorAnimationSet`) will automatically be set during the move.
 
 ## setActorRotation
 
