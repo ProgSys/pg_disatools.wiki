@@ -456,7 +456,7 @@ Modifies the position the camera look at point (focus at point). The position is
 ## SetActorGravity
 
 * *Op Code:* 2D
-* *Construction:* 2D 04 65 00 00 00
+* *Construction:* 2D 04 SS SS GG GG
 * *Arguments:* Slot, Gravity
 
 Charactrers actually fall to the ground when for example [SetActorPos](#SetActorPos) sets them above the floor.
