@@ -1,5 +1,3 @@
-# KM3
-
 The KM3 format is an archive of models, used only by `EFFECT.KM3`. It holds the visuals the game
 plays for spells and attacks: explosions, glows, sparks, rings, flames and lightning.
 
