@@ -13,6 +13,7 @@ Welcome to the pg_disatools wiki!
     * NAME.DAT - [NAME.DAT](NAME.DAT) 
     * TALK.DAT - [TALK.DAT](TALK.DAT)
     * MPD - [Map file](Map-file)
+    * KM3 - [Model Archive](KM3) (EFFECT.KM3)
 * **Partially known:**
  * Disgaea 1:
     * IMY - [IMY](IMY)
