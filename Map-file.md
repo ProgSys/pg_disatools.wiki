@@ -4,8 +4,6 @@ Based on these Original findings:
 
 # MPD
 
-Write it better so its easyer to understand:
-
 The MPD format serves as a container that holds all the map's information, including the placement of tiles and enemies. Tiles are organized into chunks, each containing a certain number of tiles, but with a fixed number of objects (models) and event tile markings. Textures and the geometry of the object themself are stored in separate MPP files. One containing the original low-resolution (SD) textures, and another, prefixed with "NEW_", that includes the high-definition (HD) textures.
 
 # File structure
