@@ -460,6 +460,8 @@ Animations can have internal loops and markers for wait. For example in the game
 
 If animation is not yet parked then it **waits until the animation has parked** to then continue.
 
+Using this command badly can softlock the game. Or when a marker is missing.
+
 ## SetActorAnimationMode   
 
 * *Op Code:* 6B
