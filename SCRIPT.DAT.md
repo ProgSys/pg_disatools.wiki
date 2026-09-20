@@ -15,6 +15,58 @@ Original work has been done by **Krisan Thyme** by his [Toolpack](https://steamc
 
 Next there is a list of **addresses** (4 byte) flowered by a equal length list of **Ids** (4 byte). Afterwards the binary script data starts.
 
+## Slots
+
+A *Slot* selects the actor a command acts on. 
+
+| Slot        | Meaning                                                                        |
+|-------------|--------------------------------------------------------------------------------|
+| 0 - 63      | Unit placed by the map itself (`.MPD` actor index).                            |
+| 64 - 95     | [Script actor, private to the running script.](#Script slots) |
+| 101 - 108   | Entry 0 - 7 of the *acting* group of the current event.                        |
+| 151         | First entry of the *target* group, so the unit a skill is aimed at.            |
+| 160 - 191   | Entry 0 - 31 of the event's third unit list, see [variables](#Variables) 60300. |
+| 200         | The object the script was started on.                                          |
+| 202         | Not a single actor: "every unit of the target group", accepted by most actor commands. |
+| 203         | Not a single actor: the map's teleporter panel, used as a position parent.     |
+| 204         | First entry of the acting group, same actor as 101.                           |
+| 210         | Not a single actor: the stored event position, used as a position parent.      |
+
+Commands that use a slot outside the defined range are usualy skipped (`Nop`) or the game just crashes. 
+
+### Actor storage
+
+The slots are no more then a reference (a pointer) the actors are actual stored in a seperate **fixed array of 64 records**. 
+That array exists for as long as the game runs and entries are only flaged to be **free** or **in use**  (byte is 0 or 1).
+
+Commands like [SetActor](#SetActor) and [SetActorSprite](#SetActorSprite) walk the array for the first record that is free and override its memory. 
+And then write that index into the slot so the number can be found again. If all 64 records are in use the command quietly does nothing.
+
+### Script slots
+
+Slots 64 to 95 are not global slots they are reseved for the current running script chain. Map logic or other script chains can not see or find those slots.
+When the script chain ends the slots are released which is what makes a cutscene's cast disappear at its end without a command for it.
+
+All script slots use there own seperete **fixed array of 64 records**. So they don't mix with map slots.
+
+## The camera
+
+The camera is an **orbit camera**: Diefined over a *look at point*, a *pitch*, a *yaw* and a *distance*
+
+Every game tick the *eye* positon is then computed:
+
+```
+horizontal = |distance * cos(pitch)|
+eye.y = center.y + distance * sin(pitch)
+eye.x = center.x - horizontal * sin(yaw)
+eye.z = center.z - horizontal * cos(yaw)
+```
+
+The camera starts every scene at distance 750, pitch -30, yaw 0 and lens [(fov) 320](#SetCameraFOV). 
+Almost every script then opens with pitch -30 and yaw -45, which looks at the map diagonally from above, one corner towards the viewer.
+
+![MapCameraExplanation](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Explanations/MapCameraExplanation.png)
+
 # Commands overview (known so far)
 
 Each command consists of a `op code` (byte) followed by char that indicates the size of the body (`body size`) that contains the arguments. 
@@ -50,13 +102,13 @@ Each command consists of a `op code` (byte) followed by char that indicates the 
 | fx23               | 23        | |||
 | fx24               | 24        | |||
 | SetCursorPos       | 27        | Parent, X, Z, Duration                                                                               | 2, 2, 2, 2 byte              | [Set/Animate the cursor position.](#SetCursorPos)   |
-| SetCameraMode?     | 28        | Mode                                                                                                 | 1 byte                       | [Set the behaviour of the camera.](#SetCameraMode)                  |
+| SetCameraMode      | 28        | Mode                                                                                                 | 1 byte                       | [Set the behaviour of the camera.](#SetCameraMode)                  |
 | SetCameraZoom      | 29        | Duration, Distance to focus point                                                                    | 2, 2 byte                    | [Set/Animate camera's distance from look at position.](#SetCameraZoom)   |
-| fx2a               | 2A        | |||
-| fx2b               | 2B        | |||
+| RotateCamera       | 2A        | Duration, Rot X, Rot Y, Rot Z |2, 2, 2, 2 byte |[Rotate the camera by an angle.](#RotateCamera) |
+| SetCameraFOV       | 2B        | Duration, Value | 2, 2 byte  | [Animate the camera's FOV.](#SetCameraFOV) |
 | SetCameraPos       | 2C        | Parent, X, Y, Z, Duration                                                                            | 2, 2, 2, 2, 2 byte           | [Set/Animate camera look at position.](#SetCameraPos)   |
 | SetActorGravity    | 2D        | Slot, Gravity  |2, 2 byte | [How fast an actor falls.](#SetActorGravity) |
-| SetCameraRotation  | 2E        | |||
+| SetCameraRotation  | 2E        | Duration, Rot X, Rot Y, Rot Z  | 2, 2, 2, 2 byte |[Rotate the camera to a target angle.](#SetCameraRotation)  |
 | fx32               | 32        | |||
 | fx33               | 33        | |||
 | fx34               | 34        | |||
@@ -89,7 +141,7 @@ Each command consists of a `op code` (byte) followed by char that indicates the 
 | fx70               | 70        | |||
 | fx71               | 71, CD    | |||
 | fx72               | 72, CE    | |||
-| setActorRotation  | 73        | Slot, Duration, Rotation                                                                             | 1, 2, 2 byte                 | [Rotate character.](#RotateActor)   |
+| SetActorRotation  | 73        | Slot, Duration, Rotation                                                                             | 1, 2, 2 byte                 | [Rotate character.](#RotateActor)   |
 | fx74               | 74, CF    | |||
 | fx77               | 77        | |||
 | fx78               | 78        | |||
@@ -326,7 +378,7 @@ Coordinates are in OpenGL, thus Y defines the height. Every 120 units is equal t
 
 If a duration is specified, the character will move to the new coordinates over the given time period. The `walking`animation set (see `SetActorAnimationSet`) will automatically be set during the move.
 
-## setActorRotation
+## SetActorRotation
 
 * *Op Code:* 73
 * *Construction:* 73 05 00 11 11 RR RR
@@ -380,8 +432,8 @@ Here is a list of known animation set ids.
 
 ### Facing override 
 
-With `Facing override` (0-3) you can specify the exact facing of the actor, similar to `setActorRotation`. If the value is equal `10` then keeps the facing the actor currently has.
-> **Unconfirmed**. The turn is not instant. Unlike `setActorRotation`, what can set the value directly, this only sets the `target` rotation.
+With `Facing override` (0-3) you can specify the exact facing of the actor, similar to `SetActorRotation`. If the value is equal `10` then keeps the facing the actor currently has.
+> **Unconfirmed**. The turn is not instant. Unlike `SetActorRotation`, what can set the value directly, this only sets the `target` rotation.
 
 ## SetAnimationMode   
 
@@ -436,12 +488,22 @@ Loads map with given id. The map is addressed as `id / 100` and `id % 100`, but 
 * *Construction:* 28 01 00 
 * *Arguments:* Mode
 
-Not fully understood. Allows you to control who the camera (look at point) should follow.
-*Options:*
-* 0: Normal mode? 
-* 1: Disabled?
-* 2: Follow player character
-* 3: Follow target enemy (like of a skill)
+Decides which unit the camera's look at point follows.
+
+| Mode | Behaviour |
+|------|-----------|
+| 0    | Follow the map cursor, at the cursor height lifted by 9 units |
+| 1    | Follow nothing |
+| 2    | Follow the acting unit, the same unit [slot](#Slots) 204 names  |
+| 3    | Follow the target unit, the same unit [slot](#Slots) 151 names, the one a skill is aimed at |
+
+What is considered *acting/target unit* is evaluated on command call, by writing the actors slot into a global variable (snapshot). 
+So even if acting unit changes it still will follow the old unit until this command is called again.
+
+So command itself does nothing more than store the choice. The following is done by the map loop, which runs once a frame and, for any mode but 1, moves the camera's look at point towards whatever the mode names. 
+It does that with the same move as [SetCameraPos](#SetCameraPos) performs, so a script can undo or overrule it with that command as well.
+
+The duration is set to `5 x distance in tiles`, thus the camera trails its subject rather than sticking to it.
 
 ## SetCameraPos
 
@@ -450,8 +512,6 @@ Not fully understood. Allows you to control who the camera (look at point) shoul
 * *Arguments:* Parent, X, Y, Z, Duration
 
 Modifies the position the camera look at point (focus at point). The position is relative to the given parent, so basically it functions the same as [SetActorPos](#SetActorPos) but just for the camera.
-
-![MapCameraExplanation](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Explanations/MapCameraExplanation.png)
 
 ## SetActorGravity
 
@@ -464,6 +524,20 @@ The value is a percentage, with 0 letting the actor float. A negative value rest
 
 Slot 202 applies it to every unit of the target group.
 
+## SetCameraRotation
+
+* *Op Code:* 2E
+* *Construction:* 2E 08 DD DD XX XX YY YY ZZ ZZ
+* *Arguments:* Duration, Rot X, Rot Y, Rot Z
+
+Rotates the camera to the given angles, in whole degrees, over `Duration` ticks. `Rot X` is the pitch, negative looking down, and `Rot Y` the yaw. `Rot Z` is a roll the eye (in every game script its 0).
+
+Unlike [RotateCamera](#RotateCamera) this rotation takes the short way round. A duration of 0 sets the angles at once.
+
+Nearly every use is `-30, -45, 0`, which is the view the game starts a scene in.
+
+In [SetActorRotation](#SetActorRotation) they backed the two rotation modes into one command using the `Duration` to distinguish. For the camera they provided two distinct commands. Strange devs.
+
 ## SetCameraZoom
 
 * *Op Code:* 29  
@@ -471,6 +545,36 @@ Slot 202 applies it to every unit of the target group.
 * *Arguments:* Duration, Distance to focus point
 
 Modifies the distance of the camera from the look at point (focus at point). The higher the value the more the map is zoomed out. Can be transitioned over a given duration.
+
+## RotateCamera
+
+* *Op Code:* 2A
+* *Construction:* 2A 08 DD DD XX XX YY YY ZZ ZZ
+* *Arguments:* Duration, Rot X, Rot Y, Rot Z
+
+Other then [SetCameraRotation](#SetCameraRotation) this totates the camera **by** the given angles (adds to current angle), in whole degrees, spread over `Duration` ticks.
+`Rot X` is the pitch and `Rot Y` the yaw, `Rot Z` is zero in every retail script.
+A duration of 0 is read as 1, which makes it a single tick jump.
+
+Unlike [SetCameraRotation](#SetCameraRotation) for an absolute angle this don't take the short way round, but turns by the given angles.
+
+## SetCameraFOV
+
+* *Op Code:* 2B
+* *Construction:* 2B 04 DD DD VV VV
+* *Arguments:* Duration, Value
+
+Animates the camera FOV over `Duration`. The value is scaled by 1/16 first, and a value of 0 selects the default of 320.
+
+The `Value` is a focal length, not a field of view: bigger means narrower. 
+The final FOV is computed this way:
+
+```
+half = (320 / value) * 0.075
+glFrustum(-half, half, -half * 0.5666667, half * 0.5666667, 1.0, 11600.0)
+```
+The near plane is 1, the far plane 1160 and the aspect is fixed at about 16:9.
+
 
 ## SetCursorPos
 
