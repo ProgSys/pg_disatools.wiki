@@ -575,7 +575,7 @@ The `Value` is a focal length, not a field of view: bigger means narrower.
 The final FOV is computed this way:
 
 ```
-lens = value / 16
+lens = value == 0 ? 320 : (int)(value / 16.0)
 half = (320 / lens) * 0.075
 glFrustum(-half, half, -half * 0.5666667, half * 0.5666667, 1.0, 11600.0)
 ```
