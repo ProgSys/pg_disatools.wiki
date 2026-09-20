@@ -575,11 +575,20 @@ The `Value` is a focal length, not a field of view: bigger means narrower.
 The final FOV is computed this way:
 
 ```
-half = (320 / value) * 0.075
+lens = value / 16
+half = (320 / lens) * 0.075
 glFrustum(-half, half, -half * 0.5666667, half * 0.5666667, 1.0, 11600.0)
 ```
 The near plane is 1, the far plane 1160 and the aspect is fixed at about 16:9.
 
+| Value    | Vertical field of view |
+|----------|------------------------|
+| 0        | 4.9°, the default |
+| 400      | 57° |
+| 800      | 30° |
+| 1000     | 25° |
+| 4000     | 6° |
+| 5120     | 4.9°, the default |
 
 ## SetCursorPos
 
