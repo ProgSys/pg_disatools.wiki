@@ -4,16 +4,7 @@ It is located at `SUBDATA.DAT->START.DAT`. `START.DAT` (needs to be [decompresse
 
 Original work has been done by **Krisan Thyme** by his [Toolpack](https://steamcommunity.com/app/405900/discussions/4/371918937281416805/).
 
-# File structure
-
-## Header
-
-| Type        | Size   | Description                                                   |
-|-------------|--------|---------------------------------------------------------------|
-| **uInt**    | 4 byte | Number of scripts                                             |
-| **uInt**    | 4 byte | Zero                                                          |
-
-Next there is a list of **addresses** (4 byte) flowered by a equal length list of **Ids** (4 byte). Afterwards the binary script data starts.
+# The basics
 
 ## Slots
 
@@ -66,6 +57,17 @@ The camera starts every scene at distance 750, pitch -30, yaw 0 and lens [(fov) 
 Almost every script then opens with pitch -30 and yaw -45, which looks at the map diagonally from above, one corner towards the viewer.
 
 ![MapCameraExplanation](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Explanations/MapCameraExplanation.png)
+
+# File structure
+
+## Header
+
+| Type        | Size   | Description                                                   |
+|-------------|--------|---------------------------------------------------------------|
+| **uInt**    | 4 byte | Number of scripts                                             |
+| **uInt**    | 4 byte | Zero                                                          |
+
+Next there is a list of **addresses** (4 byte) flowered by a equal length list of **Ids** (4 byte). Afterwards the binary script data starts.
 
 # Commands overview (known so far)
 
