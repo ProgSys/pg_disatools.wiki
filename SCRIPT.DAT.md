@@ -516,6 +516,8 @@ The duration is set to `5 x distance in tiles`, thus the camera trails its subje
 
 Modifies the position the camera look at point (focus at point). The position is relative to the given parent, so basically it functions the same as [SetActorPos](#SetActorPos) but just for the camera.
 
+![MapCameraExplanation](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Explanations/MapCameraExplanation.png)
+
 ## SetActorGravity
 
 * *Op Code:* 2D
