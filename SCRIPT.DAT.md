@@ -132,12 +132,12 @@ Each command consists of a `op code` (byte) followed by char that indicates the 
 | fx61               | 61        | |||
 | fx64               | 64        | |||
 | SetActorPos        | 65        | Slot, Parent, X, Y, Z, Duration, Unknown                                                             | 2, 2, 2, 2, 2, 2, 1 byte     | [Set/Animate character position.](#SetActorPos)   |
-| fx66               | 66        | |||
+| SetActorAnimation               | 66        |  Slot, Animation ID |2, 2 byte |[Set the actor to a specific animation](#SetActorAnimation) |
 | SetActorAnimationSet | 67        | Slot, Animation Set ID, Facing override                                                                  | 1, 2, 2 byte                 | [Set character animation set.](#SetActorAnimationSet)   |
 | fx68               | 68        | |||
 | fx69               | 69        | |||
 | fx6a               | 6A        | |||
-| SetAnimationMode   | 6B        | Slot, Mode | 2, 1 byte |[Modefies animation set (combat, non combat).](#SetAnimationMode)|
+| SetActorAnimationMode   | 6B        | Slot, Mode | 2, 1 byte |[Modefies animation set (combat, non combat).](#SetActorAnimationMode)|
 | SetActor           | 6D        | Slot, Sprite ID, Level, Allegiance                                                                   | 1, 2, 2, 1 byte              | [Spawn character.](#SetActor)   |
 | fx6e               | 6E        | Slot, ?|||
 | fx6f               | 6F, CC    | |||
@@ -401,6 +401,17 @@ It does not pick the shorter way round, it takes the way the two numbers say.
 
 Sprites will "somewhat" snap to the nearest 90° angle and play a different sprite animation depending on `AnimationSet`.
 
+## SetActorAnimation
+
+* *Op Code:* 66
+* *Construction:* 66 04 SS SS ID ID
+* *Arguments:* Slot, Animation ID
+
+Sets the animation of the actor in given slot explicitly. If `Animation ID` is **negative** then the sprite is mirrored horizontally. The loaded sprite must have that `Animation ID` for this command to work.
+This command also sets the [animation mode](#SetActorAnimationMode) to 0, so the is no automatic camera anbgle based animation selection any longer. The user must now do everything by himself.
+
+Many cutscenes use this command to play special animations, as they are often drawn just from one angle.
+
 ## SetActorAnimationSet
 
 * *Op Code:* 67 
@@ -438,7 +449,7 @@ Here is a list of known animation set ids.
 With `Facing override` (0-3) you can specify the exact facing of the actor, similar to `SetActorRotation`. If the value is equal `10` then keeps the facing the actor currently has.
 > **Unconfirmed**. The turn is not instant. Unlike `SetActorRotation`, what can set the value directly, this only sets the `target` rotation.
 
-## SetAnimationMode   
+## SetActorAnimationMode   
 
 * *Op Code:* 6B
 * *Construction:* 6B 03 00 00 11
@@ -575,7 +586,7 @@ The `Value` is a focal length, not a field of view: bigger means narrower.
 The final FOV is computed this way:
 
 ```
-lens = value == 0 ? 320 : (int)(value / 16.0)
+lens = value == 0 ? 320 : (int)(value / 16)
 half = (320 / lens) * 0.075
 glFrustum(-half, half, -half * 0.5666667, half * 0.5666667, 1.0, 11600.0)
 ```
