@@ -56,7 +56,8 @@ eye.z = center.z - horizontal * cos(yaw)
 The camera starts every scene at distance 750, pitch -30, yaw 0 and lens [(fov) 320](#SetCameraFOV). 
 Almost every script then opens with pitch -30 and yaw -45, which looks at the map diagonally from above, one corner towards the viewer.
 
-![MapCameraExplanation](https://raw.githubusercontent.com/ProgSys/pg_disatools/master/images/Explanations/MapCameraExplanation.png)
+Image by Claude:
+![MapCameraExplanation](https://raw.githubusercontent.com/ProgSys/pg_disatools/refs/heads/master/images/Explanations/CameraModelDark.svg)
 
 # File structure
 
