@@ -456,7 +456,7 @@ With `Facing override` (0-3) you can specify the exact facing of the actor, simi
 * *Arguments:* Slot
 
 Lets an animation that stopped at a marker carry on. 
-Animations can have internal loops and markers for wait. For example in the games intro Laharl lying in his grave: The very first frame is set on pause, then there is a segment were he wakes up and finaly a last segment where he stands up. This is all one single animation.
+Animations can have internal loops and markers for wait. For example in the games intro Laharl lying in his grave: The very first frame is set on pause, then there is a segment were he wakes up and finaly a last segment where he stands up. This is all one single animation with `ContinueActorAnimation` being used to carry on into the next segment.
 
 If animation is not yet parked then it **waits until the animation has parked** to then continue.
 
