@@ -134,7 +134,7 @@ Each command consists of a `op code` (byte) followed by char that indicates the 
 | SetActorPos        | 65        | Slot, Parent, X, Y, Z, Duration, Unknown                                                             | 2, 2, 2, 2, 2, 2, 1 byte     | [Set/Animate character position.](#SetActorPos)   |
 | SetActorAnimation               | 66        |  Slot, Animation ID |2, 2 byte |[Set the actor to a specific animation](#SetActorAnimation) |
 | SetActorAnimationSet | 67        | Slot, Animation Set ID, Facing override                                                                  | 1, 2, 2 byte                 | [Set character animation set.](#SetActorAnimationSet)   |
-| fx68               | 68        | |||
+| ContinueActorAnimation   | 68        | Slot |2 byte |[Let an animation that stopped at a marker run on.](#ContinueActorAnimation) |
 | fx69               | 69        | |||
 | fx6a               | 6A        | |||
 | SetActorAnimationMode   | 6B        | Slot, Mode | 2, 1 byte |[Modefies animation set (combat, non combat).](#SetActorAnimationMode)|
@@ -448,6 +448,17 @@ Here is a list of known animation set ids.
 
 With `Facing override` (0-3) you can specify the exact facing of the actor, similar to `SetActorRotation`. If the value is equal `10` then keeps the facing the actor currently has.
 > **Unconfirmed**. The turn is not instant. Unlike `SetActorRotation`, what can set the value directly, this only sets the `target` rotation.
+
+## ContinueActorAnimation
+
+* *Op Code:* 68
+* *Construction:* 68 02 SS SS
+* *Arguments:* Slot
+
+Lets an animation that stopped at a marker carry on. 
+Animations can have internal loops and markers for wait. For example in the games intro Laharl lying in his grave: The very first frame is set on pause, then there is a segment were he wakes up and finaly a last segment where he stands up. This is all one single animation.
+
+If animation is not yet parked then it **waits until the animation has parked** to then continue.
 
 ## SetActorAnimationMode   
 
