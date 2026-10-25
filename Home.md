@@ -44,6 +44,8 @@ Welcome to the pg_disatools wiki!
 
 # Mods
 
+* [Better Font](Mod-Better-Font)
+* [Better Controls](Mod-Better-Controls)
 * [Mod Index](http://steamcommunity.com/app/405900/discussions/4/371918937281416805/)
 
 # Other Wikis
