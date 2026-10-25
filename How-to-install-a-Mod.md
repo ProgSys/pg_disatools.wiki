@@ -47,3 +47,5 @@ If everything worked, the main window of DisaModManager opens. 🎉
 1. Download a mod. Mods come as a **`.zip` file**.
 2. In DisaModManager, click the **Import Mod** button in the toolbar.
 3. Select the mod's `.zip` file. **You don't need to unzip it.**
+4. You can close DisaModManager. It **don't need to run** for the mods to work.
+5. Start the game normally over steam.
