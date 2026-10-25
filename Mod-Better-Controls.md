@@ -1,7 +1,7 @@
 Improved the battle controls by adding a radial menu and the ability to give commands while units still walk. Also adds:
 * A walk path indicator
 * Camera pan with middle mouse button
-* Works with keyboard and game pad
+* Works with keyboard and controller
 
 ![preview](https://github.com/ProgSys/pg_disatools/blob/a40d7a2c531e7263755b429e6aba09bd1f29cb2e/images/mods/betterControls/radialMenuPreview.gif)
 
