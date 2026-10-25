@@ -4,4 +4,4 @@
 
 # Download
 
-## [DropBox](https://www.dropbox.com/scl/fi/cr6bpwlw7b59iw2o0d4s1/BetterFont.zip?rlkey=qcdrli0xpgeeslbkyclhstpnb&dl=0)
+### [DropBox](https://www.dropbox.com/scl/fi/cr6bpwlw7b59iw2o0d4s1/BetterFont.zip?rlkey=qcdrli0xpgeeslbkyclhstpnb&dl=0)
