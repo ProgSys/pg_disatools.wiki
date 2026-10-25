@@ -1,4 +1,4 @@
- Improves the games font rendering and kerning!
+ Improves the games font rendering and kerning! Also other mods can use it as a base for translations.
 
 ![preview](https://github.com/ProgSys/pg_disatools/blob/2e1d3f44ab6c334d1ca9819d8ae1962c93453ec8/images/mods/betterFont/previewBetterFont.png)
 
