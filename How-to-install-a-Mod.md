@@ -3,23 +3,17 @@
 1. Open the project page: **https://github.com/ProgSys/pg_disatools**
 2. Download the **latest release** (the `.zip` file).
 
----
-
 ## Step 2: Unzip the tools to a permanent folder
 
 1. Find the downloaded `.zip` file (usually in your **Downloads** folder).
 2. Right-click it and choose **Extract All…**
 3. Pick a folder where the tools can **stay for good**
 
----
-
 ## Step 3: Start DisaModManager
 
 1. Start `DisaModManager.exe` from the folder you just extracted and moved.
 
 <img width="755" height="526" alt="image" src="https://github.com/user-attachments/assets/ee9c9089-da12-46d2-9cdb-9dad138b66a0" />
-
----
 
 ## Step 4: Select the game
 
@@ -39,8 +33,6 @@ You can copy its path from the address bar at the top and paste it into the Disa
 * Unzip downloaded archive to a good fixed location
 * Run "DisaModManager.exe"
 
----
-
 ## Step 5: Confirm
 
 Click **Confirm**.
@@ -49,8 +41,6 @@ If everything worked, the main window of DisaModManager opens. 🎉
 
 * It will ask you to select the game executable.
 * To find it you can in steam look up the game directory over the properties.
-
----
 
 ## Step 6: Installing a mod
 
