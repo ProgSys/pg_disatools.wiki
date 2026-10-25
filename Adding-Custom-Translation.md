@@ -37,14 +37,15 @@ The 'mod.json' file defines all resources and references to your translation CSV
 | author         | Advised  | Name of mod creator                                             |
 | description    | Advised  | Mod description                                                 |
 | previewImage   | Advised  | Filename to png used as thumbnail, located inside "img" folder  |
-| [translations](#CSV-file)   |          | A list of CSV filenames located inside the "translation" folder  |
-| [font](#Font)           | Optional | Filename of a custom font located in 'fonts' folder  |
-| fontOffsetX    | Optional | Global x offset of your custom font |
-| fontOffsetY    | Optional | Global y offset of your custom font |
-| fontScaleX     | Optional | Global x scale of your custom font |
-| fontScaleY     | Optional | Global y scale of your custom font |
-| [iconOffsetX](#Icons)    | Optional | Global x offset of icons in custom font |
-| [iconOffsetY](#Icons)    | Optional | Global y offset of icons in custom font |
+|  translation   |          | translation json block |
+| ├── [translations](#CSV-file)   |          | A list of CSV filenames located inside the "translation" folder  |
+| ├── [font](#Font)           | Optional | Filename of a custom font located in 'fonts' folder  |
+| ├── fontOffsetX    | Optional | Global x offset of your custom font |
+| ├── fontOffsetY    | Optional | Global y offset of your custom font |
+| ├── fontScaleX     | Optional | Global x scale of your custom font |
+| ├── fontScaleY     | Optional | Global y scale of your custom font |
+| ├── [iconOffsetX](#Icons)    | Optional | Global x offset of icons in custom font |
+| └── [iconOffsetY](#Icons)    | Optional | Global y offset of icons in custom font |
 
 You can have more then once CSV file for organizational purposes. 
 
