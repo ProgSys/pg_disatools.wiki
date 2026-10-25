@@ -49,3 +49,8 @@ If everything worked, the main window of DisaModManager opens. 🎉
 3. Select the mod's `.zip` file. **You don't need to unzip it.**
 4. You can close DisaModManager. It **don't need to run** for the mods to work.
 5. Start the game normally over steam.
+
+# Troubleshooting
+
+* If you are missing Dll's then you might need to also install [Microsoft Visual C++ Redistributable 2022](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170) (Many games install it in the background so you may have it already)
+    * You need both X64 and X86 of the 2015–2022 Version
