@@ -4,3 +4,7 @@
 
 # Download
 #### [DropBox](https://www.dropbox.com/scl/fi/cr6bpwlw7b59iw2o0d4s1/BetterFont.zip?rlkey=qcdrli0xpgeeslbkyclhstpnb&dl=0)
+
+# How to install
+
+Please read **[How to install a Mod](How-to-install-a-Mod)** and follow its instructions on how to install this mod.
