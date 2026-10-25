@@ -12,6 +12,7 @@
 ## Step 3: Start DisaModManager
 
 1. Start `DisaModManager.exe` from the folder you just extracted and moved.
+2. If it fails to start see [Troubleshooting](#Troubleshooting)
 
 <img width="755" height="526" alt="image" src="https://github.com/user-attachments/assets/ee9c9089-da12-46d2-9cdb-9dad138b66a0" />
 
