@@ -41,6 +41,7 @@ Welcome to the pg_disatools wiki!
    * [Out of memory game crash](Change-the-amount-of-memory-the-game-should-allocate-when-loading-game-data) 
 
 # Mods
+* [How to install a Mod](How to install a Mod)
 * [Mod Index](http://steamcommunity.com/app/405900/discussions/4/371918937281416805/)
 
 # Other Wikis
