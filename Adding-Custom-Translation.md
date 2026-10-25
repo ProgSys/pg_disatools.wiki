@@ -69,7 +69,10 @@ You can press `F3` to toggle between translation and original text.
 
 ## Font
 
-While the default game font support many characters, they are often placed incorrectly. And some characters might be missing entirely. To fixed this you can define a custom font to be loaded and used instead.
+While the default game font supports many characters, many are missing or are often placed incorrectly. 
+You can use the [Better Font Mod](Mod-Better-Font) that replicates the original font with a far bigger char selection.
+
+Or you can define your own custom font to be loaded and used instead.
 Place your font file in the `fonts` folder to make it available to the game.
 
 You can further fine-tune its appearance by adjusting the following settings:
