@@ -13,7 +13,7 @@ You can define a new custom character or override the data of existing character
     * You need both X64 and X86 of the 2015–2022 Version
 * Run Mod Manager or Map Editor setup at least once
 
-## Adding a new character
+## Adding a new character or modifying exising
 
 To create a new character you need to create a .zip file inside `mod\CustomCharacters` with the following file structure.
 
