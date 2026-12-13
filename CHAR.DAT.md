@@ -1,8 +1,12 @@
 Contains the listing of all characters and their attributes.
 
-Located at `SUBDATA.DAT > START.DAT`
+Located at `SUBDATA.DAT/START.DAT`
 
-All strigns are coded in [Shift_JIS](https://en.wikipedia.org/wiki/Shift_JIS).
+If you want to modify the data or add a custom character then read this: [Adding Custom Characters](Adding-Custom-Characters)
+
+# File Structure
+
+All strings are coded in [Shift_JIS](https://en.wikipedia.org/wiki/Shift_JIS).
 
 * 4 byte - contains the number of entrys (original: 363)
 * 4 byte - the same number again
