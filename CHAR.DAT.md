@@ -2,7 +2,7 @@ Contains the listing of all characters and their attributes.
 
 Located at `SUBDATA.DAT/START.DAT`
 
-If you want to modify the data or add a custom character then read this: [Adding Custom Characters](Adding-Custom-Characters)
+If you want a more deep dive what the values do or to modify the data or add a custom character then read this: [Adding Custom Characters](Adding-Custom-Characters)
 
 # File Structure
 
