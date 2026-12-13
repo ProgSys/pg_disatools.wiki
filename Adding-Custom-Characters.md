@@ -17,7 +17,7 @@ You can define a new custom character or override the data of existing character
 
 The original character data is stored in a table file named `CHAR_E.DAT`, with variances for different languages. They are located at `SUBDATA.DAT/START.DAT`.
 
-A full dump of the file can be found here: https://docs.google.com/spreadsheets/d/1QuShaZsuQe1cRybufzAFD97f6xQ0JlLXDIvsynusxZc/edit#gid=0
+A full dump of the file can be found in this [spreadsheet](https://docs.google.com/spreadsheets/d/1QuShaZsuQe1cRybufzAFD97f6xQ0JlLXDIvsynusxZc/edit#gid=0).
 
 ## Adding a new character or modifying existing
 
