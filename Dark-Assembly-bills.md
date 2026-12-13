@@ -24,7 +24,7 @@ First the number for rows, twice, then each table row.
 | **uint16_t**    | 2 byte   | [manaCost](#ManaCost)      | How much you need to pay and  also the net yes level needed to pass |
 | **uint8_t**     | 1 byte   | ID            | The ID of the bill                                                  |
 | **uint8_t**     | 1 byte   | requiredRank  | The bill is only  listed if `requiredRank <= senate rank` of the proposer|
-| **uint8_t**     | 1 byte   | unknown0x04   | Padding. Seams to be never be read by game, is always 0.            |
+| **uint8_t**     | 1 byte   | unknown0x04   | Padding. Seams to be never read, is always 0.            |
 | **uint8_t**     | 1 byte   | [disposition](#Disposition)   | Added to the attitude of each senator in the vote                   |
 | **char**        | 45 byte  | name          | ShiftJis encoded.                                                   |
 | **char**        | 113 byte | description   | ShiftJis encoded.                                                   |
