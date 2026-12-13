@@ -59,7 +59,7 @@ Each senator has a **personal opinion of you** (just like in real life bribes ca
 |+50 (e.g. Cheaper Stuff) | neutral | ~97% (maximum)|
 |0 (e.g. Eyewear Inventory) | neutral | ~50%|
 |−30 (Cave of Ordeal) | neutral | ~20%|
-|−59  | neutral | ~3% (minimum)|
+|−50  | neutral | ~3% (minimum)|
 |−100 (e.g. Raise Military Funds) | neutral | ~3% (minimum)|
 |−100 | very friendly (+80) | ~30%|
 
