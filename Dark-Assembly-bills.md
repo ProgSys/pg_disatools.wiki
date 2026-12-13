@@ -46,6 +46,8 @@ So for those four bill, the game computes the cost on the fly. Thus changing the
 |Stronger Enemies | 50 × (current enemy strength level + 2) (100, 150, 200 …)|
 |Weaker Enemies | always 10|
 
+Bills with a cost of 0, such as `Senator List`, `Create New Character` and `Change Name`, don't go to a vote at all. They just open their menu.
+
 # Disposition
 
 How much the senators like or dislike a bill by itself, regardless of who proposes it. Positive values mean they like the idea. Negative values mean they hate it. Most bills use 0, which means neutral. The shipped values range from −100 to +50.
