@@ -4,7 +4,7 @@ A full dump can be found here: https://docs.google.com/spreadsheets/d/1QuShaZsuQ
 
 You can modify it using a mod, see [Modding](#Modding). 
 
-You can print the current loaded data with `printWish` (`pw`) in terminal.
+You can print the current loaded data with `printWish` (`pw`) in [terminal](Open-Terminal).
 
 # File structure
 
