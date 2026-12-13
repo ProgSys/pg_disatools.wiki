@@ -9,6 +9,7 @@ Welcome to the pg_disatools wiki!
     * SOLA - [Sprite Offset List Archive](Sprite-offset-list-archive)
     * TX2 - [Textures](Textures) (*.TX2)
     * TABLEDAT - [Table file](Table-file) (*.DAT)
+       * WISH.DAT - [Dark Assembly bills](Dark-Assembly-bills) 
     * SH - [Sprite sheet](Sprite-sheet) 
     * NAME.DAT - [NAME.DAT](NAME.DAT) 
     * TALK.DAT - [TALK.DAT](TALK.DAT)
