@@ -13,6 +13,12 @@ You can define a new custom character or override the data of existing character
     * You need both X64 and X86 of the 2015–2022 Version
 * Run Mod Manager or Map Editor setup at least once
 
+## Original data
+
+The original character data is stored in a table file named `CHAR_E.DAT`, with variances for different languages. They are located at `SUBDATA.DAT/START.DAT`.
+
+A full dump of the file can be found here: https://docs.google.com/spreadsheets/d/1QuShaZsuQe1cRybufzAFD97f6xQ0JlLXDIvsynusxZc/edit#gid=0
+
 ## Adding a new character or modifying existing
 
 To create a new character you need to create a .zip file inside `mod\CustomCharacters` with the following file structure.
