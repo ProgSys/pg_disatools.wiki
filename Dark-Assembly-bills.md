@@ -26,8 +26,8 @@ First the number for rows, twice, then each table row.
 | **uint8_t**     | 1 byte   | requiredRank  | The bill is only  listed if `requiredRank <= senate rank` of the proposer|
 | **uint8_t**     | 1 byte   | unknown0x04   | Padding. Seams to be never read, is always 0.            |
 | **uint8_t**     | 1 byte   | [disposition](#Disposition)   | Added to the attitude of each senator in the vote                   |
-| **char**        | 45 byte  | name          | ShiftJis encoded.                                                   |
-| **char**        | 113 byte | description   | ShiftJis encoded.                                                   |
+| **char**        | 45 byte  | name          | [Shift_JIS](https://en.wikipedia.org/wiki/Shift_JIS) encoded.                                                   |
+| **char**        | 113 byte | description   | [Shift_JIS](https://en.wikipedia.org/wiki/Shift_JIS) encoded.                                                   |
 
 # ManaCost
 
