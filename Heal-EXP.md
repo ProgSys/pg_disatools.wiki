@@ -1,7 +1,7 @@
 Healing now provides EXP! By literally converting missing HP to EXP, plus bonuses.
 
 # Download
-#### [DropBox](https://www.dropbox.com/scl/fi/nsha1aj9i97a2z5eb1dz7/HealExp.zip?rlkey=9eyjzf3mks6p29884jirof2w5&dl=0
+#### [DropBox](https://www.dropbox.com/scl/fi/nsha1aj9i97a2z5eb1dz7/HealExp.zip?rlkey=9eyjzf3mks6p29884jirof2w5&dl=0)
 
 # How to install
 
